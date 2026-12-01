@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:firstpay/features/resume/domain/resume_samples.dart';
 
 import 'package:firstpay/features/resume/domain/resume_data.dart';
 import 'package:firstpay/features/resume/domain/resume_pdf.dart';
@@ -63,6 +64,23 @@ void main() {
 
       // ไฟล์ PDF ขึ้นต้นด้วย %PDF
       expect(String.fromCharCodes(bytes.take(4)), '%PDF');
+    }
+  });
+
+  test('เรซูเม่ตัวอย่างครบทุกส่วน เป็นภาษาอังกฤษ และสร้าง PDF ได้', () async {
+    expect(resumeSamples.length, greaterThanOrEqualTo(3));
+
+    for (final sample in resumeSamples) {
+      final data = sample.data;
+      expect(data.fullName, isNotEmpty);
+      expect(data.summary, isNotEmpty);
+      expect(data.experience, isNotEmpty);
+      expect(data.education, isNotEmpty);
+      expect(data.skillList, isNotEmpty);
+      expect(data.hasNonLatinText, isFalse, reason: sample.fieldEn);
+
+      final bytes = await ResumePdf.build(data);
+      expect(bytes.length, greaterThan(1000));
     }
   });
 }

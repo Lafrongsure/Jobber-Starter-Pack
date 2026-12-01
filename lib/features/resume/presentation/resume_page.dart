@@ -5,6 +5,7 @@ import 'package:printing/printing.dart';
 import '../../../core/storage/app_storage.dart';
 import '../domain/resume_data.dart';
 import '../domain/resume_pdf.dart';
+import '../domain/resume_samples.dart';
 
 class _EntryForm {
   final title = TextEditingController();
@@ -140,6 +141,155 @@ class _ResumePageState extends State<ResumePage> {
     projects = forms(saved?.projects);
   }
 
+  /// ฟอร์มมีข้อมูลอยู่แล้วหรือยัง (ใช้ถามก่อนแทนที่ด้วยตัวอย่าง)
+  bool get _hasContent =>
+      _fields.any((c) => c.text.trim().isNotEmpty) ||
+      [...education, ...experience, ...projects]
+          .any((form) => !form.toEntry().isEmpty);
+
+  void _fill(ResumeData resume) {
+    fullName.text = resume.fullName;
+    headline.text = resume.headline;
+    email.text = resume.email;
+    phone.text = resume.phone;
+    location.text = resume.location;
+    links.text = resume.links;
+    summary.text = resume.summary;
+    skills.text = resume.skills;
+    languages.text = resume.languages;
+
+    List<_EntryForm> replace(List<_EntryForm> old, List<ResumeEntry> entries) {
+      for (final form in old) {
+        form.dispose();
+      }
+      return entries.isEmpty
+          ? [_EntryForm()]
+          : entries.map(_EntryForm.new).toList();
+    }
+
+    setState(() {
+      template = resume.template;
+      education = replace(education, resume.education);
+      experience = replace(experience, resume.experience);
+      projects = replace(projects, resume.projects);
+    });
+  }
+
+  Future<void> _previewSample(ResumeSample sample) async {
+    try {
+      await Printing.layoutPdf(
+        name: 'Sample_Resume_${sample.fieldEn.split(' ').first}.pdf',
+        onLayout: (_) => ResumePdf.build(sample.data),
+      );
+    } catch (error) {
+      debugPrint('Sample PDF error: $error');
+    }
+  }
+
+  Future<void> _useSample(ResumeSample sample) async {
+    Navigator.of(context).pop();
+
+    if (_hasContent) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(context.tr('แทนที่ข้อมูลที่กรอกไว้?', 'Replace what you entered?')),
+          content: Text(context.tr(
+            'ข้อมูลในฟอร์มตอนนี้จะถูกแทนที่ด้วยตัวอย่าง (ข้อมูลที่บันทึกไว้แล้วยังอยู่ จนกว่าจะกดบันทึก)',
+            'The form will be replaced by the sample. Your saved resume stays until you press save.',
+          )),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(context.tr('ยกเลิก', 'Cancel')),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(context.tr('ใช้ตัวอย่าง', 'Use sample')),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true) return;
+    }
+
+    _fill(sample.data);
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.tr(
+            'ใส่ตัวอย่างแล้ว แก้เป็นข้อมูลของตัวเองได้เลย',
+            'Sample loaded. Now replace it with your own details.',
+          )),
+        ),
+      );
+    }
+  }
+
+  void _showSamples() {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          children: [
+            Text(
+              context.tr('เรซูเม่ตัวอย่างเด็กจบใหม่', 'Sample new-grad resumes'),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              context.tr(
+                'บุคคลสมมติ ดูวิธีเขียนแต่ละส่วน: ขึ้นต้นด้วยคำกริยา ใส่ตัวเลขผลลัพธ์ ยาวไม่เกิน 1 หน้า',
+                'Fictional people. Notice how each bullet starts with a verb, shows a number, and fits on one page.',
+              ),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 12),
+            for (final sample in resumeSamples)
+              Card(
+                margin: const EdgeInsets.only(bottom: 10),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${sample.emoji} ${context.tr(sample.field, sample.fieldEn)}',
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      ),
+                      Text('${sample.data.fullName} · ${sample.data.headline}'),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          OutlinedButton.icon(
+                            onPressed: () => _previewSample(sample),
+                            icon: const Icon(Icons.picture_as_pdf_outlined),
+                            label: Text(context.tr('ดู PDF', 'View PDF')),
+                          ),
+                          FilledButton.tonalIcon(
+                            onPressed: () => _useSample(sample),
+                            icon: const Icon(Icons.edit_note),
+                            label: Text(context.tr('ใช้เป็นแบบ', 'Use as a start')),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     for (final c in _fields) {
@@ -236,6 +386,11 @@ class _ResumePageState extends State<ResumePage> {
         title: Text(context.tr('สร้างเรซูเม่', 'Resume builder')),
         centerTitle: true,
         actions: [
+          TextButton.icon(
+            onPressed: _showSamples,
+            icon: const Icon(Icons.lightbulb_outline),
+            label: Text(context.tr('ตัวอย่าง', 'Samples')),
+          ),
           IconButton(
             tooltip: 'บันทึก',
             onPressed: () => save(),
@@ -251,7 +406,19 @@ class _ResumePageState extends State<ResumePage> {
             'ข้อมูลบันทึกไว้ในเครื่อง กลับมาแก้ได้ตลอด',
             style: TextStyle(color: Colors.grey.shade600),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: _showSamples,
+              icon: const Icon(Icons.lightbulb_outline),
+              label: Text(context.tr(
+                'ยังไม่รู้จะเขียนยังไง? ดูเรซูเม่ตัวอย่าง',
+                'Not sure what to write? See sample resumes',
+              )),
+            ),
+          ),
+          const SizedBox(height: 8),
           const Text(
             'เลือกแบบ',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
