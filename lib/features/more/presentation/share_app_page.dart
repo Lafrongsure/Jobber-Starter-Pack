@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import 'package:flutter/services.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -11,7 +12,7 @@ class ShareAppPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('แชร์ให้เพื่อน'),
+        title: Text(context.tr('แชร์ให้เพื่อน', 'Share with friends')),
         centerTitle: true,
       ),
       body: ListView(
@@ -57,7 +58,7 @@ class ShareAppPage extends StatelessWidget {
               }
             },
             icon: const Icon(Icons.copy),
-            label: const Text('คัดลอกลิงก์'),
+            label: Text(context.tr('คัดลอกลิงก์', 'Copy link')),
           ),
         ],
       ),

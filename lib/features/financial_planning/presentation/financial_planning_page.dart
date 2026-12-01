@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -80,9 +81,7 @@ void didChangeDependencies() {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'การวางแผนการเงิน',
-        ),
+        title: Text(context.tr('การวางแผนการเงิน', 'Financial planning')),
         centerTitle: true,
       ),
 
@@ -147,9 +146,7 @@ void didChangeDependencies() {
                   Icons.calculate,
                 ),
 
-                label: const Text(
-                  'วางแผนการเงิน',
-                ),
+                label: Text(context.tr('วางแผนการเงิน', 'Plan my money')),
               ),
             ),
 

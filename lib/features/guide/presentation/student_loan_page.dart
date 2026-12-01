@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../core/config/data_sources.dart';
 import '../../../shared/widgets/number_field.dart';
@@ -16,7 +17,7 @@ class StudentLoanPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('กยศ. หลังเรียนจบ'),
+        title: Text(context.tr('กยศ. หลังเรียนจบ', 'Student loan (กยศ.)')),
         centerTitle: true,
       ),
       body: ListView(

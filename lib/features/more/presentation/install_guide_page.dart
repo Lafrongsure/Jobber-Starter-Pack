@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 class InstallGuidePage extends StatelessWidget {
   const InstallGuidePage({super.key});
@@ -7,7 +8,7 @@ class InstallGuidePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ติดตั้งเป็นแอป'),
+        title: Text(context.tr('ติดตั้งเป็นแอป', 'Install as an app')),
         centerTitle: true,
       ),
       body: ListView(

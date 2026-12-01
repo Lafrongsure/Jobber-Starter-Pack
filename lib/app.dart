@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'core/i18n/app_language.dart';
 import 'core/storage/app_storage.dart';
 
 import 'features/navigation/presentation/main_navigation.dart';
@@ -27,6 +28,7 @@ import 'features/tools/presentation/unemployment_page.dart';
 import 'features/guide/presentation/glossary_page.dart';
 import 'features/guide/presentation/links_page.dart';
 import 'features/guide/presentation/student_loan_page.dart';
+import 'features/guide/presentation/renting_page.dart';
 import 'features/more/presentation/backup_page.dart';
 import 'features/more/presentation/install_guide_page.dart';
 import 'features/more/presentation/share_app_page.dart';
@@ -62,7 +64,10 @@ class JobberStarterPackApp extends StatelessWidget {
       themeMode: themeMode,
 
       // จอกว้าง (คอม/แท็บเล็ต): จำกัดความกว้างเนื้อหาไว้ตรงกลาง อ่านง่ายขึ้น
-      builder: (context, child) => _CenteredLayout(child: child!),
+      builder: (context, child) => LanguageScope(
+        notifier: AppStorage.language,
+        child: _CenteredLayout(child: child!),
+      ),
 
       initialRoute: '/',
 
@@ -141,6 +146,7 @@ class JobberStarterPackApp extends StatelessWidget {
         '/student-loan': (context) => const StudentLoanPage(),
         '/glossary': (context) => const GlossaryPage(),
         '/links': (context) => const LinksPage(),
+        '/renting': (context) => const RentingPage(),
 
         '/install': (context) => const InstallGuidePage(),
         '/share': (context) => const ShareAppPage(),

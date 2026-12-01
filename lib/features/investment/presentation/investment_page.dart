@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -69,7 +70,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('การลงทุน'),
+        title: Text(context.tr('การลงทุน', 'Investing')),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -165,9 +166,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
                 icon: const Icon(
                   Icons.calculate,
                 ),
-                label: const Text(
-                  'คำนวณการลงทุน',
-                ),
+                label: Text(context.tr('คำนวณการลงทุน', 'Calculate')),
               ),
             ),
 

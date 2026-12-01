@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/profile/domain/user_profile.dart';
+import '../i18n/app_language.dart';
 import '../../features/resume/domain/resume_data.dart';
 
 /// เก็บข้อมูลผู้ใช้ไว้ในเครื่อง (shared_preferences)
@@ -15,6 +16,11 @@ class AppStorage {
   static const _themeKey = 'theme_mode';
   static const _inputsKey = 'calculator_inputs';
   static const _installTipKey = 'install_tip_dismissed';
+  static const _languageKey = 'language';
+
+  /// ภาษาของเมนูและปุ่ม
+  static final ValueNotifier<AppLanguage> language =
+      ValueNotifier<AppLanguage>(AppLanguage.th);
 
   /// ผู้ใช้กดปิดการ์ด "ติดตั้งเป็นแอป" แล้ว
   static final ValueNotifier<bool> installTipDismissed =
@@ -59,6 +65,12 @@ class AppStorage {
       );
 
       installTipDismissed.value = prefs.getBool(_installTipKey) ?? false;
+
+      final languageName = prefs.getString(_languageKey);
+      language.value = AppLanguage.values.firstWhere(
+        (lang) => lang.name == languageName,
+        orElse: () => AppLanguage.th,
+      );
 
       final inputsJson = prefs.getString(_inputsKey);
       if (inputsJson != null) {
@@ -134,6 +146,13 @@ class AppStorage {
     await prefs.setString(_inputsKey, jsonEncode(savedInputs));
   }
 
+  static Future<void> saveLanguage(AppLanguage value) async {
+    language.value = value;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_languageKey, value.name);
+  }
+
   static Future<void> dismissInstallTip() async {
     installTipDismissed.value = true;
 
@@ -156,6 +175,7 @@ class AppStorage {
       'checklist': completedTasks.value.toList(),
       'resume': resume?.toJson(),
       'theme': themeMode.value.name,
+      'language': language.value.name,
       'inputs': savedInputs,
     });
   }
@@ -190,6 +210,10 @@ class AppStorage {
       (mode) => mode.name == data['theme'],
       orElse: () => ThemeMode.system,
     );
+    final newLanguage = AppLanguage.values.firstWhere(
+      (lang) => lang.name == data['language'],
+      orElse: () => AppLanguage.th,
+    );
     final newInputs = <String, Map<String, String>>{};
     if (data['inputs'] is Map) {
       for (final entry in (data['inputs'] as Map).entries) {
@@ -222,6 +246,7 @@ class AppStorage {
     }
 
     await saveThemeMode(newTheme);
+    await saveLanguage(newLanguage);
 
     savedInputs = newInputs;
     await prefs.setString(_inputsKey, jsonEncode(newInputs));

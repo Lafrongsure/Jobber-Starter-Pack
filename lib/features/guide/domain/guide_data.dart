@@ -106,6 +106,10 @@ const List<LinkGroup> linkGroups = [
     UsefulLink('🎓', 'กองทุนเงินให้กู้ยืมเพื่อการศึกษา',
         'เช็กยอดหนี้และตารางผ่อนในแอป กยศ. Connect', 'https://www.studentloan.or.th'),
   ]),
+  LinkGroup('🏠 เช่าที่พัก', [
+    UsefulLink('🛡️', 'สคบ. (คุ้มครองผู้บริโภค)',
+        'ร้องเรียนเรื่องสัญญาเช่า ค่าน้ำไฟ เงินประกัน · โทร 1166', 'https://www.ocpb.go.th'),
+  ]),
   LinkGroup('💼 หางาน', [
     UsefulLink('💼', 'JobThai', 'เว็บหางานในไทย', 'https://www.jobthai.com'),
     UsefulLink('💼', 'JobsDB', 'เว็บหางานในไทย', 'https://th.jobsdb.com'),

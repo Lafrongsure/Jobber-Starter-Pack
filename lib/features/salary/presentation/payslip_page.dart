@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -114,9 +115,7 @@ class _PayslipPageState extends State<PayslipPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'อ่านสลิปเงินเดือน',
-        ),
+        title: Text(context.tr('อ่านสลิปเงินเดือน', 'Read your payslip')),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -225,9 +224,7 @@ class _PayslipPageState extends State<PayslipPage> {
                 icon: const Icon(
                   Icons.calculate,
                 ),
-                label: const Text(
-                  'คำนวณเงินเดือนสุทธิ',
-                ),
+                label: Text(context.tr('คำนวณเงินเดือนสุทธิ', 'Calculate net pay')),
               ),
             ),
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../core/storage/app_storage.dart';
 import '../../profile/domain/user_profile.dart';
@@ -41,12 +42,12 @@ class ChecklistPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('เช็กลิสต์'),
+        title: Text(context.tr('เช็กลิสต์', 'Checklist')),
         centerTitle: true,
         actions: [
           if (done.isNotEmpty)
             IconButton(
-              tooltip: 'เริ่มใหม่',
+              tooltip: context.tr('เริ่มใหม่', 'Start over'),
               icon: const Icon(Icons.restart_alt),
               onPressed: () => _confirmReset(context),
             ),
@@ -57,8 +58,8 @@ class ChecklistPage extends StatelessWidget {
         children: [
           Text(
             profile == null || profile.name.isEmpty
-                ? 'จบแล้วต้องทำอะไรบ้าง? ✅'
-                : 'สู้ ๆ นะ ${profile.name}! ✅',
+                ? context.tr('จบแล้วต้องทำอะไรบ้าง? ✅', 'What to do after graduating ✅')
+                : context.tr('สู้ ๆ นะ ${profile.name}! ✅', 'You got this, ${profile.name}! ✅'),
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -78,9 +79,12 @@ class ChecklistPage extends StatelessWidget {
               color: Colors.amber.withValues(alpha: 0.15),
               child: ListTile(
                 leading: const Icon(Icons.tune),
-                title: const Text('ตั้งค่าโปรไฟล์ก่อน'),
-                subtitle: const Text(
-                  'ตอนนี้แสดงทุกข้อ ตั้งค่าโปรไฟล์แล้วจะเหลือเฉพาะเรื่องที่เกี่ยวกับคุณ',
+                title: Text(context.tr('ตั้งค่าโปรไฟล์ก่อน', 'Set up your profile first')),
+                subtitle: Text(
+                  context.tr(
+                    'ตอนนี้แสดงทุกข้อ ตั้งค่าโปรไฟล์แล้วจะเหลือเฉพาะเรื่องที่เกี่ยวกับคุณ',
+                    'Showing everything. Set up your profile to see only what applies to you.',
+                  ),
                 ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: onOpenProfile,
@@ -116,7 +120,7 @@ class ChecklistPage extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                '${phase.emoji} ${phase.label}',
+                '${phase.emoji} ${context.tr(phase.label, phase.labelEn)}',
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -142,16 +146,16 @@ class ChecklistPage extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('เริ่มเช็กลิสต์ใหม่?'),
-        content: const Text('ข้อที่ติ๊กไว้ทั้งหมดจะถูกล้าง'),
+        title: Text(context.tr('เริ่มเช็กลิสต์ใหม่?', 'Start the checklist over?')),
+        content: Text(context.tr('ข้อที่ติ๊กไว้ทั้งหมดจะถูกล้าง', 'All ticked items will be cleared.')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('ยกเลิก'),
+            child: Text(context.tr('ยกเลิก', 'Cancel')),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('เริ่มใหม่'),
+            child: Text(context.tr('เริ่มใหม่', 'Start over')),
           ),
         ],
       ),
@@ -184,7 +188,7 @@ class _ProgressCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              checklistLevel(progress),
+              checklistLevel(progress, english: context.isEnglish),
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -199,7 +203,7 @@ class _ProgressCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text('ทำแล้ว $done จาก $total ข้อ'),
+            Text(context.tr('ทำแล้ว $done จาก $total ข้อ', 'Done $done of $total')),
           ],
         ),
       ),
@@ -253,7 +257,7 @@ class _ChecklistTile extends StatelessWidget {
                   Navigator.pushNamed(context, item.route!);
                 },
                 icon: const Icon(Icons.open_in_new, size: 18),
-                label: Text(item.routeLabel ?? 'เปิด'),
+                label: Text(item.routeLabel ?? context.tr('เปิด', 'Open')),
               ),
             ],
           ],

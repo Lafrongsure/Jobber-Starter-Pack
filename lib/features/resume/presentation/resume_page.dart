@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import 'package:printing/printing.dart';
 
 import '../../../core/storage/app_storage.dart';
@@ -232,7 +233,7 @@ class _ResumePageState extends State<ResumePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('สร้างเรซูเม่'),
+        title: Text(context.tr('สร้างเรซูเม่', 'Resume builder')),
         centerTitle: true,
         actions: [
           IconButton(
@@ -298,13 +299,13 @@ class _ResumePageState extends State<ResumePage> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.picture_as_pdf),
-            label: const Text('ดูตัวอย่าง / บันทึกเป็น PDF'),
+            label: Text(context.tr('ดูตัวอย่าง / บันทึกเป็น PDF', 'Preview / save as PDF')),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
             onPressed: busy ? null : () => exportPdf(share: true),
             icon: const Icon(Icons.share),
-            label: const Text('แชร์ไฟล์ PDF'),
+            label: Text(context.tr('แชร์ไฟล์ PDF', 'Share PDF')),
           ),
           const SizedBox(height: 24),
         ],

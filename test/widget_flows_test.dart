@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:firstpay/app.dart';
+import 'package:firstpay/core/i18n/app_language.dart';
 import 'package:firstpay/core/storage/app_storage.dart';
 import 'package:firstpay/features/checklist/domain/checklist_data.dart';
 import 'package:firstpay/features/checklist/presentation/checklist_page.dart';
@@ -39,6 +40,7 @@ void main() {
     AppStorage.profile.value = null;
     AppStorage.completedTasks.value = <String>{};
     AppStorage.savedInputs = {};
+    AppStorage.language.value = AppLanguage.th;
   });
 
   testWidgets('กรอกเงินเดือน 30,000 แล้วได้เงินเดือนสุทธิถูกต้อง และจำค่าที่กรอกไว้',
@@ -124,5 +126,31 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.getRect(find.byType(NavigationBar)).width, 360);
+  });
+
+  testWidgets('กดปุ่ม EN บนหน้าหลัก เมนูเปลี่ยนเป็นภาษาอังกฤษ และจำไว้', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const JobberStarterPackApp());
+    await tester.pumpAndSettle();
+
+    expect(find.text('หน้าหลัก'), findsOneWidget);
+
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Job hunting'), findsWidgets);
+    expect(AppStorage.language.value, AppLanguage.en);
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('language'), 'en');
+
+    // กลับเป็นภาษาไทย
+    await tester.tap(find.text('ไทย'));
+    await tester.pumpAndSettle();
+    expect(find.text('หน้าหลัก'), findsOneWidget);
   });
 }

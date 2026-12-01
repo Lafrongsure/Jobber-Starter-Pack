@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
@@ -140,9 +141,7 @@ class _SalaryPageState extends State<SalaryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'เงินเดือน',
-        ),
+        title: Text(context.tr('เงินเดือน', 'Salary')),
         centerTitle: true,
       ),
 
@@ -210,9 +209,7 @@ class _SalaryPageState extends State<SalaryPage> {
                   Icons.calculate,
                 ),
 
-                label: const Text(
-                  'คำนวณเงินเดือน',
-                ),
+                label: Text(context.tr('คำนวณเงินเดือน', 'Calculate salary')),
               ),
             ),
 
@@ -366,9 +363,7 @@ SizedBox(
     icon: const Icon(
       Icons.receipt_long,
     ),
-    label: const Text(
-      'วางแผนภาษีจากเงินเดือนนี้',
-    ),
+    label: Text(context.tr('วางแผนภาษีจากเงินเดือนนี้', 'Plan tax from this salary')),
   ),
 ),
 
@@ -387,9 +382,7 @@ SizedBox(
     icon: const Icon(
       Icons.account_balance_wallet,
     ),
-    label: const Text(
-      'วางแผนการเงินจากเงินเดือนนี้',
-    ),
+    label: Text(context.tr('วางแผนการเงินจากเงินเดือนนี้', 'Plan money from this salary')),
   ),
 ),
         Container(

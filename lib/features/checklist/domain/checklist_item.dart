@@ -1,16 +1,17 @@
 import '../../profile/domain/user_profile.dart';
 
 enum ChecklistPhase {
-  graduation('🎓', 'หลังเรียนจบ'),
-  jobSearch('💼', 'หางาน'),
-  beforeStart('✍️', 'ก่อนเริ่มงาน'),
-  firstMonth('💰', 'เดือนแรกของการทำงาน'),
-  yearly('🧾', 'ทำทุกปี');
+  graduation('🎓', 'หลังเรียนจบ', 'After graduation'),
+  jobSearch('💼', 'หางาน', 'Job hunting'),
+  beforeStart('✍️', 'ก่อนเริ่มงาน', 'Before your first day'),
+  firstMonth('💰', 'เดือนแรกของการทำงาน', 'First month at work'),
+  yearly('🧾', 'ทำทุกปี', 'Every year');
 
   final String emoji;
   final String label;
+  final String labelEn;
 
-  const ChecklistPhase(this.emoji, this.label);
+  const ChecklistPhase(this.emoji, this.label, this.labelEn);
 }
 
 class ChecklistItem {
@@ -61,12 +62,12 @@ class ChecklistItem {
 }
 
 /// ระดับตามความคืบหน้า
-String checklistLevel(double progress) {
-  if (progress >= 1) return 'พนักงานมือโปร 🏆';
-  if (progress >= 0.7) return 'เริ่มเก๋า 😎';
-  if (progress >= 0.4) return 'กำลังไปได้สวย 🚀';
-  if (progress > 0) return 'เริ่มออกเดินทาง 🌱';
-  return 'จบใหม่ป้ายแดง 🎓';
+String checklistLevel(double progress, {bool english = false}) {
+  if (progress >= 1) return english ? 'Pro employee 🏆' : 'พนักงานมือโปร 🏆';
+  if (progress >= 0.7) return english ? 'Getting seasoned 😎' : 'เริ่มเก๋า 😎';
+  if (progress >= 0.4) return english ? 'On a roll 🚀' : 'กำลังไปได้สวย 🚀';
+  if (progress > 0) return english ? 'Journey started 🌱' : 'เริ่มออกเดินทาง 🌱';
+  return english ? 'Fresh graduate 🎓' : 'จบใหม่ป้ายแดง 🎓';
 }
 
 List<ChecklistItem> itemsFor(

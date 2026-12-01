@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../domain/guide_data.dart';
 
@@ -18,7 +19,7 @@ class _GlossaryPageState extends State<GlossaryPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ศัพท์ที่ทำงาน'),
+        title: Text(context.tr('ศัพท์ที่ทำงาน', 'Workplace glossary')),
         centerTitle: true,
       ),
       body: ListView(

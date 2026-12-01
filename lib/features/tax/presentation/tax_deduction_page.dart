@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
@@ -139,7 +140,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('วางแผนลดหย่อนภาษี'),
+        title: Text(context.tr('วางแผนลดหย่อนภาษี', 'Tax deduction planner')),
         centerTitle: true,
       ),
       body: ListView(
@@ -229,7 +230,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
             child: FilledButton.icon(
               onPressed: calculate,
               icon: const Icon(Icons.calculate),
-              label: const Text('คำนวณ'),
+              label: Text(context.tr('คำนวณ', 'Calculate')),
             ),
           ),
           if (result != null) ..._buildResult(result!),

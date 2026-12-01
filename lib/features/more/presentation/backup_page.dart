@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/storage/app_storage.dart';
@@ -78,7 +79,7 @@ class _BackupPageState extends State<BackupPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('สำรอง / ย้ายข้อมูล'),
+        title: Text(context.tr('สำรอง / ย้ายข้อมูล', 'Backup & restore')),
         centerTitle: true,
       ),
       body: ListView(
@@ -98,7 +99,7 @@ class _BackupPageState extends State<BackupPage> {
           FilledButton.icon(
             onPressed: _export,
             icon: const Icon(Icons.backup_outlined),
-            label: const Text('คัดลอกข้อมูลสำรอง'),
+            label: Text(context.tr('คัดลอกข้อมูลสำรอง', 'Copy backup')),
           ),
           if (exported != null) ...[
             const SizedBox(height: 8),
@@ -136,7 +137,7 @@ class _BackupPageState extends State<BackupPage> {
           OutlinedButton.icon(
             onPressed: _import,
             icon: const Icon(Icons.restore),
-            label: const Text('นำข้อมูลกลับมา'),
+            label: Text(context.tr('นำข้อมูลกลับมา', 'Restore data')),
           ),
         ],
       ),

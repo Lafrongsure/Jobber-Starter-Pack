@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -103,7 +104,7 @@ class _DebtPageState extends State<DebtPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('เครดิตและหนี้'),
+        title: Text(context.tr('เครดิตและหนี้', 'Credit & debt')),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -165,9 +166,7 @@ class _DebtPageState extends State<DebtPage> {
                 icon: const Icon(
                   Icons.calculate,
                 ),
-                label: const Text(
-                  'คำนวณภาระหนี้',
-                ),
+                label: Text(context.tr('คำนวณภาระหนี้', 'Calculate debt ratio')),
               ),
             ),
 

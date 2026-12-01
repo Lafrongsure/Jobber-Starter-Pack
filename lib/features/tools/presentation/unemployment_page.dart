@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../core/config/data_sources.dart';
 import '../../../core/config/thai_rates.dart';
@@ -76,7 +77,7 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('เงินทดแทนว่างงาน'),
+        title: Text(context.tr('เงินทดแทนว่างงาน', 'Unemployment benefit')),
         centerTitle: true,
       ),
       body: ListView(
@@ -119,7 +120,7 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
           FilledButton.icon(
             onPressed: calculate,
             icon: const Icon(Icons.calculate),
-            label: const Text('คำนวณ'),
+            label: Text(context.tr('คำนวณ', 'Calculate')),
           ),
           if (r != null) ...[
             const SizedBox(height: 24),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/app_language.dart';
+
 import '../domain/feature_catalog.dart';
 
 /// หน้ารวมเครื่องมือของแต่ละหมวด
@@ -15,7 +17,7 @@ class CategoryPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(category.title),
+        title: Text(context.tr(category.title, category.titleEn)),
         centerTitle: true,
       ),
       body: ListView(
@@ -50,10 +52,10 @@ class FeatureTile extends StatelessWidget {
           style: const TextStyle(fontSize: 28),
         ),
         title: Text(
-          item.title,
+          context.tr(item.title, item.titleEn),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        subtitle: Text(item.subtitle),
+        subtitle: Text(context.tr(item.subtitle, item.subtitleEn)),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => Navigator.pushNamed(context, item.route),
       ),

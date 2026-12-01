@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
@@ -78,7 +79,7 @@ class _SocialSecurityPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ประกันสังคม'),
+        title: Text(context.tr('ประกันสังคม', 'Social security')),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -135,7 +136,7 @@ class _SocialSecurityPageState
                 icon: const Icon(
                   Icons.calculate,
                 ),
-                label: const Text('คำนวณ'),
+                label: Text(context.tr('คำนวณ', 'Calculate')),
               ),
             ),
 

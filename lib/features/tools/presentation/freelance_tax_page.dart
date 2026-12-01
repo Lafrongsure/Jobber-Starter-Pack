@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
@@ -77,7 +78,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ภาษีฟรีแลนซ์'),
+        title: Text(context.tr('ภาษีฟรีแลนซ์', 'Freelance tax')),
         centerTitle: true,
       ),
       body: ListView(
@@ -126,7 +127,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
           FilledButton.icon(
             onPressed: calculate,
             icon: const Icon(Icons.calculate),
-            label: const Text('คำนวณ'),
+            label: Text(context.tr('คำนวณ', 'Calculate')),
           ),
           if (r != null) ...[
             const SizedBox(height: 24),

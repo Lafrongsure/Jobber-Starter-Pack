@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
 
@@ -85,7 +86,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('เทียบข้อเสนองาน'),
+        title: Text(context.tr('เทียบข้อเสนองาน', 'Compare job offers')),
         centerTitle: true,
       ),
       body: ListView(
@@ -103,13 +104,13 @@ class _OfferComparePageState extends State<OfferComparePage> {
             TextButton.icon(
               onPressed: () => setState(() => forms.add(_OfferForm())),
               icon: const Icon(Icons.add),
-              label: const Text('เพิ่มบริษัท'),
+              label: Text(context.tr('เพิ่มบริษัท', 'Add company')),
             ),
           const SizedBox(height: 8),
           FilledButton.icon(
             onPressed: compare,
             icon: const Icon(Icons.compare_arrows),
-            label: const Text('เปรียบเทียบ'),
+            label: Text(context.tr('เปรียบเทียบ', 'Compare')),
           ),
           if (results.isNotEmpty) ..._buildResults(),
           const SizedBox(height: 24),

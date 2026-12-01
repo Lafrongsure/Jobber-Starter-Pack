@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../checklist/presentation/checklist_page.dart';
 import '../../dashboard/presentation/dashboard_page.dart';
@@ -43,25 +44,22 @@ class _MainNavigationState
           NavigationBar(
         selectedIndex: currentIndex,
         onDestinationSelected: _openTab,
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon:
-                Icon(Icons.home),
-            label: 'หน้าหลัก',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: context.tr('หน้าหลัก', 'Home'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.fact_check_outlined),
-            selectedIcon:
-                Icon(Icons.fact_check),
-            label: 'เช็กลิสต์',
+            icon: const Icon(Icons.fact_check_outlined),
+            selectedIcon: const Icon(Icons.fact_check),
+            label: context.tr('เช็กลิสต์', 'Checklist'),
           ),
           NavigationDestination(
             icon:
                 Icon(Icons.person_outline),
-            selectedIcon:
-                Icon(Icons.person),
-            label: 'โปรไฟล์',
+            selectedIcon: const Icon(Icons.person),
+            label: context.tr('โปรไฟล์', 'Profile'),
           ),
         ],
       ),

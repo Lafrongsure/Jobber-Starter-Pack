@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../domain/guide_data.dart';
@@ -23,7 +24,7 @@ class LinksPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ลิงก์และแอปทางการ'),
+        title: Text(context.tr('ลิงก์และแอปทางการ', 'Official links')),
         centerTitle: true,
       ),
       body: ListView(

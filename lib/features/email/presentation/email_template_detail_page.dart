@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import 'package:flutter/services.dart';
 
 import '../domain/email_template.dart';
@@ -178,7 +179,7 @@ class _EmailTemplateDetailPageState
             child: FilledButton.icon(
               onPressed: () => _copy(filled.body, 'เนื้อหาอีเมล'),
               icon: const Icon(Icons.copy),
-              label: const Text('คัดลอกเนื้อหาอีเมล'),
+              label: Text(context.tr('คัดลอกเนื้อหาอีเมล', 'Copy email body')),
             ),
           ),
           if (widget.template.tips.isNotEmpty) ...[

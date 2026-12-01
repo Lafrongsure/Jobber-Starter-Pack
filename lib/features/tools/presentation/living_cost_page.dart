@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 
 import '../../../core/storage/app_storage.dart';
@@ -87,7 +88,7 @@ class _LivingCostPageState extends State<LivingCostPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ค่าครองชีพในเมือง'),
+        title: Text(context.tr('ค่าครองชีพในเมือง', 'Cost of living')),
         centerTitle: true,
       ),
       body: ListView(
@@ -117,7 +118,7 @@ class _LivingCostPageState extends State<LivingCostPage> {
           FilledButton.icon(
             onPressed: calculate,
             icon: const Icon(Icons.calculate),
-            label: const Text('คำนวณ'),
+            label: Text(context.tr('คำนวณ', 'Calculate')),
           ),
           if (r != null) ...[
             const SizedBox(height: 24),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 
 import '../domain/interview_questions.dart';
@@ -20,7 +21,7 @@ class _InterviewPageState extends State<InterviewPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('คำถามสัมภาษณ์งาน'),
+        title: Text(context.tr('คำถามสัมภาษณ์งาน', 'Interview questions')),
         centerTitle: true,
         actions: [
           TextButton(

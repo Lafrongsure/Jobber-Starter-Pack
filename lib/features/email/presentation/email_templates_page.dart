@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../domain/email_template.dart';
 import '../domain/email_templates_data.dart';
@@ -39,7 +40,7 @@ class _EmailTemplatesPageState
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('อีเมลงาน'),
+        title: Text(context.tr('อีเมลงาน', 'Work emails')),
         centerTitle: true,
       ),
       body: ListView(

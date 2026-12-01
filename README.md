@@ -29,7 +29,7 @@ The home screen groups every tool into 6 categories — **Job hunting · Salary 
 
 | | Feature | Description |
 |---|---|---|
-| ✅ | **Post-graduation checklist** | 23 to-dos from graduation to your first tax return, filtered by your profile (job seeker / employee / freelancer, student loan, military service). Progress is saved and each item links to the right tool |
+| ✅ | **Post-graduation checklist** | 24 to-dos from graduation to your first tax return, filtered by your profile (job seeker / employee / freelancer, student loan, military service). Progress is saved and each item links to the right tool |
 | ⏰ | **Deadline reminders** | Yearly deadlines (tax filing, 50 Tawi, year-end deductions, military selection, student loan) appear on the home screen when they are coming up |
 | 👤 | **Profile** | Saved on device; personalises the checklist and pre-fills your salary |
 | 💰 | **Net salary calculator** | Monthly take-home pay after social security and estimated income tax |
@@ -53,6 +53,8 @@ The home screen groups every tool into 6 categories — **Job hunting · Salary 
 | 🎓 | **Student loan (กยศ.) guide** | Grace period, first installment, employer deduction and where to check your balance |
 | 📖 | **Workplace glossary** | KPI, Probation, PVD, 50 Tawi, ภ.ง.ด.91 and more — searchable |
 | 🔗 | **Official links** | e-Filing, Social Security, unemployment registration, student loan, job boards, mental-health hotline |
+| 🏠 | **First-time renting** | Tenant rights under the 2025 OCPB rental rules (utility pricing, deposit refund, landlord entry), what to check before signing, move-in and move-out |
+| 🌐 | **Thai / English** | Switch menus and buttons to English from the home screen (long-form content stays in Thai) |
 | 📲 | **Install, share & backup** | Install to the home screen (PWA guide), share via QR code, and back up / move your data between devices |
 | 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |
 

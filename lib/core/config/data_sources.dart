@@ -23,4 +23,9 @@ class DataSources {
     'กรมสวัสดิการและคุ้มครองแรงงาน',
     'https://www.labour.go.th',
   );
+
+  static const consumerProtection = DataSource(
+    'สคบ.',
+    'https://www.ocpb.go.th',
+  );
 }

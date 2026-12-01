@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
@@ -157,7 +158,7 @@ class _TaxPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('ภาษี'),
+        title: Text(context.tr('ภาษี', 'Tax')),
         centerTitle: true,
       ),
 
@@ -264,7 +265,7 @@ class _TaxPageState
                   );
                 },
                 icon: const Icon(Icons.savings_outlined),
-                label: const Text('วางแผนลดหย่อนภาษีเพิ่ม'),
+                label: Text(context.tr('วางแผนลดหย่อนภาษีเพิ่ม', 'Plan tax deductions')),
               ),
             ),
             const SizedBox(height: 32),

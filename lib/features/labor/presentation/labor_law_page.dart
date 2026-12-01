@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
 
@@ -17,13 +18,13 @@ class LaborLawPage extends StatelessWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('กฎหมายแรงงาน'),
+          title: Text(context.tr('กฎหมายแรงงาน', 'Labor law')),
           centerTitle: true,
-          bottom: const TabBar(
+          bottom: TabBar(
             tabs: [
-              Tab(text: 'เจอปัญหา'),
-              Tab(text: 'สิทธิพื้นฐาน'),
-              Tab(text: 'ค่าชดเชย'),
+              Tab(text: context.tr('เจอปัญหา', 'Situations')),
+              Tab(text: context.tr('สิทธิพื้นฐาน', 'Basic rights')),
+              Tab(text: context.tr('ค่าชดเชย', 'Severance')),
             ],
           ),
         ),
@@ -333,7 +334,7 @@ class _SeveranceTabState extends State<_SeveranceTab> {
           child: FilledButton.icon(
             onPressed: calculate,
             icon: const Icon(Icons.calculate),
-            label: const Text('คำนวณค่าชดเชย'),
+            label: Text(context.tr('คำนวณค่าชดเชย', 'Calculate severance')),
           ),
         ),
         if (amount != null) ...[

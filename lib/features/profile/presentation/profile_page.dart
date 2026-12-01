@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/config/app_info.dart';
@@ -77,8 +78,13 @@ class _ProfilePageState extends State<ProfilePage> {
     setState(() {});
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('บันทึกโปรไฟล์แล้ว ✅ เช็กลิสต์ปรับตามข้อมูลของคุณแล้ว'),
+      SnackBar(
+        content: Text(
+          context.tr(
+            'บันทึกโปรไฟล์แล้ว ✅ เช็กลิสต์ปรับตามข้อมูลของคุณแล้ว',
+            'Profile saved ✅ Your checklist has been updated.',
+          ),
+        ),
       ),
     );
   }
@@ -89,14 +95,16 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('โปรไฟล์'),
+        title: Text(context.tr('โปรไฟล์', 'Profile')),
         centerTitle: true,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            isFirstTime ? 'มาทำความรู้จักกันก่อน 👋' : 'ข้อมูลของฉัน 👤',
+            isFirstTime
+                ? context.tr('มาทำความรู้จักกันก่อน 👋', "Let's get to know you 👋")
+                : context.tr('ข้อมูลของฉัน 👤', 'My info 👤'),
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -104,22 +112,26 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           const SizedBox(height: 8),
           Text(
-            'ใช้ปรับเช็กลิสต์ให้ตรงกับคุณ และกรอกเงินเดือนให้อัตโนมัติ '
-            'ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น',
+            context.tr(
+              'ใช้ปรับเช็กลิสต์ให้ตรงกับคุณ และกรอกเงินเดือนให้อัตโนมัติ '
+                  'ข้อมูลเก็บไว้ในเครื่องนี้เท่านั้น',
+              'Used to tailor your checklist and pre-fill your salary. '
+                  'Saved on this device only.',
+            ),
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 24),
           TextField(
             controller: nameController,
-            decoration: const InputDecoration(
-              labelText: 'ชื่อเล่น',
+            decoration: InputDecoration(
+              labelText: context.tr('ชื่อเล่น', 'Nickname'),
               prefixIcon: Icon(Icons.badge_outlined),
               border: OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 24),
-          const Text(
-            'ตอนนี้คุณ…',
+          Text(
+            context.tr('ตอนนี้คุณ…', 'Right now you are…'),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -132,7 +144,7 @@ class _ProfilePageState extends State<ProfilePage> {
             children: [
               for (final option in CareerStatus.values)
                 ChoiceChip(
-                  label: Text(option.label),
+                  label: Text(context.tr(option.label, option.labelEn)),
                   selected: status == option,
                   onSelected: (_) {
                     setState(() {
@@ -150,9 +162,9 @@ class _ProfilePageState extends State<ProfilePage> {
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: const InputDecoration(
-                labelText: 'รายได้ต่อเดือน',
-                hintText: 'เช่น 25000',
+              decoration: InputDecoration(
+                labelText: context.tr('รายได้ต่อเดือน', 'Monthly income'),
+                hintText: context.tr('เช่น 25000', 'e.g. 25000'),
                 prefixIcon: Icon(Icons.payments),
                 border: OutlineInputBorder(),
               ),
@@ -161,7 +173,7 @@ class _ProfilePageState extends State<ProfilePage> {
           const SizedBox(height: 16),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('มีหนี้ กยศ. / กรอ.'),
+            title: Text(context.tr('มีหนี้ กยศ. / กรอ.', 'Have a student loan (กยศ./กรอ.)')),
             value: hasStudentLoan,
             onChanged: (value) {
               setState(() {
@@ -171,9 +183,17 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('ยังต้องเข้ารับการตรวจเลือกทหาร'),
-            subtitle: const Text(
-              'ผู้ชายที่ยังไม่ผ่าน รด. ปี 3 และยังไม่เคยเข้ารับการตรวจเลือก',
+            title: Text(
+              context.tr(
+                'ยังต้องเข้ารับการตรวจเลือกทหาร',
+                'Still need to attend military selection',
+              ),
+            ),
+            subtitle: Text(
+              context.tr(
+                'ผู้ชายที่ยังไม่ผ่าน รด. ปี 3 และยังไม่เคยเข้ารับการตรวจเลือก',
+                'Men without 3 years of ROTC (รด.) who have not been through selection',
+              ),
             ),
             value: needsMilitaryService,
             onChanged: (value) {
@@ -188,14 +208,14 @@ class _ProfilePageState extends State<ProfilePage> {
             child: FilledButton.icon(
               onPressed: save,
               icon: const Icon(Icons.save),
-              label: const Text('บันทึก'),
+              label: Text(context.tr('บันทึก', 'Save')),
             ),
           ),
           const SizedBox(height: 32),
           const Divider(),
           const SizedBox(height: 16),
-          const Text(
-            '✨ เพิ่มเติม',
+          Text(
+            context.tr('✨ เพิ่มเติม', '✨ More'),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -205,16 +225,24 @@ class _ProfilePageState extends State<ProfilePage> {
           if (kIsWeb)
             _moreTile(
               Icons.install_mobile,
-              'ติดตั้งเป็นแอปบนมือถือ',
+              context.tr('ติดตั้งเป็นแอปบนมือถือ', 'Install on your phone'),
               '/install',
             ),
-          _moreTile(Icons.qr_code, 'แชร์แอปให้เพื่อน', '/share'),
-          _moreTile(Icons.backup_outlined, 'สำรอง / ย้ายข้อมูล', '/backup'),
+          _moreTile(
+            Icons.qr_code,
+            context.tr('แชร์แอปให้เพื่อน', 'Share with friends'),
+            '/share',
+          ),
+          _moreTile(
+            Icons.backup_outlined,
+            context.tr('สำรอง / ย้ายข้อมูล', 'Backup & restore'),
+            '/backup',
+          ),
           if (AppInfo.feedbackFormUrl.isNotEmpty)
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.feedback_outlined),
-              title: const Text('ส่งความคิดเห็น / แจ้งปัญหา'),
+              title: Text(context.tr('ส่งความคิดเห็น / แจ้งปัญหา', 'Send feedback / report a problem')),
               trailing: const Icon(Icons.open_in_new, size: 20),
               onTap: () => launchUrl(
                 Uri.parse(AppInfo.feedbackFormUrl),
@@ -224,8 +252,8 @@ class _ProfilePageState extends State<ProfilePage> {
           const SizedBox(height: 16),
           const Divider(),
           const SizedBox(height: 16),
-          const Text(
-            '🎨 หน้าตาแอป',
+          Text(
+            context.tr('🎨 หน้าตาแอป', '🎨 Appearance'),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -236,26 +264,64 @@ class _ProfilePageState extends State<ProfilePage> {
             valueListenable: AppStorage.themeMode,
             builder: (context, mode, _) {
               return SegmentedButton<ThemeMode>(
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: ThemeMode.system,
-                    icon: Icon(Icons.brightness_auto),
-                    label: Text('ตามระบบ'),
+                    icon: const Icon(Icons.brightness_auto),
+                    label: Text(context.tr('ตามระบบ', 'System')),
                   ),
                   ButtonSegment(
                     value: ThemeMode.light,
-                    icon: Icon(Icons.light_mode),
-                    label: Text('สว่าง'),
+                    icon: const Icon(Icons.light_mode),
+                    label: Text(context.tr('สว่าง', 'Light')),
                   ),
                   ButtonSegment(
                     value: ThemeMode.dark,
-                    icon: Icon(Icons.dark_mode),
-                    label: Text('มืด'),
+                    icon: const Icon(Icons.dark_mode),
+                    label: Text(context.tr('มืด', 'Dark')),
                   ),
                 ],
                 selected: {mode},
                 onSelectionChanged: (selection) {
                   AppStorage.saveThemeMode(selection.first);
+                },
+              );
+            },
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            '🌐 ภาษา / Language',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            context.tr(
+              'เปลี่ยนภาษาของเมนูและปุ่ม (เนื้อหาบางส่วนยังเป็นภาษาไทย)',
+              'Changes menus and buttons (some content stays in Thai)',
+            ),
+            style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+          ),
+          const SizedBox(height: 12),
+          ValueListenableBuilder<AppLanguage>(
+            valueListenable: AppStorage.language,
+            builder: (context, language, _) {
+              return SegmentedButton<AppLanguage>(
+                segments: const [
+                  ButtonSegment(
+                    value: AppLanguage.th,
+                    label: Text('ไทย'),
+                  ),
+                  ButtonSegment(
+                    value: AppLanguage.en,
+                    label: Text('English'),
+                  ),
+                ],
+                selected: {language},
+                onSelectionChanged: (selection) {
+                  AppStorage.saveLanguage(selection.first);
                 },
               );
             },

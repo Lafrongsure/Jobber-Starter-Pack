@@ -1,13 +1,14 @@
 /// สถานะหลังเรียนจบ
 enum CareerStatus {
-  seeking('กำลังหางาน'),
-  working('ทำงานประจำแล้ว'),
-  freelance('ฟรีแลนซ์'),
-  furtherStudy('เรียนต่อ');
+  seeking('กำลังหางาน', 'Job hunting'),
+  working('ทำงานประจำแล้ว', 'Employed'),
+  freelance('ฟรีแลนซ์', 'Freelancer'),
+  furtherStudy('เรียนต่อ', 'Further study');
 
   final String label;
+  final String labelEn;
 
-  const CareerStatus(this.label);
+  const CareerStatus(this.label, this.labelEn);
 
   static CareerStatus fromName(String? name) {
     return CareerStatus.values.firstWhere(

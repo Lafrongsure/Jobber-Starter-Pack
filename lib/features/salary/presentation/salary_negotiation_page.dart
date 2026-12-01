@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -96,9 +97,7 @@ class _SalaryNegotiationPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'ต่อรองเงินเดือน',
-        ),
+        title: Text(context.tr('ต่อรองเงินเดือน', 'Salary negotiation')),
         centerTitle: true,
       ),
       body: SingleChildScrollView(
@@ -159,9 +158,7 @@ class _SalaryNegotiationPageState
                 icon: const Icon(
                   Icons.calculate,
                 ),
-                label: const Text(
-                  'ประเมินเงินเดือนที่ต้องการ',
-                ),
+                label: Text(context.tr('ประเมินเงินเดือนที่ต้องการ', 'Estimate target salary')),
               ),
             ),
 

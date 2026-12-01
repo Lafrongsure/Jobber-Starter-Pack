@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../../../core/storage/app_storage.dart';
 import '../../checklist/presentation/deadline_banner.dart';
@@ -55,6 +56,16 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ),
         centerTitle: false,
+        actions: [
+          // เปลี่ยนภาษาได้จากหน้าหลักทันที (คนอ่านไทยไม่ออกจะได้หาเจอ)
+          TextButton.icon(
+            onPressed: () => AppStorage.saveLanguage(
+              context.isEnglish ? AppLanguage.th : AppLanguage.en,
+            ),
+            icon: const Icon(Icons.language),
+            label: Text(context.isEnglish ? 'ไทย' : 'EN'),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -63,7 +74,10 @@ class _DashboardPageState extends State<DashboardPage> {
             controller: searchController,
             onChanged: (value) => setState(() => query = value),
             decoration: InputDecoration(
-              hintText: 'ค้นหา เช่น ภาษี, OT, เรซูเม่',
+              hintText: context.tr(
+                'ค้นหา เช่น ภาษี, OT, เรซูเม่',
+                'Search e.g. tax, OT, resume',
+              ),
               prefixIcon: const Icon(Icons.search),
               suffixIcon: query.isEmpty
                   ? null
@@ -84,7 +98,10 @@ class _DashboardPageState extends State<DashboardPage> {
                 padding: const EdgeInsets.only(top: 24),
                 child: Center(
                   child: Text(
-                    'ไม่พบเครื่องมือที่ค้นหา ลองใช้คำอื่นดูนะ',
+                    context.tr(
+                      'ไม่พบเครื่องมือที่ค้นหา ลองใช้คำอื่นดูนะ',
+                      'No tools found. Try another word.',
+                    ),
                     style: TextStyle(color: Colors.grey.shade600),
                   ),
                 ),
@@ -158,7 +175,7 @@ class _CategoryCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                category.title,
+                context.tr(category.title, category.titleEn),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -169,7 +186,7 @@ class _CategoryCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                category.subtitle,
+                context.tr(category.subtitle, category.subtitleEn),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
@@ -207,24 +224,28 @@ class _WelcomeCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'ยินดีต้อนรับ เด็กจบใหม่! 🎓',
+                Text(
+                  context.tr('ยินดีต้อนรับ เด็กจบใหม่! 🎓', 'Welcome, new grad! 🎓'),
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'บอกเราสั้น ๆ ว่าตอนนี้คุณอยู่ตรงไหน '
-                  'แอปจะทำเช็กลิสต์และเตือนเดดไลน์ที่ตรงกับคุณ (ใช้เวลา 30 วินาที)',
+                Text(
+                  context.tr(
+                    'บอกเราสั้น ๆ ว่าตอนนี้คุณอยู่ตรงไหน '
+                        'แอปจะทำเช็กลิสต์และเตือนเดดไลน์ที่ตรงกับคุณ (ใช้เวลา 30 วินาที)',
+                    'Tell us where you are now and the app will tailor your '
+                        'checklist and deadline reminders (takes 30 seconds).',
+                  ),
                   style: TextStyle(height: 1.5),
                 ),
                 const SizedBox(height: 12),
                 FilledButton.icon(
                   onPressed: onOpenProfile,
                   icon: const Icon(Icons.arrow_forward),
-                  label: const Text('เริ่มตั้งค่า'),
+                  label: Text(context.tr('เริ่มตั้งค่า', 'Get started')),
                 ),
               ],
             ),
@@ -255,24 +276,29 @@ class _InstallTipCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  '📲 ติดตั้งเป็นแอปบนมือถือ',
+                Text(
+                  context.tr('📲 ติดตั้งเป็นแอปบนมือถือ', '📲 Install on your phone'),
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
-                const Text('เพิ่มไอคอนลงหน้าจอโฮม เปิดได้ทันทีแบบเต็มจอ'),
+                Text(
+                  context.tr(
+                    'เพิ่มไอคอนลงหน้าจอโฮม เปิดได้ทันทีแบบเต็มจอ',
+                    'Add an icon to your home screen and open it full screen.',
+                  ),
+                ),
                 Wrap(
                   alignment: WrapAlignment.end,
                   spacing: 4,
                   children: [
                     TextButton(
                       onPressed: AppStorage.dismissInstallTip,
-                      child: const Text('ไม่ต้องแล้ว'),
+                      child: Text(context.tr('ไม่ต้องแล้ว', 'No thanks')),
                     ),
                     TextButton(
                       onPressed: () =>
                           Navigator.pushNamed(context, '/install'),
-                      child: const Text('ดูวิธี'),
+                      child: Text(context.tr('ดูวิธี', 'Show me how')),
                     ),
                   ],
                 ),

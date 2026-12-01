@@ -123,6 +123,16 @@ const List<ChecklistItem> checklistItems = [
     forStatuses: [CareerStatus.working],
   ),
   ChecklistItem(
+    id: 'start_housing',
+    phase: ChecklistPhase.beforeStart,
+    title: 'หาที่พักใกล้ที่ทำงาน (ถ้าต้องย้าย)',
+    detail:
+        'อ่านสัญญาเช่าให้ครบ ถ่ายรูปห้องวันย้ายเข้า และเตรียมเงินก้อนสำหรับเงินประกันกับค่าเช่าล่วงหน้า',
+    route: '/renting',
+    routeLabel: 'เปิดเช่าห้องครั้งแรก',
+    forStatuses: [CareerStatus.working],
+  ),
+  ChecklistItem(
     id: 'start_documents',
     phase: ChecklistPhase.beforeStart,
     title: 'เตรียมเอกสารวันแรก',
