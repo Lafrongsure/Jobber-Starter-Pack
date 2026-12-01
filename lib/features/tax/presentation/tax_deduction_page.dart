@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/widgets/ask_ai_button.dart';
+
 import '../../social_security/domain/social_security_calculator.dart';
 import '../domain/tax_deduction_planner.dart';
 
@@ -122,6 +124,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('วางแผนลดหย่อนภาษี'),
+        actions: const [AskAiButton(topic: 'tax')],
         centerTitle: true,
       ),
       body: ListView(

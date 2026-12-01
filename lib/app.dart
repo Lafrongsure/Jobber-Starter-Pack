@@ -16,6 +16,12 @@ import 'features/labor/presentation/labor_law_page.dart';
 import 'features/tax/presentation/tax_deduction_page.dart';
 import 'features/profile/presentation/profile_page.dart';
 import 'features/checklist/presentation/checklist_page.dart';
+import 'features/interview/presentation/interview_page.dart';
+import 'features/resume/presentation/resume_page.dart';
+import 'features/tools/presentation/ot_page.dart';
+import 'features/tools/presentation/offer_compare_page.dart';
+import 'features/tools/presentation/living_cost_page.dart';
+import 'features/tools/presentation/freelance_tax_page.dart';
 
 class JobberStarterPackApp extends StatelessWidget {
   const JobberStarterPackApp({super.key});
@@ -88,6 +94,15 @@ class JobberStarterPackApp extends StatelessWidget {
         '/profile': (context) => const ProfilePage(),
 
         '/checklist': (context) => const ChecklistPage(),
+
+        '/interview': (context) => const InterviewPage(),
+
+        '/resume': (context) => const ResumePage(),
+
+        '/tools/ot': (context) => const OtPage(),
+        '/tools/offers': (context) => const OfferComparePage(),
+        '/tools/living': (context) => const LivingCostPage(),
+        '/tools/freelance-tax': (context) => const FreelanceTaxPage(),
 
         '/tax-deduction': (context) {
           final arguments =

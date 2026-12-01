@@ -4,12 +4,17 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/profile/domain/user_profile.dart';
+import '../../features/resume/domain/resume_data.dart';
 
 /// เก็บข้อมูลผู้ใช้ไว้ในเครื่อง (shared_preferences)
 /// หน้าต่าง ๆ ฟังการเปลี่ยนแปลงผ่าน ValueNotifier
 class AppStorage {
   static const _profileKey = 'user_profile';
   static const _checklistKey = 'checklist_done';
+  static const _resumeKey = 'resume';
+
+  /// เรซูเม่ที่บันทึกไว้ (null = ยังไม่เคยบันทึก)
+  static ResumeData? resume;
 
   /// null = ยังไม่ได้ตั้งค่าโปรไฟล์
   static final ValueNotifier<UserProfile?> profile =
@@ -32,6 +37,13 @@ class AppStorage {
 
       completedTasks.value =
           (prefs.getStringList(_checklistKey) ?? <String>[]).toSet();
+
+      final resumeJson = prefs.getString(_resumeKey);
+      if (resumeJson != null) {
+        resume = ResumeData.fromJson(
+          jsonDecode(resumeJson) as Map<String, dynamic>,
+        );
+      }
     } catch (error) {
       // ถ้าอ่านไม่ได้ ให้เริ่มจากค่าว่าง แอปยังใช้งานได้ปกติ
       debugPrint('AppStorage load error: $error');
@@ -65,5 +77,12 @@ class AppStorage {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_checklistKey);
+  }
+
+  static Future<void> saveResume(ResumeData value) async {
+    resume = value;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_resumeKey, jsonEncode(value.toJson()));
   }
 }

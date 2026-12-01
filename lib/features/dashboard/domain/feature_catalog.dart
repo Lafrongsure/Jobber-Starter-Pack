@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+
+/// 1 เครื่องมือในแอป
+class FeatureLink {
+  final String emoji;
+  final String title;
+  final String subtitle;
+  final String route;
+
+  const FeatureLink(this.emoji, this.title, this.subtitle, this.route);
+}
+
+/// หมวดบนหน้าหลัก รวมเครื่องมือที่เกี่ยวข้องกันไว้ด้วยกัน
+class FeatureCategory {
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color color;
+
+  /// หัวข้อคำถามแนะนำของ AI สำหรับหมวดนี้
+  final String aiTopic;
+  final List<FeatureLink> items;
+
+  const FeatureCategory({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.color,
+    required this.aiTopic,
+    required this.items,
+  });
+}
+
+const List<FeatureCategory> featureCategories = [
+  FeatureCategory(
+    title: 'หางาน',
+    subtitle: 'เรซูเม่ สัมภาษณ์ ต่อรองเงินเดือน',
+    icon: Icons.work_outline,
+    color: Colors.deepOrange,
+    aiTopic: 'interview',
+    items: [
+      FeatureLink('📝', 'สร้างเรซูเม่', 'กรอกแล้วออกเป็น PDF', '/resume'),
+      FeatureLink('🎤', 'คำถามสัมภาษณ์', 'คลังคำถามแต่ละสายงาน พร้อมฝึกกับ AI', '/interview'),
+      FeatureLink('🤝', 'ต่อรองเงินเดือน', 'เตรียมตัวก่อนคุยเรื่องเงิน', '/salary-negotiation'),
+      FeatureLink('⚖️', 'เทียบข้อเสนองาน', 'บริษัทไหนได้เงินจริงมากกว่า', '/tools/offers'),
+    ],
+  ),
+  FeatureCategory(
+    title: 'เงินเดือนและการเงิน',
+    subtitle: 'เงินเดือนสุทธิ สลิป วางแผนใช้เงิน',
+    icon: Icons.payments_outlined,
+    color: Colors.teal,
+    aiTopic: 'salary',
+    items: [
+      FeatureLink('💰', 'เงินเดือนสุทธิ', 'หักภาษีและประกันสังคมแล้วเหลือเท่าไร', '/salary'),
+      FeatureLink('📄', 'อ่านสลิปเงินเดือน', 'เข้าใจทุกบรรทัดในสลิป', '/payslip'),
+      FeatureLink('📊', 'วางแผนแบ่งเงิน', 'จำเป็น ออม ลงทุน ใช้เล่น', '/financial-planning'),
+      FeatureLink('🏙️', 'ค่าครองชีพในเมือง', 'เงินเดือนนี้พออยู่กรุงเทพฯ ไหม', '/tools/living'),
+      FeatureLink('📈', 'เริ่มต้นลงทุน', 'พื้นฐานสำหรับมือใหม่', '/investment'),
+      FeatureLink('💳', 'เครดิตและหนี้', 'จัดการหนี้ สร้างเครดิตที่ดี', '/debt'),
+    ],
+  ),
+  FeatureCategory(
+    title: 'ภาษี',
+    subtitle: 'คำนวณ ลดหย่อน ฟรีแลนซ์',
+    icon: Icons.receipt_long,
+    color: Colors.indigo,
+    aiTopic: 'tax',
+    items: [
+      FeatureLink('🧾', 'คำนวณภาษี', 'ภาษีเงินเดือนทั้งปี', '/tax'),
+      FeatureLink('🧮', 'วางแผนลดหย่อน', 'ลดหย่อนแล้วประหยัดเท่าไร', '/tax-deduction'),
+      FeatureLink('🧑‍💻', 'ภาษีฟรีแลนซ์', 'โดนหัก 3% แล้วได้คืนหรือจ่ายเพิ่ม', '/tools/freelance-tax'),
+    ],
+  ),
+  FeatureCategory(
+    title: 'สิทธิพนักงาน',
+    subtitle: 'กฎหมายแรงงาน ประกันสังคม OT',
+    icon: Icons.gavel,
+    color: Colors.red,
+    aiTopic: 'labor',
+    items: [
+      FeatureLink('⚖️', 'กฎหมายแรงงาน', 'เจอปัญหาแบบไหน ทำอะไรได้บ้าง', '/labor'),
+      FeatureLink('🏥', 'ประกันสังคม', 'เงินสมทบและสิทธิที่ได้', '/social-security'),
+      FeatureLink('⏰', 'คำนวณค่า OT', 'OT วันทำงาน วันหยุด ได้กี่บาท', '/tools/ot'),
+    ],
+  ),
+  FeatureCategory(
+    title: 'สื่อสารในที่ทำงาน',
+    subtitle: 'อีเมลงาน ภาษาอังกฤษ',
+    icon: Icons.forum_outlined,
+    color: Colors.amber,
+    aiTopic: 'email',
+    items: [
+      FeatureLink('✉️', 'อีเมลงาน', 'template ไทย-อังกฤษ กรอกแล้วคัดลอก', '/email-templates'),
+      FeatureLink('🇬🇧', 'ภาษาอังกฤษในที่ทำงาน', 'ประโยคที่ใช้บ่อย', '/english'),
+    ],
+  ),
+];
+
+/// ค้นหาเครื่องมือจากชื่อหรือคำอธิบาย
+List<FeatureLink> searchFeatures(String query) {
+  final q = query.trim().toLowerCase();
+  if (q.isEmpty) return const [];
+
+  return [
+    for (final category in featureCategories)
+      for (final item in category.items)
+        if (item.title.toLowerCase().contains(q) ||
+            item.subtitle.toLowerCase().contains(q) ||
+            category.title.toLowerCase().contains(q))
+          item,
+  ];
+}

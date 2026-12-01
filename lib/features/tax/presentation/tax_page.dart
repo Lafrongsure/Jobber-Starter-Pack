@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/widgets/ask_ai_button.dart';
+
 import '../domain/tax_calculator.dart';
 import '../domain/tax_profile.dart';
 
@@ -143,6 +145,7 @@ class _TaxPageState
     return Scaffold(
       appBar: AppBar(
         title: const Text('ภาษี'),
+        actions: const [AskAiButton(topic: 'tax')],
         centerTitle: true,
       ),
 

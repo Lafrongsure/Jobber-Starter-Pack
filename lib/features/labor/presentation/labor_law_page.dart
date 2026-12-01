@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/widgets/ask_ai_button.dart';
+
 import '../domain/labor_law_data.dart';
 import '../domain/severance_calculator.dart';
 import 'labor_situation_page.dart';
@@ -14,6 +16,7 @@ class LaborLawPage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('กฎหมายแรงงาน'),
+          actions: const [AskAiButton(topic: 'labor')],
           centerTitle: true,
           bottom: const TabBar(
             tabs: [

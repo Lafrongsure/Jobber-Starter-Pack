@@ -4,6 +4,48 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../core/storage/app_storage.dart';
+
+/// คำถามแนะนำตามหน้าที่ผู้ใช้เปิดมา
+const Map<String, List<String>> _topicSuggestions = {
+  'general': [
+    'เงินเดือนควรแบ่งยังไง?',
+    'ภาษีเงินเดือนคิดยังไง?',
+    'ควรเริ่มลงทุนเมื่อไหร่?',
+    'เตรียมต่อรองเงินเดือนยังไง?',
+  ],
+  'salary': [
+    'เงินเดือนแรกควรแบ่งยังไง?',
+    'ควรเข้ากองทุนสำรองเลี้ยงชีพไหม?',
+    'อ่านสลิปเงินเดือนยังไง?',
+    'ต่อรองเงินเดือนยังไงดี?',
+  ],
+  'tax': [
+    'เงินเดือนเท่าไรถึงต้องเสียภาษี?',
+    'ลดหย่อนภาษีอะไรได้บ้าง?',
+    'ยื่นภาษีออนไลน์ทำยังไง?',
+    '50 ทวิ คืออะไร?',
+  ],
+  'labor': [
+    'ถูกเลิกจ้างได้ค่าชดเชยเท่าไร?',
+    'บริษัทบังคับทำ OT ได้ไหม?',
+    'ทดลองงานไม่ผ่านต้องทำยังไง?',
+    'ลาป่วยต้องใช้ใบรับรองแพทย์ไหม?',
+  ],
+  'email': [
+    'ช่วยเขียนอีเมลลาป่วย',
+    'เขียนอีเมลขอเลื่อนส่งงาน',
+    'ตอบอีเมลหัวหน้าแบบสุภาพ',
+    'ลงท้ายอีเมลภาษาอังกฤษยังไง?',
+  ],
+  'interview': [
+    'คำถามสัมภาษณ์ยอดฮิตมีอะไรบ้าง?',
+    'ช่วยฝึกตอบ "แนะนำตัวเอง"',
+    'ตอบเรื่องจุดอ่อนยังไงดี?',
+    'ควรถามอะไรกลับผู้สัมภาษณ์?',
+  ],
+};
+
 class AiPage extends StatefulWidget {
   const AiPage({super.key});
 
@@ -14,8 +56,15 @@ class AiPage extends StatefulWidget {
 class _AiPageState extends State<AiPage> {
   final TextEditingController messageController =
       TextEditingController();
+  final ScrollController scrollController = ScrollController();
 
   bool isLoading = false;
+
+  /// เริ่มได้รับคำตอบแบบ streaming แล้ว (ซ่อน "กำลังคิด...")
+  bool isStreaming = false;
+
+  String topic = 'general';
+  bool _readArguments = false;
 
   final List<_ChatMessage> messages = [
     const _ChatMessage(
@@ -28,12 +77,8 @@ class _AiPageState extends State<AiPage> {
     ),
   ];
 
-  final List<String> suggestions = [
-    'เงินเดือนควรแบ่งยังไง?',
-    'ภาษีเงินเดือนคิดยังไง?',
-    'ควรเริ่มลงทุนเมื่อไหร่?',
-    'เตรียมต่อรองเงินเดือนยังไง?',
-  ];
+  List<String> get suggestions =>
+      _topicSuggestions[topic] ?? _topicSuggestions['general']!;
 
   // Backend ของ Jobber AI
   // - รันบนมือถือจริง: flutter run --dart-define=API_URL=http://<IP เครื่องคอม>:3000/api/chat
@@ -54,6 +99,67 @@ class _AiPageState extends State<AiPage> {
     return 'http://127.0.0.1:3000/api/chat';
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+
+    if (_readArguments) return;
+    _readArguments = true;
+
+    // เปิดจากหน้าอื่น: {'topic': 'tax', 'message': 'ข้อความตั้งต้น'}
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+    if (arguments is Map) {
+      final argTopic = arguments['topic'];
+      if (argTopic is String && _topicSuggestions.containsKey(argTopic)) {
+        topic = argTopic;
+      }
+
+      final message = arguments['message'];
+      if (message is String && message.isNotEmpty) {
+        messageController.text = message;
+      }
+    }
+  }
+
+  Map<String, dynamic>? get _profilePayload {
+    final profile = AppStorage.profile.value;
+    if (profile == null) return null;
+
+    return {
+      'status': profile.status.label,
+      'monthlySalary': profile.monthlySalary,
+      'hasStudentLoan': profile.hasStudentLoan,
+    };
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (scrollController.hasClients) {
+        scrollController.jumpTo(
+          scrollController.position.maxScrollExtent,
+        );
+      }
+    });
+  }
+
+  void _addReply(String text) {
+    setState(() {
+      messages.add(_ChatMessage(text: text, isUser: false));
+      isLoading = false;
+      isStreaming = false;
+    });
+    _scrollToBottom();
+  }
+
+  String? _errorFrom(String body) {
+    try {
+      final data = jsonDecode(body) as Map<String, dynamic>;
+      return data['error']?.toString();
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> sendMessage() async {
     final text = messageController.text.trim();
 
@@ -61,104 +167,128 @@ class _AiPageState extends State<AiPage> {
       return;
     }
 
-    // แสดงข้อความของผู้ใช้ก่อน
+    // บทสนทนาก่อนหน้า (ไม่รวมข้อความต้อนรับ)
+    final history = [
+      for (final m in messages.skip(1))
+        {
+          'role': m.isUser ? 'user' : 'assistant',
+          'content': m.text,
+        },
+    ];
+
     setState(() {
-      messages.add(
-        _ChatMessage(
-          text: text,
-          isUser: true,
-        ),
-      );
-
+      messages.add(_ChatMessage(text: text, isUser: true));
       isLoading = true;
+      isStreaming = false;
     });
-
     messageController.clear();
+    _scrollToBottom();
+
+    final client = http.Client();
 
     try {
-      final response = await http.post(
-        Uri.parse(apiUrl),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: jsonEncode({
+      final request = http.Request('POST', Uri.parse(apiUrl))
+        ..headers['Content-Type'] = 'application/json'
+        ..headers['Accept'] = 'text/event-stream'
+        ..body = jsonEncode({
           'message': text,
-          // ส่งบทสนทนาก่อนหน้าไปด้วย ให้ AI เข้าใจบริบท
-          // (ไม่รวมข้อความต้อนรับ และข้อความล่าสุดที่เพิ่งส่ง)
-          'history': [
-            for (final m in messages.skip(1).take(messages.length - 2))
-              {
-                'role': m.isUser ? 'user' : 'assistant',
-                'content': m.text,
-              },
-          ],
-        }),
-      );
+          'history': history,
+          'profile': _profilePayload,
+          'stream': true,
+        });
 
-      if (!mounted) {
+      final response = await client
+          .send(request)
+          .timeout(const Duration(seconds: 90));
+
+      if (!mounted) return;
+
+      final contentType = response.headers['content-type'] ?? '';
+
+      if (response.statusCode != 200) {
+        final body = await response.stream.bytesToString();
+        if (!mounted) return;
+        _addReply(
+          _errorFrom(body) ??
+              'ขออภัยค่ะ 😥\nJobber AI ไม่สามารถตอบคำถามได้ในขณะนี้',
+        );
         return;
       }
 
-      if (response.statusCode == 200) {
-        final data =
-            jsonDecode(response.body) as Map<String, dynamic>;
-
-        final reply = data['reply']?.toString();
-
-        setState(() {
-          messages.add(
-            _ChatMessage(
-              text: reply ?? 'ไม่พบคำตอบจาก Jobber AI ค่ะ',
-              isUser: false,
-            ),
-          );
-
-          isLoading = false;
-        });
-      } else {
-        // ใช้ข้อความ error จาก backend ถ้ามี (เช่น ถามถี่เกินไป)
-        String? serverError;
-        try {
-          final data =
-              jsonDecode(response.body) as Map<String, dynamic>;
-          serverError = data['error']?.toString();
-        } catch (_) {
-          serverError = null;
-        }
-
-        setState(() {
-          messages.add(
-            _ChatMessage(
-              text: serverError ??
-                  'ขออภัยค่ะ 😥\n'
-                      'Jobber AI ไม่สามารถตอบคำถามได้ในขณะนี้',
-              isUser: false,
-            ),
-          );
-
-          isLoading = false;
-        });
+      // backend รุ่นเก่าที่ไม่รองรับ streaming: ตอบเป็น JSON ทีเดียว
+      if (!contentType.contains('text/event-stream')) {
+        final body = await response.stream.bytesToString();
+        if (!mounted) return;
+        final data = jsonDecode(body) as Map<String, dynamic>;
+        _addReply(
+          data['reply']?.toString() ?? 'ไม่พบคำตอบจาก Jobber AI ค่ะ',
+        );
+        return;
       }
+
+      // streaming: เพิ่มข้อความว่าง แล้วเติมทีละส่วน
+      final buffer = StringBuffer();
+
+      setState(() {
+        messages.add(const _ChatMessage(text: '', isUser: false));
+        isStreaming = true;
+      });
+
+      await for (final line in response.stream
+          .transform(utf8.decoder)
+          .transform(const LineSplitter())) {
+        if (!line.startsWith('data:')) continue;
+
+        final data = line.substring(5).trim();
+        if (data == '[DONE]') break;
+
+        final json = jsonDecode(data) as Map<String, dynamic>;
+        final delta = json['delta'];
+
+        if (delta is String && delta.isNotEmpty && mounted) {
+          buffer.write(delta);
+          setState(() {
+            messages[messages.length - 1] = _ChatMessage(
+              text: buffer.toString(),
+              isUser: false,
+            );
+          });
+          _scrollToBottom();
+        }
+      }
+
+      if (!mounted) return;
+
+      setState(() {
+        if (buffer.isEmpty) {
+          messages[messages.length - 1] = const _ChatMessage(
+            text: 'ไม่พบคำตอบจาก Jobber AI ค่ะ',
+            isUser: false,
+          );
+        }
+        isLoading = false;
+        isStreaming = false;
+      });
     } catch (error) {
       debugPrint('AI API Error: $error');
 
-      if (!mounted) {
+      if (!mounted) return;
+
+      // ถ้า stream ขาดกลางทาง ให้เก็บข้อความที่ได้ไว้
+      if (isStreaming) {
+        setState(() {
+          isLoading = false;
+          isStreaming = false;
+        });
         return;
       }
 
-      setState(() {
-        messages.add(
-          const _ChatMessage(
-            text:
-                'ไม่สามารถเชื่อมต่อ Jobber AI ได้ค่ะ 😥\n\n'
-                'กรุณาตรวจสอบว่า Backend กำลังทำงานอยู่ '
-                'ที่ port 3000',
-            isUser: false,
-          ),
-        );
-
-        isLoading = false;
-      });
+      _addReply(
+        'ไม่สามารถเชื่อมต่อ Jobber AI ได้ค่ะ 😥\n\n'
+        'กรุณาตรวจสอบว่า Backend กำลังทำงานอยู่',
+      );
+    } finally {
+      client.close();
     }
   }
 
@@ -174,6 +304,7 @@ class _AiPageState extends State<AiPage> {
   @override
   void dispose() {
     messageController.dispose();
+    scrollController.dispose();
     super.dispose();
   }
 
@@ -181,18 +312,20 @@ class _AiPageState extends State<AiPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AI Assistant'),
+        title: const Text('Jobber AI'),
         centerTitle: true,
       ),
       body: Column(
         children: [
           Expanded(
             child: ListView.builder(
+              controller: scrollController,
               padding: const EdgeInsets.all(16),
               itemCount: messages.length +
-                  (isLoading ? 1 : 0),
+                  (isLoading && !isStreaming ? 1 : 0),
               itemBuilder: (context, index) {
                 if (isLoading &&
+                    !isStreaming &&
                     index == messages.length) {
                   return _buildLoadingMessage();
                 }
@@ -250,7 +383,7 @@ class _AiPageState extends State<AiPage> {
                 ),
               ),
             Text(
-              message.text,
+              message.text.isEmpty ? '…' : message.text,
               style: const TextStyle(
                 fontSize: 15,
                 height: 1.5,

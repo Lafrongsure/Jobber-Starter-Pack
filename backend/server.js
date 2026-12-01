@@ -338,8 +338,40 @@ function cleanHistory(history) {
     }));
 }
 
-async function generateAiResponse(message, history) {
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+// ข้อมูลโปรไฟล์จากแอป ใช้ช่วยให้ AI ตอบตรงกับผู้ใช้
+function profileContext(profile) {
+  if (!profile || typeof profile !== 'object') return '';
+
+  const lines = [];
+
+  if (typeof profile.status === 'string' && profile.status.trim()) {
+    lines.push(`- สถานะ: ${profile.status.trim().slice(0, 40)}`);
+  }
+
+  const salary = Number(profile.monthlySalary);
+  if (Number.isFinite(salary) && salary > 0 && salary < 10000000) {
+    lines.push(`- รายได้ต่อเดือน: ${Math.round(salary).toLocaleString('en-US')} บาท`);
+  }
+
+  if (typeof profile.hasStudentLoan === 'boolean') {
+    lines.push(`- มีหนี้ กยศ.: ${profile.hasStudentLoan ? 'มี' : 'ไม่มี'}`);
+  }
+
+  if (lines.length === 0) return '';
+
+  return `\n\nข้อมูลของผู้ใช้ (ใช้ประกอบคำตอบเฉพาะเมื่อเกี่ยวข้อง ไม่ต้องทวนข้อมูลนี้ทุกครั้ง):\n${lines.join('\n')}`;
+}
+
+function buildMessages(message, history, profile) {
+  return [
+    { role: 'system', content: SYSTEM_PROMPT + profileContext(profile) },
+    ...cleanHistory(history),
+    { role: 'user', content: message },
+  ];
+}
+
+function openAiRequest(messages, stream) {
+  return fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -349,13 +381,14 @@ async function generateAiResponse(message, history) {
       model: OPENAI_MODEL,
       temperature: 0.4,
       max_tokens: 800,
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        ...cleanHistory(history),
-        { role: 'user', content: message },
-      ],
+      stream,
+      messages,
     }),
   });
+}
+
+async function generateAiResponse(messages) {
+  const response = await openAiRequest(messages, false);
 
   if (!response.ok) {
     const detail = await response.text();
@@ -372,8 +405,66 @@ async function generateAiResponse(message, history) {
   return reply;
 }
 
+/// อ่านคำตอบจาก OpenAI ทีละส่วน แล้วส่งต่อให้แอปทันที
+async function streamAiResponse(messages, send) {
+  const response = await openAiRequest(messages, true);
+
+  if (!response.ok || !response.body) {
+    const detail = await response.text();
+    throw new Error(`OpenAI API ${response.status}: ${detail.slice(0, 200)}`);
+  }
+
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let sentAny = false;
+
+  try {
+    for await (const chunk of response.body) {
+      buffer += decoder.decode(chunk, { stream: true });
+
+      const lines = buffer.split('\n');
+      buffer = lines.pop();
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('data:')) continue;
+
+        const data = trimmed.slice(5).trim();
+        if (data === '[DONE]') return;
+
+        const delta = JSON.parse(data).choices?.[0]?.delta?.content;
+        if (delta) {
+          send({ delta });
+          sentAny = true;
+        }
+      }
+    }
+  } catch (error) {
+    // ถ้ายังไม่ได้ส่งอะไรออกไป ให้ไปใช้โหมด demo แทน
+    if (!sentAny) throw error;
+    send({ delta: '\n\n(การเชื่อมต่อขัดข้อง ลองถามใหม่อีกครั้งนะคะ)' });
+  }
+
+  if (!sentAny) {
+    throw new Error('OpenAI stream returned no content');
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/// โหมด demo: ส่งข้อความทีละนิดให้ดูเหมือนพิมพ์
+async function streamDemoResponse(message, send) {
+  // แยกตามตัวอักษรจริง (ไม่ตัดอีโมจิกลางตัว)
+  const chars = Array.from(generateDemoResponse(message).trim());
+
+  for (let i = 0; i < chars.length; i += 6) {
+    send({ delta: chars.slice(i, i + 6).join('') });
+    await sleep(15);
+  }
+}
+
 app.post('/api/chat', rateLimit, async (req, res) => {
-  const { message, history } = req.body || {};
+  const { message, history, profile, stream } = req.body || {};
 
   if (typeof message !== 'string' || message.trim() === '') {
     return res.status(400).json({
@@ -382,10 +473,43 @@ app.post('/api/chat', rateLimit, async (req, res) => {
   }
 
   const text = message.trim().slice(0, MAX_MESSAGE_LENGTH);
+  const messages = buildMessages(text, history, profile);
 
+  // ───── แบบ streaming (Server-Sent Events) ─────
+  if (stream === true) {
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders();
+
+    const send = (payload) => {
+      res.write(`data: ${JSON.stringify(payload)}\n\n`);
+    };
+
+    let mode = 'demo';
+
+    if (useRealAi()) {
+      try {
+        await streamAiResponse(messages, send);
+        mode = 'openai';
+      } catch (error) {
+        console.error('OpenAI Stream Error:', error.message);
+      }
+    }
+
+    if (mode === 'demo') {
+      await streamDemoResponse(text, send);
+    }
+
+    send({ done: true, mode });
+    res.write('data: [DONE]\n\n');
+    return res.end();
+  }
+
+  // ───── แบบตอบทีเดียว ─────
   if (useRealAi()) {
     try {
-      const reply = await generateAiResponse(text, history);
+      const reply = await generateAiResponse(messages);
       return res.json({ reply, mode: 'openai' });
     } catch (error) {
       // เรียก AI จริงไม่ได้ ให้ใช้คำตอบ demo แทน แอปจะได้ไม่พัง
