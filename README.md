@@ -31,6 +31,7 @@ Most new graduates in Thailand start their first job without knowing how income 
 | 💳 | **Credit & debt** | Understanding debt and credit |
 | 🤝 | **Salary negotiation** | How to prepare and negotiate your first salary |
 | 📄 | **Payslip reader** | Understand every line on your payslip |
+| ✉️ | **Work email templates** | 12 ready-to-use emails in Thai & English (sick leave, follow-up, resignation, job application…) — fill in the blanks and copy |
 | 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |
 | 🤖 | **Jobber AI (demo)** | Chat assistant for common first-job questions (currently rule-based) |
 
@@ -54,6 +55,7 @@ lib/
 │   ├── financial_planning/
 │   ├── investment/
 │   ├── debt/
+│   ├── email/               # work email templates
 │   ├── english/
 │   ├── ai/                  # chat UI
 │   └── dashboard/
@@ -91,7 +93,6 @@ flutter run --dart-define=API_URL=http://<your-computer-ip>:3000/api/chat
 
 ## 🗺 Roadmap
 
-- [ ] ✉️ Work email templates (sick leave, follow-ups, resignation letter) in Thai & English
 - [ ] ⚖️ Labor law guide — pick a situation, see the relevant sections and where to get help
 - [ ] ✅ Post-graduation checklist with deadline reminders
 - [ ] 🧮 Tax deduction planner

@@ -61,6 +61,12 @@ class DashboardPage extends StatelessWidget {
         color: Colors.cyan,
       ),
       const _DashboardItem(
+        title: 'อีเมลงาน',
+        subtitle: 'template อีเมลพร้อมใช้',
+        icon: Icons.email_outlined,
+        color: Colors.amber,
+      ),
+      const _DashboardItem(
         title: 'English',
         subtitle: 'ภาษาอังกฤษในการทำงาน',
         icon: Icons.language,
@@ -178,6 +184,13 @@ class DashboardPage extends StatelessWidget {
       Navigator.pushNamed(
         context,
         '/payslip',
+      );
+      return;
+    }
+    if (title == 'อีเมลงาน') {
+      Navigator.pushNamed(
+        context,
+        '/email-templates',
       );
       return;
     }
