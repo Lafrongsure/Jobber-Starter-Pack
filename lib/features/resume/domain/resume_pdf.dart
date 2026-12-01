@@ -84,7 +84,7 @@ class ResumePdf {
               child: pw.Row(
                 crossAxisAlignment: pw.CrossAxisAlignment.start,
                 children: [
-                  pw.Text('•  ', style: const pw.TextStyle(fontSize: 10)),
+                  pw.Text('-  ', style: const pw.TextStyle(fontSize: 10)),
                   pw.Expanded(
                     child: pw.Text(
                       bullet,
@@ -162,7 +162,7 @@ class ResumePdf {
         if (data.skillList.isNotEmpty) ...[
           _sectionTitle('Skills'),
           pw.Text(
-            data.skillList.join('  •  '),
+            data.skillList.join('  |  '),
             style: const pw.TextStyle(fontSize: 10, lineSpacing: 1.5),
           ),
         ],
@@ -229,7 +229,7 @@ class ResumePdf {
                       for (final skill in data.skillList)
                         pw.Padding(
                           padding: const pw.EdgeInsets.only(bottom: 3),
-                          child: pw.Text('•  $skill', style: sidebarText),
+                          child: pw.Text('-  $skill', style: sidebarText),
                         ),
                     ],
                     if (data.languages.trim().isNotEmpty) ...[
