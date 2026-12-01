@@ -14,6 +14,8 @@ import 'features/ai/presentation/ai_page.dart';
 import 'features/email/presentation/email_templates_page.dart';
 import 'features/labor/presentation/labor_law_page.dart';
 import 'features/tax/presentation/tax_deduction_page.dart';
+import 'features/profile/presentation/profile_page.dart';
+import 'features/checklist/presentation/checklist_page.dart';
 
 class JobberStarterPackApp extends StatelessWidget {
   const JobberStarterPackApp({super.key});
@@ -82,6 +84,10 @@ class JobberStarterPackApp extends StatelessWidget {
             const EmailTemplatesPage(),
 
         '/labor': (context) => const LaborLawPage(),
+
+        '/profile': (context) => const ProfilePage(),
+
+        '/checklist': (context) => const ChecklistPage(),
 
         '/tax-deduction': (context) {
           final arguments =

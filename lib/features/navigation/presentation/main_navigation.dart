@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../checklist/presentation/checklist_page.dart';
 import '../../dashboard/presentation/dashboard_page.dart';
-
+import '../../profile/presentation/profile_page.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -15,25 +16,31 @@ class _MainNavigationState
     extends State<MainNavigation> {
   int currentIndex = 0;
 
-  final pages = const [
-    DashboardPage(),
-    _ToolsPage(),
-    _ProfilePage(),
-  ];
+  void _openTab(int index) {
+    setState(() {
+      currentIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      const DashboardPage(),
+      ChecklistPage(
+        onOpenProfile: () => _openTab(2),
+      ),
+      const ProfilePage(),
+    ];
+
     return Scaffold(
-      body: pages[currentIndex],
+      body: IndexedStack(
+        index: currentIndex,
+        children: pages,
+      ),
       bottomNavigationBar:
           NavigationBar(
         selectedIndex: currentIndex,
-        onDestinationSelected:
-            (index) {
-          setState(() {
-            currentIndex = index;
-          });
-        },
+        onDestinationSelected: _openTab,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
@@ -42,11 +49,10 @@ class _MainNavigationState
             label: 'หน้าหลัก',
           ),
           NavigationDestination(
-            icon:
-                Icon(Icons.grid_view_outlined),
+            icon: Icon(Icons.fact_check_outlined),
             selectedIcon:
-                Icon(Icons.grid_view),
-            label: 'เครื่องมือ',
+                Icon(Icons.fact_check),
+            label: 'เช็กลิสต์',
           ),
           NavigationDestination(
             icon:
@@ -56,44 +62,6 @@ class _MainNavigationState
             label: 'โปรไฟล์',
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ToolsPage extends StatelessWidget {
-  const _ToolsPage();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          'เครื่องมือ',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ProfilePage extends StatelessWidget {
-  const _ProfilePage();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          'โปรไฟล์',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
       ),
     );
   }

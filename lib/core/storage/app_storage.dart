@@ -1,0 +1,69 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../features/profile/domain/user_profile.dart';
+
+/// เก็บข้อมูลผู้ใช้ไว้ในเครื่อง (shared_preferences)
+/// หน้าต่าง ๆ ฟังการเปลี่ยนแปลงผ่าน ValueNotifier
+class AppStorage {
+  static const _profileKey = 'user_profile';
+  static const _checklistKey = 'checklist_done';
+
+  /// null = ยังไม่ได้ตั้งค่าโปรไฟล์
+  static final ValueNotifier<UserProfile?> profile =
+      ValueNotifier<UserProfile?>(null);
+
+  static final ValueNotifier<Set<String>> completedTasks =
+      ValueNotifier<Set<String>>(<String>{});
+
+  /// เรียกครั้งเดียวตอนเปิดแอป
+  static Future<void> load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      final profileJson = prefs.getString(_profileKey);
+      if (profileJson != null) {
+        profile.value = UserProfile.fromJson(
+          jsonDecode(profileJson) as Map<String, dynamic>,
+        );
+      }
+
+      completedTasks.value =
+          (prefs.getStringList(_checklistKey) ?? <String>[]).toSet();
+    } catch (error) {
+      // ถ้าอ่านไม่ได้ ให้เริ่มจากค่าว่าง แอปยังใช้งานได้ปกติ
+      debugPrint('AppStorage load error: $error');
+    }
+  }
+
+  static Future<void> saveProfile(UserProfile value) async {
+    profile.value = value;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_profileKey, jsonEncode(value.toJson()));
+  }
+
+  static Future<void> setTaskDone(String id, bool done) async {
+    final updated = Set<String>.from(completedTasks.value);
+
+    if (done) {
+      updated.add(id);
+    } else {
+      updated.remove(id);
+    }
+
+    completedTasks.value = updated;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_checklistKey, updated.toList());
+  }
+
+  static Future<void> resetChecklist() async {
+    completedTasks.value = <String>{};
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_checklistKey);
+  }
+}

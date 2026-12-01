@@ -195,6 +195,13 @@ class DashboardPage extends StatelessWidget {
       );
       return;
     }
+    if (title == 'โปรไฟล์') {
+      Navigator.pushNamed(
+        context,
+        '/profile',
+      );
+      return;
+    }
     if (title == 'อีเมลงาน') {
       Navigator.pushNamed(
         context,

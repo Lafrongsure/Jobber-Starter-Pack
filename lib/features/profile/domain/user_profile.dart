@@ -1,0 +1,75 @@
+/// สถานะหลังเรียนจบ
+enum CareerStatus {
+  seeking('กำลังหางาน'),
+  working('ทำงานประจำแล้ว'),
+  freelance('ฟรีแลนซ์'),
+  furtherStudy('เรียนต่อ');
+
+  final String label;
+
+  const CareerStatus(this.label);
+
+  static CareerStatus fromName(String? name) {
+    return CareerStatus.values.firstWhere(
+      (status) => status.name == name,
+      orElse: () => CareerStatus.seeking,
+    );
+  }
+}
+
+class UserProfile {
+  final String name;
+  final CareerStatus status;
+  final double monthlySalary;
+  final bool hasStudentLoan;
+  final bool isMale;
+
+  const UserProfile({
+    this.name = '',
+    this.status = CareerStatus.seeking,
+    this.monthlySalary = 0,
+    this.hasStudentLoan = false,
+    this.isMale = false,
+  });
+
+  bool get hasJob =>
+      status == CareerStatus.working ||
+      status == CareerStatus.freelance;
+
+  UserProfile copyWith({
+    String? name,
+    CareerStatus? status,
+    double? monthlySalary,
+    bool? hasStudentLoan,
+    bool? isMale,
+  }) {
+    return UserProfile(
+      name: name ?? this.name,
+      status: status ?? this.status,
+      monthlySalary: monthlySalary ?? this.monthlySalary,
+      hasStudentLoan: hasStudentLoan ?? this.hasStudentLoan,
+      isMale: isMale ?? this.isMale,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'status': status.name,
+      'monthlySalary': monthlySalary,
+      'hasStudentLoan': hasStudentLoan,
+      'isMale': isMale,
+    };
+  }
+
+  factory UserProfile.fromJson(Map<String, dynamic> json) {
+    return UserProfile(
+      name: json['name'] as String? ?? '',
+      status: CareerStatus.fromName(json['status'] as String?),
+      monthlySalary:
+          (json['monthlySalary'] as num?)?.toDouble() ?? 0,
+      hasStudentLoan: json['hasStudentLoan'] as bool? ?? false,
+      isMale: json['isMale'] as bool? ?? false,
+    );
+  }
+}

@@ -83,6 +83,15 @@ class _AiPageState extends State<AiPage> {
         },
         body: jsonEncode({
           'message': text,
+          // ส่งบทสนทนาก่อนหน้าไปด้วย ให้ AI เข้าใจบริบท
+          // (ไม่รวมข้อความต้อนรับ และข้อความล่าสุดที่เพิ่งส่ง)
+          'history': [
+            for (final m in messages.skip(1).take(messages.length - 2))
+              {
+                'role': m.isUser ? 'user' : 'assistant',
+                'content': m.text,
+              },
+          ],
         }),
       );
 

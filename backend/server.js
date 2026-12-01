@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 
@@ -9,7 +11,7 @@ app.use(express.json());
 app.get('/', (req, res) => {
   res.json({
     message: 'Jobber AI Backend is running 🤖',
-    mode: 'demo',
+    mode: useRealAi() ? 'openai' : 'demo',
   });
 });
 
@@ -257,20 +259,106 @@ AI สามารถช่วยให้ทำงานเร็วขึ้�
 `;
 }
 
-app.post('/api/chat', (req, res) => {
-  try {
-    const { message } = req.body;
+// ───────────── Real AI (OpenAI) ─────────────
+// ใส่ OPENAI_API_KEY ในไฟล์ backend/.env เพื่อใช้ AI จริง
+// ถ้าไม่ใส่ หรือเรียก API ไม่สำเร็จ จะตอบด้วยโหมด demo แทน
+const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+const MAX_MESSAGE_LENGTH = 2000;
+const MAX_HISTORY = 10;
 
-    if (!message || message.trim() === '') {
-      return res.status(400).json({
-        error: 'กรุณาส่งข้อความมาด้วย',
-      });
+const SYSTEM_PROMPT = `คุณคือ "Jobber AI" ผู้ช่วยในแอป Jobber Starter Pack สำหรับเด็กจบใหม่ในประเทศไทย
+หัวข้อที่ช่วยได้: เงินเดือนและการแบ่งเงิน ภาษีเงินได้บุคคลธรรมดา ประกันสังคม การเขียนอีเมลงาน
+สิทธิตามกฎหมายแรงงาน การหางานและสัมภาษณ์ การต่อรองเงินเดือน และการปรับตัวในที่ทำงาน
+
+แนวทางการตอบ:
+- ตอบเป็นภาษาไทย (ถ้าผู้ใช้ถามเป็นภาษาอังกฤษให้ตอบเป็นภาษาอังกฤษ) สุภาพ เป็นกันเอง กระชับ อ่านง่ายบนมือถือ
+- ถ้าเป็นตัวเลขภาษี ประกันสังคม หรือกฎหมาย ให้บอกว่าเป็นข้อมูลโดยประมาณ และแนะนำให้ตรวจสอบกับหน่วยงาน
+  (กรมสรรพากร 1161, สำนักงานประกันสังคม 1506, กรมสวัสดิการและคุ้มครองแรงงาน 1546)
+- ถ้าไม่แน่ใจ ให้บอกตรง ๆ ว่าไม่แน่ใจ ห้ามแต่งตัวเลขหรือมาตรากฎหมายขึ้นมาเอง
+- ไม่แนะนำให้ซื้อหุ้น กองทุน หรือประกันตัวใดตัวหนึ่ง อธิบายหลักการแทน
+- ถ้าผู้ใช้ถามเรื่องที่ไม่เกี่ยวกับการทำงานหรือการเงิน ให้ตอบสั้น ๆ แล้วชวนกลับมาที่หัวข้อของแอป
+- ถ้าผู้ใช้ดูเครียดหรือหมดไฟจากงาน ให้รับฟังอย่างเห็นใจ และแนะนำสายด่วนสุขภาพจิต 1323 ได้`;
+
+function useRealAi() {
+  return Boolean(process.env.OPENAI_API_KEY);
+}
+
+function cleanHistory(history) {
+  if (!Array.isArray(history)) return [];
+
+  return history
+    .filter(
+      (item) =>
+        item &&
+        (item.role === 'user' || item.role === 'assistant') &&
+        typeof item.content === 'string' &&
+        item.content.trim() !== '',
+    )
+    .slice(-MAX_HISTORY)
+    .map((item) => ({
+      role: item.role,
+      content: item.content.slice(0, MAX_MESSAGE_LENGTH),
+    }));
+}
+
+async function generateAiResponse(message, history) {
+  const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
+    },
+    body: JSON.stringify({
+      model: OPENAI_MODEL,
+      temperature: 0.4,
+      max_tokens: 800,
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        ...cleanHistory(history),
+        { role: 'user', content: message },
+      ],
+    }),
+  });
+
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error(`OpenAI API ${response.status}: ${detail.slice(0, 200)}`);
+  }
+
+  const data = await response.json();
+  const reply = data.choices?.[0]?.message?.content?.trim();
+
+  if (!reply) {
+    throw new Error('OpenAI API returned an empty reply');
+  }
+
+  return reply;
+}
+
+app.post('/api/chat', async (req, res) => {
+  const { message, history } = req.body || {};
+
+  if (typeof message !== 'string' || message.trim() === '') {
+    return res.status(400).json({
+      error: 'กรุณาส่งข้อความมาด้วย',
+    });
+  }
+
+  const text = message.trim().slice(0, MAX_MESSAGE_LENGTH);
+
+  if (useRealAi()) {
+    try {
+      const reply = await generateAiResponse(text, history);
+      return res.json({ reply, mode: 'openai' });
+    } catch (error) {
+      // เรียก AI จริงไม่ได้ ให้ใช้คำตอบ demo แทน แอปจะได้ไม่พัง
+      console.error('OpenAI Error:', error.message);
     }
+  }
 
-    const reply = generateDemoResponse(message);
-
+  try {
     res.json({
-      reply,
+      reply: generateDemoResponse(text),
       mode: 'demo',
     });
   } catch (error) {
@@ -286,5 +374,9 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`Jobber AI Backend running on port ${PORT}`);
-  console.log('Mode: DEMO AI 🤖');
+  console.log(
+    useRealAi()
+      ? `Mode: OpenAI (${OPENAI_MODEL}) 🤖`
+      : 'Mode: DEMO AI 🤖 (ใส่ OPENAI_API_KEY ใน .env เพื่อใช้ AI จริง)',
+  );
 });

@@ -23,6 +23,8 @@ Most new graduates in Thailand start their first job without knowing how income 
 
 | | Feature | Description |
 |---|---|---|
+| ✅ | **Post-graduation checklist** | 23 to-dos from graduation to your first tax return, filtered by your profile (job seeker / employee / freelancer, student loan, military service). Progress is saved and each item links to the right tool |
+| 👤 | **Profile** | Saved on device; personalises the checklist and pre-fills your salary |
 | 💰 | **Net salary calculator** | Monthly take-home pay after social security and estimated income tax |
 | 🧾 | **Income tax planner** | Thai progressive tax brackets, employment expense deduction, personal allowance and other deductions |
 | 🧮 | **Tax deduction planner** | Enter insurance, PVD, RMF, Thai ESG, parents' support etc. to see how much tax you save, which items hit their caps, and how much room is left |
@@ -35,7 +37,7 @@ Most new graduates in Thailand start their first job without knowing how income 
 | ✉️ | **Work email templates** | 12 ready-to-use emails in Thai & English (sick leave, follow-up, resignation, job application…) — fill in the blanks and copy |
 | ⚖️ | **Labor law guide** | Pick a situation (laid off, unpaid salary, forced OT, pressured to resign…) to see the relevant sections of the Labor Protection Act and what to do next; basic rights; severance pay calculator |
 | 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |
-| 🤖 | **Jobber AI (demo)** | Chat assistant for common first-job questions (currently rule-based) |
+| 🤖 | **Jobber AI** | Chat assistant powered by OpenAI with a first-jobber system prompt and conversation history; falls back to a rule-based demo when no API key is set |
 
 Calculators are connected: the salary result can be sent straight to the tax planner and the financial planner.
 
@@ -44,13 +46,16 @@ Calculators are connected: the salary result can be sent straight to the tax pla
 ## 🛠 Tech Stack
 
 - **Mobile app:** Flutter (Material 3), Dart
-- **Backend:** Node.js, Express
+- **Backend:** Node.js, Express, OpenAI API
+- **Storage:** shared_preferences (on-device)
 - **Platforms:** Android, iOS, Web, macOS, Windows, Linux
 
 ```
 lib/
 ├── app.dart                 # routes & theme
 ├── features/
+│   ├── checklist/           # post-graduation checklist
+│   ├── profile/             # user profile (saved with shared_preferences)
 │   ├── salary/              # net salary, payslip, negotiation
 │   ├── tax/                 # tax calculator & tax profile
 │   ├── social_security/     # contribution calculator
@@ -88,6 +93,15 @@ npm install
 node server.js        # runs on http://localhost:3000
 ```
 
+To use the real AI, create `backend/.env` (never commit this file):
+
+```env
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-4o-mini   # optional
+```
+
+Without a key the backend answers in demo mode.
+
 The app picks the backend URL automatically (`10.0.2.2` on the Android emulator, `127.0.0.1` elsewhere).
 On a physical phone, pass your computer's IP:
 
@@ -99,9 +113,8 @@ flutter run --dart-define=API_URL=http://<your-computer-ip>:3000/api/chat
 
 ## 🗺 Roadmap
 
-- [ ] ✅ Post-graduation checklist with deadline reminders
-- [ ] 👤 User profile with saved data
-- [ ] 🤖 Connect Jobber AI to a real LLM
+- [ ] 🔔 Deadline reminders (push notifications) for checklist items
+- [ ] ☁️ Deploy the backend so the AI works outside local development
 
 ---
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/storage/app_storage.dart';
+
 import '../../social_security/domain/social_security_calculator.dart';
 import '../../tax/domain/tax_calculator.dart';
 import '../../tax/domain/tax_profile.dart';
@@ -96,6 +98,18 @@ class _SalaryPageState extends State<SalaryPage> {
       netSalary =
           calculatedNetSalary;
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    // กรอกเงินเดือนจากโปรไฟล์ให้อัตโนมัติ
+    final profile = AppStorage.profile.value;
+    if (profile != null && profile.monthlySalary > 0) {
+      salaryController.text =
+          profile.monthlySalary.toStringAsFixed(0);
+    }
   }
 
   @override
