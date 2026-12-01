@@ -25,7 +25,9 @@ class _MainNavigationState
   @override
   Widget build(BuildContext context) {
     final pages = [
-      const DashboardPage(),
+      DashboardPage(
+        onOpenProfile: () => _openTab(2),
+      ),
       ChecklistPage(
         onOpenProfile: () => _openTab(2),
       ),

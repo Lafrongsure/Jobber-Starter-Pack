@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/storage/app_storage.dart';
 import '../../checklist/presentation/deadline_banner.dart';
+import '../../profile/domain/user_profile.dart';
 import '../domain/feature_catalog.dart';
 import 'category_page.dart';
 
 class DashboardPage extends StatefulWidget {
-  const DashboardPage({super.key});
+  /// เปิดแท็บโปรไฟล์ (ส่งมาจาก MainNavigation)
+  final VoidCallback? onOpenProfile;
+
+  const DashboardPage({
+    super.key,
+    this.onOpenProfile,
+  });
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
@@ -84,6 +92,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             for (final item in results) FeatureTile(item: item),
           ] else ...[
+            _WelcomeCard(onOpenProfile: widget.onOpenProfile),
             const DeadlineBanner(),
             GridView.builder(
               shrinkWrap: true,
@@ -173,6 +182,55 @@ class _CategoryCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// แสดงเฉพาะผู้ใช้ใหม่ที่ยังไม่ได้ตั้งค่าโปรไฟล์
+class _WelcomeCard extends StatelessWidget {
+  final VoidCallback? onOpenProfile;
+
+  const _WelcomeCard({this.onOpenProfile});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<UserProfile?>(
+      valueListenable: AppStorage.profile,
+      builder: (context, profile, _) {
+        if (profile != null) return const SizedBox.shrink();
+
+        return Card(
+          color: Colors.indigo.withValues(alpha: 0.08),
+          margin: const EdgeInsets.only(bottom: 12),
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'ยินดีต้อนรับ เด็กจบใหม่! 🎓',
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'บอกเราสั้น ๆ ว่าตอนนี้คุณอยู่ตรงไหน '
+                  'แอปจะทำเช็กลิสต์และเตือนเดดไลน์ที่ตรงกับคุณ (ใช้เวลา 30 วินาที)',
+                  style: TextStyle(height: 1.5),
+                ),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: onOpenProfile,
+                  icon: const Icon(Icons.arrow_forward),
+                  label: const Text('เริ่มตั้งค่า'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

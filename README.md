@@ -1,5 +1,9 @@
 # 💼 Jobber Starter Pack
 
+[![CI](https://github.com/Lafrongsure/Jobber-Starter-Pack/actions/workflows/ci.yml/badge.svg)](https://github.com/Lafrongsure/Jobber-Starter-Pack/actions/workflows/ci.yml)
+
+🌐 **Live demo:** https://lafrongsure.github.io/Jobber-Starter-Pack/
+
 > แอปผู้ช่วยเด็กจบใหม่ — รู้เรื่องเงินเดือน ภาษี ประกันสังคม และการทำงาน ตั้งแต่วันแรกที่เริ่มงาน
 
 **Jobber Starter Pack** helps Thai fresh graduates navigate their first job: calculate net salary and income tax, understand social security, plan their money, and communicate professionally at work.
