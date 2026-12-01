@@ -66,6 +66,15 @@ class JobberStarterPackApp extends StatelessWidget {
 
       initialRoute: '/',
 
+      // เปิดแอปที่หน้าแรกเสมอ แม้ลิงก์ที่ได้รับจะเป็นหน้าย่อย (เช่น /#/links)
+      // เพื่อนที่ได้ลิงก์จะเริ่มจากหน้าหลักทุกครั้ง
+      onGenerateInitialRoutes: (_) => [
+        MaterialPageRoute<void>(
+          settings: const RouteSettings(name: '/'),
+          builder: (context) => const MainNavigation(),
+        ),
+      ],
+
       routes: {
         '/': (context) =>
             const MainNavigation(),
