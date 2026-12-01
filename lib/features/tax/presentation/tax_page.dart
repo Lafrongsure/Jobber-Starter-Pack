@@ -233,6 +233,24 @@ class _TaxPageState
               ),
             ),
 
+            const SizedBox(height: 12),
+
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pushNamed(
+                    context,
+                    '/tax-deduction',
+                    arguments: double.tryParse(
+                      incomeController.text,
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.savings_outlined),
+                label: const Text('วางแผนลดหย่อนภาษีเพิ่ม'),
+              ),
+            ),
             const SizedBox(height: 32),
 
             if (annualIncome > 0)

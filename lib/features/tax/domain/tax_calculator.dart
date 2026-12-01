@@ -72,4 +72,16 @@ class TaxCalculator {
 
     return tax;
   }
+
+  /// อัตราภาษีขั้นสุดท้ายของเงินได้สุทธินี้ (marginal rate)
+  /// เช่น 0.05 = ทุก 1,000 บาทที่ลดหย่อนเพิ่ม ประหยัดภาษีได้ 50 บาท
+  static double marginalRate(double taxableIncome) {
+    for (final bracket in _brackets) {
+      if (taxableIncome <= bracket[0]) {
+        return bracket[1];
+      }
+    }
+
+    return _brackets.last[1];
+  }
 }

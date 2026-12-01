@@ -13,6 +13,7 @@ import 'features/english/presentation/english_page.dart';
 import 'features/ai/presentation/ai_page.dart';
 import 'features/email/presentation/email_templates_page.dart';
 import 'features/labor/presentation/labor_law_page.dart';
+import 'features/tax/presentation/tax_deduction_page.dart';
 
 class JobberStarterPackApp extends StatelessWidget {
   const JobberStarterPackApp({super.key});
@@ -81,6 +82,15 @@ class JobberStarterPackApp extends StatelessWidget {
             const EmailTemplatesPage(),
 
         '/labor': (context) => const LaborLawPage(),
+
+        '/tax-deduction': (context) {
+          final arguments =
+              ModalRoute.of(context)?.settings.arguments;
+
+          return TaxDeductionPage(
+            annualIncome: arguments is double ? arguments : null,
+          );
+        },
       },
     );
   }

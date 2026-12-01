@@ -25,6 +25,7 @@ Most new graduates in Thailand start their first job without knowing how income 
 |---|---|---|
 | 💰 | **Net salary calculator** | Monthly take-home pay after social security and estimated income tax |
 | 🧾 | **Income tax planner** | Thai progressive tax brackets, employment expense deduction, personal allowance and other deductions |
+| 🧮 | **Tax deduction planner** | Enter insurance, PVD, RMF, Thai ESG, parents' support etc. to see how much tax you save, which items hit their caps, and how much room is left |
 | 🏥 | **Social security** | Employee & employer contributions using the 2026–2028 wage ceiling (17,500 THB), with the future ceilings built in |
 | 📊 | **Financial planning** | Split your salary into essentials, savings, investment and lifestyle |
 | 📈 | **Investment basics** | Getting started with investing as a first jobber |
@@ -99,7 +100,6 @@ flutter run --dart-define=API_URL=http://<your-computer-ip>:3000/api/chat
 ## 🗺 Roadmap
 
 - [ ] ✅ Post-graduation checklist with deadline reminders
-- [ ] 🧮 Tax deduction planner
 - [ ] 👤 User profile with saved data
 - [ ] 🤖 Connect Jobber AI to a real LLM
 

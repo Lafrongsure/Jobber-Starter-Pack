@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:firstpay/features/labor/domain/severance_calculator.dart';
 import 'package:firstpay/features/social_security/domain/social_security_calculator.dart';
 import 'package:firstpay/features/tax/domain/tax_calculator.dart';
+import 'package:firstpay/features/tax/domain/tax_deduction_planner.dart';
 import 'package:firstpay/features/tax/domain/tax_profile.dart';
 
 void main() {
@@ -93,6 +94,77 @@ void main() {
 
     test('อายุงาน 20 ปีขึ้นไป ได้ 400 วัน', () {
       expect(SeveranceCalculator.severanceDays(365 * 20), 400);
+    });
+  });
+
+  group('TaxDeductionPlanner', () {
+    test('ซื้อ RMF 20,000 ที่รายได้ 360,000 ประหยัดภาษี 1,000', () {
+      final result = TaxDeductionPlanner.plan(
+        const DeductionInput(
+          annualIncome: 360000,
+          socialSecurity: 10500,
+          rmf: 20000,
+        ),
+        year: 2026,
+      );
+
+      expect(result.taxBefore, closeTo(1975, 0.01));
+      expect(result.taxAfter, closeTo(975, 0.01));
+      expect(result.saved, closeTo(1000, 0.01));
+      expect(result.marginalRate, 0.05);
+    });
+
+    test('ประกันสุขภาพรวมกับประกันชีวิตไม่เกิน 100,000', () {
+      final result = TaxDeductionPlanner.plan(
+        const DeductionInput(
+          annualIncome: 1000000,
+          lifeInsurance: 90000,
+          healthInsurance: 25000,
+        ),
+        year: 2026,
+      );
+
+      final health = result.lines.firstWhere(
+        (line) => line.label == 'ประกันสุขภาพตัวเอง',
+      );
+
+      expect(health.allowed, closeTo(10000, 0.01));
+      expect(health.isCapped, isTrue);
+    });
+
+    test('PVD + RMF รวมกันไม่เกิน 500,000', () {
+      final result = TaxDeductionPlanner.plan(
+        const DeductionInput(
+          annualIncome: 4000000,
+          providentFund: 500000,
+          rmf: 100000,
+        ),
+        year: 2026,
+      );
+
+      final rmf = result.lines.firstWhere(
+        (line) => line.label == 'RMF',
+      );
+
+      expect(rmf.allowed, 0);
+      expect(result.rmfRoom, 0);
+    });
+
+    test('รายได้ไม่ถึงเกณฑ์ ไม่ต้องเสียภาษี', () {
+      final result = TaxDeductionPlanner.plan(
+        const DeductionInput(annualIncome: 250000),
+        year: 2026,
+      );
+
+      expect(result.taxBefore, 0);
+    });
+  });
+
+  group('TaxCalculator.marginalRate', () {
+    test('ขั้นภาษีตามเงินได้สุทธิ', () {
+      expect(TaxCalculator.marginalRate(150000), 0);
+      expect(TaxCalculator.marginalRate(200000), 0.05);
+      expect(TaxCalculator.marginalRate(600000), 0.15);
     });
   });
 }
