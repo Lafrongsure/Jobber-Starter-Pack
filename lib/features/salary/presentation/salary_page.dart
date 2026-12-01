@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/format.dart';
+
 import '../../../shared/widgets/ask_ai_button.dart';
 
 import '../../../core/storage/app_storage.dart';
@@ -436,7 +438,7 @@ SizedBox(
           ),
 
           Text(
-            '${amount.toStringAsFixed(2)} บาท',
+            formatBaht(amount),
 
             style: TextStyle(
               fontSize:

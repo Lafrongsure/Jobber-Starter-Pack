@@ -1,5 +1,7 @@
+import '../../../core/config/thai_rates.dart';
+
 class TaxProfile {
-  static const double defaultPersonalAllowance = 60000;
+  static const double defaultPersonalAllowance = ThaiRates.personalAllowance;
 
   final int taxYear;
 
@@ -25,8 +27,8 @@ class TaxProfile {
     this.homeLoanInterestAllowance = 0,
     this.socialSecurityDeduction = 0,
     this.otherDeductions = 0,
-    this.expenseRate = 0.50,
-    this.maximumEmploymentExpense = 100000,
+    this.expenseRate = ThaiRates.employmentExpenseRate,
+    this.maximumEmploymentExpense = ThaiRates.employmentExpenseCap,
   });
 
   double get totalDeductions {

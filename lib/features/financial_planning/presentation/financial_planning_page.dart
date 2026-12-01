@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/format.dart';
+
 class FinancialPlanningPage extends StatefulWidget {
   const FinancialPlanningPage({super.key});
 
@@ -316,7 +318,7 @@ class _BudgetCard extends StatelessWidget {
             ),
 
             Text(
-              '${amount.toStringAsFixed(0)} บาท',
+              formatBaht(amount),
               style: const TextStyle(
                 fontSize: 17,
                 fontWeight:

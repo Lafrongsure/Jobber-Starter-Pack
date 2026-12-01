@@ -1,26 +1,19 @@
+import '../../../core/config/thai_rates.dart';
 import 'tax_profile.dart';
 
 class TaxCalculator {
   /// อัตราภาษีเงินได้บุคคลธรรมดาแบบขั้นบันได
   /// (เพดานบนของขั้น, อัตราภาษี)
-  static const List<List<double>> _brackets = [
-    [150000, 0.00],
-    [300000, 0.05],
-    [500000, 0.10],
-    [750000, 0.15],
-    [1000000, 0.20],
-    [2000000, 0.25],
-    [5000000, 0.30],
-    [double.infinity, 0.35],
-  ];
+  static const List<List<double>> _brackets = ThaiRates.taxBrackets;
 
   /// ค่าใช้จ่ายเงินเดือน 50% ไม่เกินเพดานใน profile (ปกติ 100,000)
   static double calculateExpenses(
     double annualIncome, {
     TaxProfile? profile,
   }) {
-    final rate = profile?.expenseRate ?? 0.5;
-    final maximum = profile?.maximumEmploymentExpense ?? 100000.0;
+    final rate = profile?.expenseRate ?? ThaiRates.employmentExpenseRate;
+    final maximum =
+        profile?.maximumEmploymentExpense ?? ThaiRates.employmentExpenseCap;
 
     final expenses = annualIncome * rate;
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/format.dart';
+
 import '../../../shared/widgets/ask_ai_button.dart';
 
 import '../domain/labor_law_data.dart';
@@ -346,7 +348,7 @@ class _SeveranceTabState extends State<_SeveranceTab> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${amount!.toStringAsFixed(2)} บาท',
+                    formatBaht(amount!),
                     style: const TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,

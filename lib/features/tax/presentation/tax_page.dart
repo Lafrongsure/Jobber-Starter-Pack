@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/format.dart';
+
 import '../../../shared/widgets/ask_ai_button.dart';
 
 import '../domain/tax_calculator.dart';
@@ -429,7 +431,7 @@ class _TaxPageState
           ),
 
           Text(
-            '${amount.toStringAsFixed(2)} บาท',
+            formatBaht(amount),
 
             style: TextStyle(
               fontSize:

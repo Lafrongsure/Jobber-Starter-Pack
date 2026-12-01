@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/profile/domain/user_profile.dart';
@@ -12,6 +12,11 @@ class AppStorage {
   static const _profileKey = 'user_profile';
   static const _checklistKey = 'checklist_done';
   static const _resumeKey = 'resume';
+  static const _themeKey = 'theme_mode';
+
+  /// โหมดสี: ตามระบบ / สว่าง / มืด
+  static final ValueNotifier<ThemeMode> themeMode =
+      ValueNotifier<ThemeMode>(ThemeMode.system);
 
   /// เรซูเม่ที่บันทึกไว้ (null = ยังไม่เคยบันทึก)
   static ResumeData? resume;
@@ -37,6 +42,12 @@ class AppStorage {
 
       completedTasks.value =
           (prefs.getStringList(_checklistKey) ?? <String>[]).toSet();
+
+      final themeName = prefs.getString(_themeKey);
+      themeMode.value = ThemeMode.values.firstWhere(
+        (mode) => mode.name == themeName,
+        orElse: () => ThemeMode.system,
+      );
 
       final resumeJson = prefs.getString(_resumeKey);
       if (resumeJson != null) {
@@ -84,5 +95,12 @@ class AppStorage {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_resumeKey, jsonEncode(value.toJson()));
+  }
+
+  static Future<void> saveThemeMode(ThemeMode mode) async {
+    themeMode.value = mode;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_themeKey, mode.name);
   }
 }

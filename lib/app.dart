@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'core/storage/app_storage.dart';
+
 import 'features/navigation/presentation/main_navigation.dart';
 import 'features/tax/presentation/tax_page.dart';
 import 'features/salary/presentation/salary_page.dart';
@@ -28,15 +30,30 @@ class JobberStarterPackApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: AppStorage.themeMode,
+      builder: (context, themeMode, _) => _buildApp(themeMode),
+    );
+  }
+
+  static ThemeData _buildTheme(Brightness brightness) {
+    return ThemeData(
+      useMaterial3: true,
+      colorSchemeSeed: Colors.indigo,
+      brightness: brightness,
+      fontFamily: 'IBMPlexSansThai',
+    );
+  }
+
+  Widget _buildApp(ThemeMode themeMode) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
       title: 'Jobber Starter Pack',
 
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.indigo,
-      ),
+      theme: _buildTheme(Brightness.light),
+      darkTheme: _buildTheme(Brightness.dark),
+      themeMode: themeMode,
 
       initialRoute: '/',
 

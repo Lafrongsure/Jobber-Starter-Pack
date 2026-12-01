@@ -176,6 +176,45 @@ class _ProfilePageState extends State<ProfilePage> {
               label: const Text('บันทึก'),
             ),
           ),
+          const SizedBox(height: 32),
+          const Divider(),
+          const SizedBox(height: 16),
+          const Text(
+            '🎨 หน้าตาแอป',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 12),
+          ValueListenableBuilder<ThemeMode>(
+            valueListenable: AppStorage.themeMode,
+            builder: (context, mode, _) {
+              return SegmentedButton<ThemeMode>(
+                segments: const [
+                  ButtonSegment(
+                    value: ThemeMode.system,
+                    icon: Icon(Icons.brightness_auto),
+                    label: Text('ตามระบบ'),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.light,
+                    icon: Icon(Icons.light_mode),
+                    label: Text('สว่าง'),
+                  ),
+                  ButtonSegment(
+                    value: ThemeMode.dark,
+                    icon: Icon(Icons.dark_mode),
+                    label: Text('มืด'),
+                  ),
+                ],
+                selected: {mode},
+                onSelectionChanged: (selection) {
+                  AppStorage.saveThemeMode(selection.first);
+                },
+              );
+            },
+          ),
           const SizedBox(height: 24),
         ],
       ),

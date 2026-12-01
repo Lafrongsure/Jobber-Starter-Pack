@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/format.dart';
+
 class DebtPage extends StatefulWidget {
   const DebtPage({super.key});
 
@@ -368,7 +370,7 @@ class _DebtPageState extends State<DebtPage> {
             ),
           ),
           Text(
-            '${amount.toStringAsFixed(0)} บาท',
+            formatBaht(amount),
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,

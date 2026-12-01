@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/format.dart';
+
 class PayslipPage extends StatefulWidget {
   const PayslipPage({super.key});
 
@@ -368,7 +370,7 @@ class _PayslipPageState extends State<PayslipPage> {
                 const SizedBox(height: 10),
 
                 Text(
-                  '${netSalary.toStringAsFixed(0)} บาท',
+                  formatBaht(netSalary),
                   style: const TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.bold,
@@ -378,7 +380,7 @@ class _PayslipPageState extends State<PayslipPage> {
                 const SizedBox(height: 8),
 
                 Text(
-                  'รายรับรวม ${totalIncome.toStringAsFixed(0)} - รายการหัก ${totalDeduction.toStringAsFixed(0)}',
+                  'รายรับรวม ${formatNumber(totalIncome)} - รายการหัก ${formatNumber(totalDeduction)}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.grey.shade600,
@@ -417,7 +419,7 @@ class _PayslipPageState extends State<PayslipPage> {
             ),
           ),
           Text(
-            '${amount.toStringAsFixed(0)} บาท',
+            formatBaht(amount),
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,

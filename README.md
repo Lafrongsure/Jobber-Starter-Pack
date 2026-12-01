@@ -62,6 +62,8 @@ Calculators are connected: the salary result can be sent straight to the tax pla
 - **Backend:** Node.js, Express, OpenAI API
 - **Storage:** shared_preferences (on-device)
 - **PDF:** pdf, printing
+- **Font:** [IBM Plex Sans Thai](https://fonts.google.com/specimen/IBM+Plex+Sans+Thai) (SIL Open Font License)
+- **Theme:** Material 3 with light / dark mode
 - **Platforms:** Android, iOS, Web, macOS, Windows, Linux
 
 ```
@@ -89,6 +91,7 @@ backend/
 ```
 
 Each feature keeps its calculation logic in `domain/` separate from the UI in `presentation/`.
+All yearly tax and social-security figures live in one file: `lib/core/config/thai_rates.dart`.
 
 ---
 

@@ -1,3 +1,4 @@
+import '../../../core/config/thai_rates.dart';
 import '../../social_security/domain/social_security_calculator.dart';
 import 'tax_calculator.dart';
 import 'tax_profile.dart';
@@ -76,18 +77,18 @@ class DeductionResult {
 /// วางแผนลดหย่อนภาษีเงินได้บุคคลธรรมดา (เงินเดือน)
 /// เพดานอ้างอิงสิทธิลดหย่อนปีภาษี 2569 — ตรวจสอบกับกรมสรรพากรทุกปี
 class TaxDeductionPlanner {
-  static const double personalAllowance = 60000;
-  static const double parentAllowance = 30000;
+  static const double personalAllowance = ThaiRates.personalAllowance;
+  static const double parentAllowance = ThaiRates.parentAllowance;
   static const int maxParents = 2;
-  static const double lifeInsuranceCap = 100000;
-  static const double healthInsuranceCap = 25000;
-  static const double parentsHealthInsuranceCap = 15000;
-  static const double providentFundRate = 0.15;
-  static const double rmfRate = 0.30;
-  static const double retirementGroupCap = 500000;
-  static const double thaiEsgRate = 0.30;
-  static const double thaiEsgCap = 300000;
-  static const double homeLoanInterestCap = 100000;
+  static const double lifeInsuranceCap = ThaiRates.lifeInsuranceCap;
+  static const double healthInsuranceCap = ThaiRates.healthInsuranceCap;
+  static const double parentsHealthInsuranceCap = ThaiRates.parentsHealthInsuranceCap;
+  static const double providentFundRate = ThaiRates.providentFundRate;
+  static const double rmfRate = ThaiRates.rmfRate;
+  static const double retirementGroupCap = ThaiRates.retirementGroupCap;
+  static const double thaiEsgRate = ThaiRates.thaiEsgRate;
+  static const double thaiEsgCap = ThaiRates.thaiEsgCap;
+  static const double homeLoanInterestCap = ThaiRates.homeLoanInterestCap;
 
   /// ประกันสังคมที่หักได้สูงสุดต่อปี ตามเพดานค่าจ้างของปีนั้น
   static double socialSecurityCap([int? year]) {

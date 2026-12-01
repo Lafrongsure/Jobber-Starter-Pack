@@ -1,3 +1,5 @@
+import '../../../core/config/thai_rates.dart';
+
 /// คำนวณเงินสมทบประกันสังคม มาตรา 33
 ///
 /// เพดานค่าจ้างตามกฎกระทรวงฯ พ.ศ. 2568 (ปรับแบบขั้นบันได):
@@ -7,18 +9,19 @@
 /// - ตั้งแต่ 2032 (พ.ศ. 2575): ไม่เกิน 23,000 บาท
 /// ค่าจ้างขั้นต่ำที่ใช้คำนวณ 1,650 บาท
 class SocialSecurityCalculator {
-  static const double contributionRate = 0.05;
+  static const double contributionRate = ThaiRates.socialSecurityRate;
 
-  static const double minimumSalaryBase = 1650;
+  static const double minimumSalaryBase = ThaiRates.socialSecurityMinWage;
 
   /// เพดานค่าจ้างของปี ค.ศ. ที่ระบุ (ไม่ระบุ = ปีปัจจุบัน)
   static double maximumSalaryBaseFor([int? year]) {
     final y = year ?? DateTime.now().year;
 
-    if (y >= 2032) return 23000;
-    if (y >= 2029) return 20000;
-    if (y >= 2026) return 17500;
-    return 15000;
+    for (final ceiling in ThaiRates.socialSecurityWageCeilings) {
+      if (y >= ceiling[0]) return ceiling[1];
+    }
+
+    return ThaiRates.socialSecurityWageCeilings.last[1];
   }
 
   /// ฐานเงินเดือนที่ใช้คำนวณประกันสังคม

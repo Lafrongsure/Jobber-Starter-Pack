@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/format.dart';
+
 class SalaryNegotiationPage extends StatefulWidget {
   const SalaryNegotiationPage({super.key});
 
@@ -351,7 +353,7 @@ class _SalaryNegotiationPageState
             ),
           ),
           Text(
-            '${amount.toStringAsFixed(0)} บาท',
+            formatBaht(amount),
             style: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,

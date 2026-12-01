@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../shared/utils/format.dart';
+
 import '../domain/social_security_calculator.dart';
 
 class SocialSecurityPage extends StatefulWidget {
@@ -195,7 +197,7 @@ class _ResultCard extends StatelessWidget {
                   const SizedBox(height: 4),
 
                   Text(
-                    '${amount.toStringAsFixed(2)} บาท/เดือน',
+                    '${formatBaht(amount)}/เดือน',
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight:
@@ -301,7 +303,7 @@ class _AnnualRow
         children: [
           Text(title),
           Text(
-            '${amount.toStringAsFixed(2)} บาท',
+            formatBaht(amount),
             style: const TextStyle(
               fontWeight:
                   FontWeight.bold,
