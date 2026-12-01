@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+
+import 'features/navigation/presentation/main_navigation.dart';
+import 'features/tax/presentation/tax_page.dart';
+import 'features/salary/presentation/salary_page.dart';
+import 'features/social_security/presentation/social_security_page.dart';
+import 'features/financial_planning/presentation/financial_planning_page.dart';
+import 'features/investment/presentation/investment_page.dart';
+import 'features/debt/presentation/debt_page.dart';
+import 'features/salary/presentation/salary_negotiation_page.dart';
+import 'features/salary/presentation/payslip_page.dart';
+import 'features/english/presentation/english_page.dart';
+import 'features/ai/presentation/ai_page.dart';
+
+class FirstPayApp extends StatelessWidget {
+  const FirstPayApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+
+      title: 'FirstPay',
+
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.indigo,
+      ),
+
+      initialRoute: '/',
+
+      routes: {
+        '/': (context) =>
+            const MainNavigation(),
+        '/financial-planning': (context) =>
+            const FinancialPlanningPage(),
+
+        '/tax': (context) {
+            final arguments =
+               ModalRoute.of(context)
+               ?.settings
+               .arguments;
+
+               if (arguments is Map<String, double>) {
+                  return TaxPage(
+                    annualIncome:
+                    arguments['annualIncome'],
+                    socialSecurity:
+                    arguments['socialSecurity'],
+                  );
+                }
+
+              return const TaxPage();
+        },
+
+        '/salary': (context) =>
+            const SalaryPage(),
+        '/salary-negotiation': (context) =>
+            const SalaryNegotiationPage(),
+
+        '/investment': (context) =>
+            const InvestmentPage(),
+
+        '/debt': (context) =>
+            const DebtPage(),
+
+        '/payslip': (context) =>
+            const PayslipPage(),
+
+        '/social-security': (context) =>
+            const SocialSecurityPage(),
+
+        '/english': (context) =>
+            const EnglishPage(),
+
+        '/ai': (context) => const AiPage(),
+      },
+    );
+  }
+}
