@@ -12,15 +12,15 @@ import 'features/salary/presentation/payslip_page.dart';
 import 'features/english/presentation/english_page.dart';
 import 'features/ai/presentation/ai_page.dart';
 
-class FirstPayApp extends StatelessWidget {
-  const FirstPayApp({super.key});
+class JobberStarterPackApp extends StatelessWidget {
+  const JobberStarterPackApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
-      title: 'FirstPay',
+      title: 'Jobber Starter Pack',
 
       theme: ThemeData(
         useMaterial3: true,

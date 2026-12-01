@@ -21,7 +21,7 @@ class _AiPageState extends State<AiPage> {
     const _ChatMessage(
       text:
           'สวัสดีค่ะ 👋\n'
-          'ฉันคือ FirstPay AI ผู้ช่วยเรื่องเงินเดือน ภาษี การเงิน '
+          'ฉันคือ Jobber AI ผู้ช่วยเรื่องเงินเดือน ภาษี การเงิน '
           'การลงทุน และการทำงาน\n\n'
           'มีอะไรให้ช่วยถามได้เลยค่ะ 😊',
       isUser: false,
@@ -35,7 +35,7 @@ class _AiPageState extends State<AiPage> {
     'เตรียมต่อรองเงินเดือนยังไง?',
   ];
 
-  // Backend ของ FirstPay AI
+  // Backend ของ Jobber AI
   // - รันบนมือถือจริง: flutter run --dart-define=API_URL=http://<IP เครื่องคอม>:3000/api/chat
   // - Android emulator ใช้ 10.0.2.2 แทน localhost ของเครื่องคอม
   static const String _apiUrlOverride =
@@ -99,7 +99,7 @@ class _AiPageState extends State<AiPage> {
         setState(() {
           messages.add(
             _ChatMessage(
-              text: reply ?? 'ไม่พบคำตอบจาก FirstPay AI ค่ะ',
+              text: reply ?? 'ไม่พบคำตอบจาก Jobber AI ค่ะ',
               isUser: false,
             ),
           );
@@ -112,7 +112,7 @@ class _AiPageState extends State<AiPage> {
             const _ChatMessage(
               text:
                   'ขออภัยค่ะ 😥\n'
-                  'FirstPay AI ไม่สามารถตอบคำถามได้ในขณะนี้',
+                  'Jobber AI ไม่สามารถตอบคำถามได้ในขณะนี้',
               isUser: false,
             ),
           );
@@ -131,7 +131,7 @@ class _AiPageState extends State<AiPage> {
         messages.add(
           const _ChatMessage(
             text:
-                'ไม่สามารถเชื่อมต่อ FirstPay AI ได้ค่ะ 😥\n\n'
+                'ไม่สามารถเชื่อมต่อ Jobber AI ได้ค่ะ 😥\n\n'
                 'กรุณาตรวจสอบว่า Backend กำลังทำงานอยู่ '
                 'ที่ port 3000',
             isUser: false,
@@ -224,7 +224,7 @@ class _AiPageState extends State<AiPage> {
                   bottom: 6,
                 ),
                 child: Text(
-                  '🤖 FirstPay AI',
+                  '🤖 Jobber AI',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                   ),
@@ -269,7 +269,7 @@ class _AiPageState extends State<AiPage> {
             ),
             SizedBox(width: 10),
             Text(
-              'FirstPay AI กำลังคิด...',
+              'Jobber AI กำลังคิด...',
               style: TextStyle(
                 fontSize: 14,
               ),
@@ -327,7 +327,7 @@ class _AiPageState extends State<AiPage> {
                 },
                 decoration:
                     const InputDecoration(
-                  hintText: 'ถาม FirstPay AI...',
+                  hintText: 'ถาม Jobber AI...',
                   border: OutlineInputBorder(),
                 ),
               ),

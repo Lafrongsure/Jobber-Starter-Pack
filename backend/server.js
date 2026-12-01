@@ -8,7 +8,7 @@ app.use(express.json());
 
 app.get('/', (req, res) => {
   res.json({
-    message: 'FirstPay AI Backend is running 🤖',
+    message: 'Jobber AI Backend is running 🤖',
     mode: 'demo',
   });
 });
@@ -235,7 +235,7 @@ AI สามารถช่วยให้ทำงานเร็วขึ้�
   }
 
   return `
-สวัสดีค่ะ 👋 ฉันคือ FirstPay AI Demo 🤖
+สวัสดีค่ะ 👋 ฉันคือ Jobber AI Demo 🤖
 
 ตอนนี้ฉันสามารถช่วยเรื่อง:
 
@@ -285,6 +285,6 @@ app.post('/api/chat', (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-  console.log(`FirstPay AI Backend running on port ${PORT}`);
+  console.log(`Jobber AI Backend running on port ${PORT}`);
   console.log('Mode: DEMO AI 🤖');
 });

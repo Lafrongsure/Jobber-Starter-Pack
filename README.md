@@ -1,17 +1,110 @@
-# firstpay
+# 💼 Jobber Starter Pack
 
-A new Flutter project.
+> แอปผู้ช่วยเด็กจบใหม่ — รู้เรื่องเงินเดือน ภาษี ประกันสังคม และการทำงาน ตั้งแต่วันแรกที่เริ่มงาน
 
-## Getting Started
+**Jobber Starter Pack** helps Thai fresh graduates navigate their first job: calculate net salary and income tax, understand social security, plan their money, and communicate professionally at work.
 
-This project is a starting point for a Flutter application.
+Most new graduates in Thailand start their first job without knowing how income tax is calculated, why social security is deducted from their salary, or how to write a proper work email. This app puts those answers in one place.
 
-A few resources to get you started if this is your first Flutter project:
+> 🚧 **Status:** in active development — see [Roadmap](#-roadmap)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📸 Screenshots
+
+<!-- เพิ่มรูปไว้ในโฟลเดอร์ docs/screenshots แล้วแก้ชื่อไฟล์ด้านล่าง -->
+| Dashboard | Salary | Tax | AI Assistant |
+|---|---|---|---|
+| ![](docs/screenshots/dashboard.png) | ![](docs/screenshots/salary.png) | ![](docs/screenshots/tax.png) | ![](docs/screenshots/ai.png) |
+
+---
+
+## ✨ Features
+
+| | Feature | Description |
+|---|---|---|
+| 💰 | **Net salary calculator** | Monthly take-home pay after social security and estimated income tax |
+| 🧾 | **Income tax planner** | Thai progressive tax brackets, employment expense deduction, personal allowance and other deductions |
+| 🏥 | **Social security** | Employee & employer contributions using the 2026–2028 wage ceiling (17,500 THB), with the future ceilings built in |
+| 📊 | **Financial planning** | Split your salary into essentials, savings, investment and lifestyle |
+| 📈 | **Investment basics** | Getting started with investing as a first jobber |
+| 💳 | **Credit & debt** | Understanding debt and credit |
+| 🤝 | **Salary negotiation** | How to prepare and negotiate your first salary |
+| 📄 | **Payslip reader** | Understand every line on your payslip |
+| 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |
+| 🤖 | **Jobber AI (demo)** | Chat assistant for common first-job questions (currently rule-based) |
+
+Calculators are connected: the salary result can be sent straight to the tax planner and the financial planner.
+
+---
+
+## 🛠 Tech Stack
+
+- **Mobile app:** Flutter (Material 3), Dart
+- **Backend:** Node.js, Express
+- **Platforms:** Android, iOS, Web, macOS, Windows, Linux
+
+```
+lib/
+├── app.dart                 # routes & theme
+├── features/
+│   ├── salary/              # net salary, payslip, negotiation
+│   ├── tax/                 # tax calculator & tax profile
+│   ├── social_security/     # contribution calculator
+│   ├── financial_planning/
+│   ├── investment/
+│   ├── debt/
+│   ├── english/
+│   ├── ai/                  # chat UI
+│   └── dashboard/
+backend/
+└── server.js                # Jobber AI API (/api/chat)
+```
+
+Each feature keeps its calculation logic in `domain/` separate from the UI in `presentation/`.
+
+---
+
+## 🚀 Getting Started
+
+**Requirements:** Flutter SDK, Node.js 18+
+
+```bash
+# 1. Run the app
+flutter pub get
+flutter run
+
+# 2. Run the AI backend (optional, for the AI Assistant page)
+cd backend
+npm install
+node server.js        # runs on http://localhost:3000
+```
+
+The app picks the backend URL automatically (`10.0.2.2` on the Android emulator, `127.0.0.1` elsewhere).
+On a physical phone, pass your computer's IP:
+
+```bash
+flutter run --dart-define=API_URL=http://<your-computer-ip>:3000/api/chat
+```
+
+---
+
+## 🗺 Roadmap
+
+- [ ] ✉️ Work email templates (sick leave, follow-ups, resignation letter) in Thai & English
+- [ ] ⚖️ Labor law guide — pick a situation, see the relevant sections and where to get help
+- [ ] ✅ Post-graduation checklist with deadline reminders
+- [ ] 🧮 Tax deduction planner
+- [ ] 👤 User profile with saved data
+- [ ] 🤖 Connect Jobber AI to a real LLM
+- [ ] 🧪 Unit tests for tax & social security calculators
+
+---
+
+## ⚠️ Disclaimer
+
+All calculations are estimates for learning purposes. Actual tax and social security amounts depend on individual circumstances — always check with the [Revenue Department](https://www.rd.go.th) and the [Social Security Office](https://www.sso.go.th).
+
+---
+
+Made with ❤️ for every Thai first jobber.

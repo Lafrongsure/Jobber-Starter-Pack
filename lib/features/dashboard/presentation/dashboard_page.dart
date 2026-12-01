@@ -83,7 +83,7 @@ class DashboardPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'FirstPay',
+          'Jobber Starter Pack',
           style: TextStyle(
             fontWeight: FontWeight.bold,
           ),

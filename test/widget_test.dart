@@ -4,14 +4,14 @@ import 'package:firstpay/app.dart';
 
 void main() {
   testWidgets(
-    'FirstPay app loads',
+    'Jobber Starter Pack app loads',
     (tester) async {
       await tester.pumpWidget(
-        const FirstPayApp(),
+        const JobberStarterPackApp(),
       );
 
       expect(
-        find.text('FirstPay'),
+        find.text('Jobber Starter Pack'),
         findsOneWidget,
       );
     },

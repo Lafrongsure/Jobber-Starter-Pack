@@ -1,6 +1,6 @@
 {
-    "name": "firstpay",
-    "short_name": "firstpay",
+    "name": "Jobber Starter Pack",
+    "short_name": "Jobber",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
