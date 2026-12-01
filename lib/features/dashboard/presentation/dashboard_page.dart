@@ -41,6 +41,9 @@ class _DashboardPageState extends State<DashboardPage> {
   @override
   Widget build(BuildContext context) {
     final results = searchFeatures(query);
+    final double textScale = (MediaQuery.textScalerOf(context).scale(16) / 16)
+        .clamp(1.0, 3.0)
+        .toDouble();
 
     return Scaffold(
       appBar: AppBar(
@@ -98,13 +101,13 @@ class _DashboardPageState extends State<DashboardPage> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: featureCategories.length,
-              gridDelegate:
-                  const SliverGridDelegateWithMaxCrossAxisExtent(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 220,
                 crossAxisSpacing: 16,
                 mainAxisSpacing: 16,
-                // ความสูงคงที่ ไม่ผูกกับความกว้าง การ์ดจะไม่ล้นบนจอแคบ
-                mainAxisExtent: 210,
+                // ความสูงไม่ผูกกับความกว้าง (ไม่ล้นบนจอแคบ)
+                // และสูงขึ้นตามขนาดตัวอักษรที่ผู้ใช้ตั้งไว้
+                mainAxisExtent: 110 + 110 * textScale,
               ),
               itemBuilder: (context, index) {
                 final category = featureCategories[index];

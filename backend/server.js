@@ -1,5 +1,8 @@
 require('dotenv').config();
 
+const fs = require('fs');
+const path = require('path');
+
 const express = require('express');
 const cors = require('cors');
 
@@ -316,6 +319,29 @@ const SYSTEM_PROMPT = `คุณคือ "Jobber AI" ผู้ช่วยใ�
 - ถ้าผู้ใช้ถามเรื่องที่ไม่เกี่ยวกับการทำงานหรือการเงิน ให้ตอบสั้น ๆ แล้วชวนกลับมาที่หัวข้อของแอป
 - ถ้าผู้ใช้ดูเครียดหรือหมดไฟจากงาน ให้รับฟังอย่างเห็นใจ และแนะนำสายด่วนสุขภาพจิต 1323 ได้`;
 
+// ข้อมูลที่ตรวจสอบแล้ว (ชุดเดียวกับที่แอปใช้คำนวณ) ให้ AI ใช้ตอบเป็นหลัก
+const KNOWLEDGE = (() => {
+  try {
+    return fs.readFileSync(path.join(__dirname, 'knowledge.md'), 'utf8');
+  } catch (error) {
+    console.warn('knowledge.md not found, AI will answer without reference data');
+    return '';
+  }
+})();
+
+const KNOWLEDGE_PROMPT = KNOWLEDGE
+  ? `
+
+ข้อมูลอ้างอิงที่ตรวจสอบแล้ว ให้ใช้ข้อมูลนี้เป็นหลักเมื่อตอบเรื่องภาษี ประกันสังคม และกฎหมายแรงงาน:
+- ตัวเลข อัตรา และเลขมาตรา ให้ใช้ตามข้อมูลนี้เท่านั้น
+- ถ้าคำถามต้องใช้ข้อมูลที่ไม่มีในนี้ ให้บอกว่าไม่แน่ใจ และแนะนำให้ตรวจสอบกับหน่วยงาน อย่าเดาตัวเลขหรือมาตรา
+- เมื่ออ้างตัวเลขหรือมาตรา ให้บอกที่มา (เช่น "ตาม พ.ร.บ.คุ้มครองแรงงาน มาตรา 118")
+
+<reference>
+${KNOWLEDGE}
+</reference>`
+  : '';
+
 function useRealAi() {
   return Boolean(process.env.OPENAI_API_KEY);
 }
@@ -364,7 +390,10 @@ function profileContext(profile) {
 
 function buildMessages(message, history, profile) {
   return [
-    { role: 'system', content: SYSTEM_PROMPT + profileContext(profile) },
+    {
+      role: 'system',
+      content: SYSTEM_PROMPT + KNOWLEDGE_PROMPT + profileContext(profile),
+    },
     ...cleanHistory(history),
     { role: 'user', content: message },
   ];

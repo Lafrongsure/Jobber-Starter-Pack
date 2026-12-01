@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/source_note.dart';
+import '../../../core/config/data_sources.dart';
 
 import '../../../shared/utils/format.dart';
 import '../../../shared/widgets/number_field.dart';
@@ -89,6 +91,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const SourceNote(sources: [DataSources.revenueDepartment, DataSources.socialSecurityOffice]),
           Text(
             'เงินเดือนสูงกว่าไม่ได้แปลว่าได้เงินจริงมากกว่า '
             'ลองใส่โบนัส กองทุนสำรองเลี้ยงชีพ และค่าเดินทางด้วย',

@@ -13,6 +13,10 @@ class AppStorage {
   static const _checklistKey = 'checklist_done';
   static const _resumeKey = 'resume';
   static const _themeKey = 'theme_mode';
+  static const _inputsKey = 'calculator_inputs';
+
+  /// ค่าที่กรอกล่าสุดในเครื่องคิดเลขแต่ละหน้า: {หน้า: {ช่อง: ค่า}}
+  static Map<String, Map<String, String>> savedInputs = {};
 
   /// โหมดสี: ตามระบบ / สว่าง / มืด
   static final ValueNotifier<ThemeMode> themeMode =
@@ -48,6 +52,15 @@ class AppStorage {
         (mode) => mode.name == themeName,
         orElse: () => ThemeMode.system,
       );
+
+      final inputsJson = prefs.getString(_inputsKey);
+      if (inputsJson != null) {
+        final decoded = jsonDecode(inputsJson) as Map<String, dynamic>;
+        savedInputs = {
+          for (final entry in decoded.entries)
+            entry.key: Map<String, String>.from(entry.value as Map),
+        };
+      }
 
       final resumeJson = prefs.getString(_resumeKey);
       if (resumeJson != null) {
@@ -102,5 +115,15 @@ class AppStorage {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_themeKey, mode.name);
+  }
+
+  static Future<void> saveInputs(
+    String page,
+    Map<String, String> values,
+  ) async {
+    savedInputs = {...savedInputs, page: values};
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_inputsKey, jsonEncode(savedInputs));
   }
 }

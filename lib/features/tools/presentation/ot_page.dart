@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_memory.dart';
+import '../../../shared/widgets/source_note.dart';
+import '../../../core/config/data_sources.dart';
 
 import '../../../core/storage/app_storage.dart';
 import '../../../shared/utils/format.dart';
@@ -24,8 +27,12 @@ class _OtPageState extends State<OtPage> {
   @override
   void initState() {
     super.initState();
+
+    InputMemory.restore('ot', _memoryFields);
     final profile = AppStorage.profile.value;
-    if (profile != null && profile.monthlySalary > 0) {
+    if (salary.text.isEmpty &&
+        profile != null &&
+        profile.monthlySalary > 0) {
       salary.text = profile.monthlySalary.toStringAsFixed(0);
     }
   }
@@ -38,6 +45,14 @@ class _OtPageState extends State<OtPage> {
     super.dispose();
   }
 
+  Map<String, TextEditingController> get _memoryFields => {
+        'salary': salary,
+        'hoursPerDay': hoursPerDay,
+        'weekdayOt': weekdayOt,
+        'holidayWork': holidayWork,
+        'holidayOt': holidayOt,
+      };
+
   void calculate() {
     if (parseNumber(salary.text) <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -47,6 +62,8 @@ class _OtPageState extends State<OtPage> {
     }
 
     FocusScope.of(context).unfocus();
+
+    InputMemory.save('ot', _memoryFields);
 
     setState(() {
       result = OtCalculator.calculate(
@@ -73,6 +90,7 @@ class _OtPageState extends State<OtPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const SourceNote(label: 'พ.ร.บ.คุ้มครองแรงงาน มาตรา 61–63', sources: [DataSources.laborProtection]),
           NumberField(
             controller: salary,
             label: 'เงินเดือน',

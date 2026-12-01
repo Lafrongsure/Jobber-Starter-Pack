@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_memory.dart';
+import '../../../shared/widgets/source_note.dart';
+import '../../../core/config/data_sources.dart';
 
 import '../../../shared/utils/format.dart';
 import '../../../shared/widgets/number_field.dart';
@@ -28,6 +31,20 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+    InputMemory.restore('freelance_tax', _memoryFields);
+  }
+
+  Map<String, TextEditingController> get _memoryFields => {
+        'freelance': freelance,
+        'salary': salary,
+        'withheld': withheld,
+        'socialSecurity': socialSecurity,
+        'deductions': deductions,
+      };
+
   void calculate() {
     if (parseNumber(freelance.text) <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -37,6 +54,8 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
     }
 
     FocusScope.of(context).unfocus();
+
+    InputMemory.save('freelance_tax', _memoryFields);
 
     setState(() {
       result = FreelanceTaxCalculator.calculate(
@@ -64,6 +83,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const SourceNote(sources: [DataSources.revenueDepartment]),
           Text(
             'ผู้ว่าจ้างมักหักภาษี ณ ที่จ่าย 3% ไว้ก่อน '
             'ตอนยื่นภาษีจะรู้ว่าต้องจ่ายเพิ่มหรือได้เงินคืน',

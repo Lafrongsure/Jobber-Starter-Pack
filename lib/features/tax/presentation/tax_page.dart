@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_memory.dart';
+import '../../../shared/widgets/source_note.dart';
+import '../../../core/config/data_sources.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -42,6 +45,12 @@ class _TaxPageState
   static const double personalAllowance =
       TaxProfile.defaultPersonalAllowance;
   double tax = 0;
+
+  Map<String, TextEditingController> get _memoryFields => {
+        'income': incomeController,
+        'socialSecurity': socialSecurityController,
+        'other': otherDeductionController,
+      };
 
   void calculate() {
     final income =
@@ -100,6 +109,8 @@ class _TaxPageState
       profile: profile,
     );
 
+    InputMemory.save('tax', _memoryFields);
+
     setState(() {
       annualIncome = income;
 
@@ -121,6 +132,8 @@ class _TaxPageState
   @override
   void initState() {
   super.initState();
+
+    InputMemory.restore('tax', _memoryFields);
 
   if (widget.annualIncome != null) {
     incomeController.text =
@@ -159,6 +172,7 @@ class _TaxPageState
               CrossAxisAlignment.start,
 
           children: [
+            const SourceNote(sources: [DataSources.revenueDepartment, DataSources.socialSecurityOffice]),
             const Text(
               'วางแผนภาษี 🧾',
               style: TextStyle(
@@ -414,7 +428,8 @@ class _TaxPageState
             MainAxisAlignment.spaceBetween,
 
         children: [
-          Text(
+          Expanded(
+            child: Text(
             title,
 
             style: TextStyle(
@@ -429,6 +444,8 @@ class _TaxPageState
                       : FontWeight.normal,
             ),
           ),
+          ),
+          const SizedBox(width: 12),
 
           Text(
             formatBaht(amount),

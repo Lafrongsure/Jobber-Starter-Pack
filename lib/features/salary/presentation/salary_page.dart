@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_memory.dart';
+import '../../../shared/widgets/source_note.dart';
+import '../../../core/config/data_sources.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -29,6 +32,11 @@ class _SalaryPageState extends State<SalaryPage> {
   double annualTax = 0;
   double monthlyTax = 0;
   double netSalary = 0;
+
+  Map<String, TextEditingController> get _memoryFields => {
+        'salary': salaryController,
+        'bonus': bonusController,
+      };
 
   void calculate() {
     final monthlySalary =
@@ -83,6 +91,8 @@ class _SalaryPageState extends State<SalaryPage> {
         calculatedSocialSecurity -
         calculatedMonthlyTax;
 
+    InputMemory.save('salary', _memoryFields);
+
     setState(() {
       salary = monthlySalary;
       bonus = annualBonus;
@@ -108,9 +118,13 @@ class _SalaryPageState extends State<SalaryPage> {
   void initState() {
     super.initState();
 
+    InputMemory.restore('salary', _memoryFields);
+
     // กรอกเงินเดือนจากโปรไฟล์ให้อัตโนมัติ
     final profile = AppStorage.profile.value;
-    if (profile != null && profile.monthlySalary > 0) {
+    if (salaryController.text.isEmpty &&
+        profile != null &&
+        profile.monthlySalary > 0) {
       salaryController.text =
           profile.monthlySalary.toStringAsFixed(0);
     }
@@ -143,6 +157,7 @@ class _SalaryPageState extends State<SalaryPage> {
               CrossAxisAlignment.start,
 
           children: [
+            const SourceNote(sources: [DataSources.revenueDepartment, DataSources.socialSecurityOffice]),
             const Text(
               'คำนวณเงินเดือน 💰',
               style: TextStyle(
@@ -423,7 +438,8 @@ SizedBox(
             MainAxisAlignment.spaceBetween,
 
         children: [
-          Text(
+          Expanded(
+            child: Text(
             title,
 
             style: TextStyle(
@@ -436,6 +452,8 @@ SizedBox(
                       : FontWeight.normal,
             ),
           ),
+          ),
+          const SizedBox(width: 12),
 
           Text(
             formatBaht(amount),

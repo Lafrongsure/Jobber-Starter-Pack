@@ -33,31 +33,51 @@ class DeadlineBanner extends StatelessWidget {
               Card(
                 color: Colors.orange.withValues(alpha: 0.12),
                 margin: const EdgeInsets.only(bottom: 8),
-                child: ListTile(
-                  leading: Text(
-                    reminder.emoji,
-                    style: const TextStyle(fontSize: 24),
-                  ),
-                  title: Text(
-                    reminder.title,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  subtitle: Text(
-                    '${reminder.detail}\n'
-                    '⏰ ${_daysLeftText(reminder.daysLeft(today))}',
-                  ),
-                  isThreeLine: true,
-                  trailing: reminder.route == null
-                      ? null
-                      : const Icon(Icons.chevron_right),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
                   onTap: reminder.route == null
                       ? null
                       : () => Navigator.pushNamed(
                             context,
                             reminder.route!,
                           ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          reminder.emoji,
+                          style: const TextStyle(fontSize: 24),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                reminder.title,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(reminder.detail),
+                              const SizedBox(height: 2),
+                              Text(
+                                '⏰ ${_daysLeftText(reminder.daysLeft(today))}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (reminder.route != null)
+                          const Icon(Icons.chevron_right),
+                      ],
+                    ),
+                  ),
                 ),
               ),
           ],

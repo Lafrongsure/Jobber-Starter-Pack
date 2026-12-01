@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_memory.dart';
+import '../../../shared/widgets/source_note.dart';
+import '../../../core/config/data_sources.dart';
+import '../../../core/config/thai_rates.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -18,6 +22,16 @@ class _SocialSecurityPageState
 
   double employeeContribution = 0;
   double employerContribution = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    InputMemory.restore('social_security', _memoryFields);
+  }
+
+  Map<String, TextEditingController> get _memoryFields => {
+        'salary': salaryController,
+      };
 
   void calculate() {
     final salary =
@@ -46,6 +60,8 @@ class _SocialSecurityPageState
       salary,
     );
 
+    InputMemory.save('social_security', _memoryFields);
+
     setState(() {
       employeeContribution = employee;
       employerContribution = employer;
@@ -71,6 +87,10 @@ class _SocialSecurityPageState
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
+            const SourceNote(
+              label: 'ข้อมูลปี ${ThaiRates.taxYearBE}',
+              sources: [DataSources.socialSecurityOffice],
+            ),
             const Text(
               'ประกันสังคม 🏥',
               style: TextStyle(
@@ -301,7 +321,10 @@ class _AnnualRow
         mainAxisAlignment:
             MainAxisAlignment.spaceBetween,
         children: [
-          Text(title),
+          Expanded(
+            child: Text(title),
+          ),
+          const SizedBox(width: 12),
           Text(
             formatBaht(amount),
             style: const TextStyle(

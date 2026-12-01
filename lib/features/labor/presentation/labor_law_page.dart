@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/source_note.dart';
+import '../../../core/config/data_sources.dart';
 
 import '../../../shared/utils/format.dart';
 
@@ -57,6 +59,10 @@ class LaborDisclaimer extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SourceNote(
+            label: 'พ.ร.บ.คุ้มครองแรงงาน (ถึงฉบับที่ 9 พ.ศ. 2568)',
+            sources: [DataSources.laborProtection, DataSources.socialSecurityOffice],
+          ),
           const Text(
             '📞 ขอความช่วยเหลือ',
             style: TextStyle(

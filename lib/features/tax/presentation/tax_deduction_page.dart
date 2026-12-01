@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_memory.dart';
+import '../../../shared/widgets/source_note.dart';
+import '../../../core/config/data_sources.dart';
 
 import '../../../shared/widgets/ask_ai_button.dart';
 
@@ -36,6 +39,8 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
   void initState() {
     super.initState();
 
+    InputMemory.restore('tax_deduction', _memoryFields);
+
     if (widget.annualIncome != null && widget.annualIncome! > 0) {
       incomeController.text =
           widget.annualIncome!.toStringAsFixed(0);
@@ -72,6 +77,17 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
     return SocialSecurityCalculator.calculateAnnual(income / 12);
   }
 
+  Map<String, TextEditingController> get _memoryFields => {
+        'income': incomeController,
+        'life': lifeController,
+        'health': healthController,
+        'parentsHealth': parentsHealthController,
+        'pvd': pvdController,
+        'rmf': rmfController,
+        'thaiEsg': thaiEsgController,
+        'homeLoan': homeLoanController,
+      };
+
   void calculate() {
     final income = _read(incomeController);
 
@@ -85,6 +101,8 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
     }
 
     FocusScope.of(context).unfocus();
+
+    InputMemory.save('tax_deduction', _memoryFields);
 
     setState(() {
       result = TaxDeductionPlanner.plan(
@@ -130,6 +148,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const SourceNote(sources: [DataSources.revenueDepartment]),
           const Text(
             'ลดหย่อนแล้วประหยัดเท่าไร? 🧮',
             style: TextStyle(

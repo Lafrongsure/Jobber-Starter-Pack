@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_memory.dart';
 
 import '../../../core/storage/app_storage.dart';
 import '../../../shared/utils/format.dart';
@@ -30,9 +31,13 @@ class _LivingCostPageState extends State<LivingCostPage> {
   void initState() {
     super.initState();
 
+    InputMemory.restore('living_cost', _memoryFields);
+
     // ประมาณเงินสุทธิจากโปรไฟล์ (หักประกันสังคม ยังไม่หักภาษี)
     final profile = AppStorage.profile.value;
-    if (profile != null && profile.monthlySalary > 0) {
+    if (income.text.isEmpty &&
+        profile != null &&
+        profile.monthlySalary > 0) {
       final net = profile.monthlySalary -
           SocialSecurityCalculator.calculate(profile.monthlySalary);
       income.text = net.toStringAsFixed(0);
@@ -48,6 +53,11 @@ class _LivingCostPageState extends State<LivingCostPage> {
     super.dispose();
   }
 
+  Map<String, TextEditingController> get _memoryFields => {
+        'income': income,
+        ...expenseControllers,
+      };
+
   void calculate() {
     if (parseNumber(income.text) <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -57,6 +67,8 @@ class _LivingCostPageState extends State<LivingCostPage> {
     }
 
     FocusScope.of(context).unfocus();
+
+    InputMemory.save('living_cost', _memoryFields);
 
     setState(() {
       result = CostOfLivingCalculator.calculate(

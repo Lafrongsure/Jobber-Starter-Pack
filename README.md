@@ -52,7 +52,7 @@ The home screen groups every tool into 5 categories — **Job hunting · Salary 
 | 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |
 | 🤖 | **Jobber AI** | OpenAI-powered chat that streams answers word by word, knows your profile (status, salary), and offers topic-based suggestions from each page; falls back to a rule-based demo when no API key is set |
 
-Calculators are connected: the salary result can be sent straight to the tax planner and the financial planner.
+Calculators are connected (salary → tax → deductions), remember your last inputs, and every tax, social-security and labor-law page shows the data year and a link to the official source.
 
 ---
 
@@ -92,6 +92,13 @@ backend/
 
 Each feature keeps its calculation logic in `domain/` separate from the UI in `presentation/`.
 All yearly tax and social-security figures live in one file: `lib/core/config/thai_rates.dart`.
+Jobber AI answers from the same verified data (`backend/knowledge.md`), and a test fails if the two files drift apart.
+
+### 🧪 Tests
+
+- **Unit tests** for every calculator (tax, deductions, social security, severance, OT, freelance tax, offers)
+- **Widget tests** for key flows: salary calculation, checklist progress saved to device, and layouts at 1×, 1.5× and 2× text size
+- **Sync test** that keeps the AI's reference data in line with the app's figures
 
 ---
 
