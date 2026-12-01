@@ -20,9 +20,14 @@ class ChecklistItem {
   final String title;
   final String detail;
 
+  /// ภาษาอังกฤษ
+  final String titleEn;
+  final String detailEn;
+
   /// หน้าในแอปที่เกี่ยวข้อง (ถ้ามี)
   final String? route;
   final String? routeLabel;
+  final String? routeLabelEn;
 
   /// แสดงเฉพาะคนที่มีหนี้ กยศ.
   final bool onlyIfStudentLoan;
@@ -38,8 +43,11 @@ class ChecklistItem {
     required this.phase,
     required this.title,
     required this.detail,
+    required this.titleEn,
+    required this.detailEn,
     this.route,
     this.routeLabel,
+    this.routeLabelEn,
     this.onlyIfStudentLoan = false,
     this.onlyIfMilitaryService = false,
     this.forStatuses,

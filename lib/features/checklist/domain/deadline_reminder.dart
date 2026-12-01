@@ -6,6 +6,8 @@ class DeadlineReminder {
   final String emoji;
   final String title;
   final String detail;
+  final String titleEn;
+  final String detailEn;
   final int startMonth;
   final int startDay;
   final int endMonth;
@@ -23,6 +25,8 @@ class DeadlineReminder {
     required this.emoji,
     required this.title,
     required this.detail,
+    required this.titleEn,
+    required this.detailEn,
     required this.startMonth,
     required this.startDay,
     required this.endMonth,
@@ -69,6 +73,8 @@ const List<DeadlineReminder> deadlineReminders = [
     emoji: '🧮',
     title: 'วางแผนลดหย่อนภาษีก่อนสิ้นปี',
     detail: 'ประกันและกองทุนลดหย่อนต้องซื้อภายใน 31 ธ.ค.',
+    titleEn: 'Plan tax deductions before year end',
+    detailEn: 'Insurance and tax-saving funds must be bought by 31 Dec.',
     startMonth: 11,
     startDay: 1,
     endMonth: 12,
@@ -81,6 +87,8 @@ const List<DeadlineReminder> deadlineReminders = [
     emoji: '📄',
     title: 'ขอหนังสือ 50 ทวิ',
     detail: 'ใช้ยื่นภาษี ขอจากบริษัทหรือผู้ว่าจ้าง',
+    titleEn: 'Get your 50 ทวิ certificate',
+    detailEn: 'Needed to file tax. Ask your company or clients.',
     startMonth: 1,
     startDay: 1,
     endMonth: 2,
@@ -92,6 +100,8 @@ const List<DeadlineReminder> deadlineReminders = [
     emoji: '🧾',
     title: 'ยื่นภาษีเงินได้ประจำปี',
     detail: 'แบบกระดาษภายใน 31 มี.ค. ยื่นออนไลน์มักได้ขยายถึงต้น เม.ย.',
+    titleEn: 'File your income tax return',
+    detailEn: 'Paper by 31 Mar; online filing is usually extended to early April.',
     startMonth: 1,
     startDay: 1,
     endMonth: 4,
@@ -104,6 +114,8 @@ const List<DeadlineReminder> deadlineReminders = [
     emoji: '🪖',
     title: 'การตรวจเลือกทหารประจำปี',
     detail: 'จัดช่วง 1–12 เม.ย. เช็กวันและสถานที่กับสัสดีอำเภอ',
+    titleEn: 'Annual military selection',
+    detailEn: 'Held 1–12 April. Check the date and place with your district military office.',
     startMonth: 3,
     startDay: 1,
     endMonth: 4,
@@ -115,6 +127,8 @@ const List<DeadlineReminder> deadlineReminders = [
     emoji: '🎓',
     title: 'ชำระหนี้ กยศ. รายปี',
     detail: 'ถ้าผ่อนแบบรายปี ครบกำหนด 5 ก.ค. เช็กยอดในแอป กยศ. Connect',
+    titleEn: 'Pay your student loan (กยศ.)',
+    detailEn: 'Yearly installments are due 5 July. Check your balance in กยศ. Connect.',
     startMonth: 6,
     startDay: 1,
     endMonth: 7,

@@ -237,7 +237,7 @@ class _ChecklistTile extends StatelessWidget {
             },
           ),
           title: Text(
-            item.title,
+            context.tr(item.title, item.titleEn),
             style: TextStyle(
               decoration: isDone ? TextDecoration.lineThrough : null,
               color: isDone ? Colors.grey : null,
@@ -247,7 +247,7 @@ class _ChecklistTile extends StatelessWidget {
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              item.detail,
+              context.tr(item.detail, item.detailEn),
               style: const TextStyle(height: 1.5),
             ),
             if (item.route != null) ...[
@@ -257,7 +257,12 @@ class _ChecklistTile extends StatelessWidget {
                   Navigator.pushNamed(context, item.route!);
                 },
                 icon: const Icon(Icons.open_in_new, size: 18),
-                label: Text(item.routeLabel ?? context.tr('เปิด', 'Open')),
+                label: Text(
+                  context.tr(
+                    item.routeLabel ?? 'เปิด',
+                    item.routeLabelEn ?? 'Open',
+                  ),
+                ),
               ),
             ],
           ],

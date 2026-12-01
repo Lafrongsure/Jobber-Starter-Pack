@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/app_language.dart';
+
 import '../../../core/storage/app_storage.dart';
 import '../../profile/domain/user_profile.dart';
 import '../domain/deadline_reminder.dart';
@@ -56,16 +58,16 @@ class DeadlineBanner extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                reminder.title,
+                                context.tr(reminder.title, reminder.titleEn),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              Text(reminder.detail),
+                              Text(context.tr(reminder.detail, reminder.detailEn)),
                               const SizedBox(height: 2),
                               Text(
-                                '⏰ ${_daysLeftText(reminder.daysLeft(today))}',
+                                '⏰ ${_daysLeftText(context, reminder.daysLeft(today))}',
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -86,8 +88,8 @@ class DeadlineBanner extends StatelessWidget {
     );
   }
 
-  String _daysLeftText(int days) {
-    if (days <= 0) return 'วันนี้วันสุดท้าย!';
-    return 'เหลืออีก $days วัน';
+  String _daysLeftText(BuildContext context, int days) {
+    if (days <= 0) return context.tr('วันนี้วันสุดท้าย!', 'Today is the last day!');
+    return context.tr('เหลืออีก $days วัน', '$days days left');
   }
 }
