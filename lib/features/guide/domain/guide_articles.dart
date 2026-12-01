@@ -345,4 +345,191 @@ const probationGuide = GuideArticle(
   ],
 );
 
-const guideArticles = [taxFilingGuide, socialSecurityBenefitsGuide, probationGuide];
+
+/// ลาออกและเปลี่ยนงาน
+const resigningGuide = GuideArticle(
+  id: 'resigning',
+  title: 'ลาออกและเปลี่ยนงาน',
+  titleEn: 'Resigning and changing jobs',
+  heading: 'ลาออกให้เรียบร้อย ไม่เสียสิทธิ 🚪',
+  headingEn: 'Leaving a job without losing out 🚪',
+  sourceLabel: 'พ.ร.บ.คุ้มครองแรงงาน มาตรา 17, 67 และข้อมูลประกันสังคม',
+  sourceLabelEn: 'Labor Protection Act sections 17 and 67, and social security rules',
+  sources: [DataSources.laborProtection, DataSources.socialSecurityOffice],
+  sections: [
+    GuideSection(
+      title: '📅 แจ้งล่วงหน้าเท่าไร',
+      titleEn: '📅 How much notice',
+      points: [
+        'ตามกฎหมาย ลูกจ้างที่ลาออกต้องแจ้งเป็นหนังสือก่อนหรือในวันจ่ายเงินเดือนงวดหนึ่ง ให้มีผลในงวดถัดไป (ประมาณ 1 เดือน)',
+        'หลายบริษัทเขียนในสัญญาว่าต้องแจ้ง 30 วัน ดูสัญญาของตัวเองแล้วทำตามนั้น',
+        'การลาออกไม่ต้องรอให้บริษัทอนุมัติ แต่ถ้าออกทันทีโดยไม่แจ้ง แล้วบริษัทพิสูจน์ได้ว่าเสียหาย อาจถูกฟ้องเรียกค่าเสียหายได้',
+      ],
+      pointsEn: [
+        'By law, an employee resigning must give written notice on or before a pay date, taking effect on the next pay date (about one month).',
+        'Many contracts ask for 30 days. Check yours and follow it.',
+        'Your resignation does not need approval, but if you leave immediately without notice and the employer can prove a loss, they may sue for damages.',
+      ],
+    ),
+    GuideSection(
+      title: '✉️ บอกยังไงให้ดูเป็นมืออาชีพ',
+      titleEn: '✉️ Doing it professionally',
+      points: [
+        'บอกหัวหน้าด้วยตัวเองก่อน แล้วค่อยส่งจดหมายหรืออีเมลลาออกเป็นหลักฐาน',
+        'ระบุวันทำงานวันสุดท้ายให้ชัด',
+        'ทำเอกสารส่งต่องาน (handover) ให้คนที่มารับช่วง',
+        'อย่าเพิ่งบอกเพื่อนร่วมงานหรือโพสต์ก่อนหัวหน้ารู้',
+      ],
+      pointsEn: [
+        'Tell your manager in person first, then send a resignation letter or email as a record.',
+        'State your last working day clearly.',
+        'Write a handover document for whoever takes over your work.',
+        'Do not tell colleagues or post about it before your manager knows.',
+      ],
+    ),
+    GuideSection(
+      title: '📄 ขอก่อนวันสุดท้าย',
+      titleEn: '📄 Ask for these before your last day',
+      points: [
+        'หนังสือรับรองการทำงาน: นายจ้างต้องออกให้เมื่อสัญญาจ้างสิ้นสุด ใช้ตอนสมัครงานใหม่',
+        '50 ทวิ ของรายได้ปีนี้ เอาไว้ยื่นภาษีรวมกับที่ทำงานใหม่',
+        'ถามวันจ่ายเงินเดือนงวดสุดท้าย และค่าจ้างวันพักร้อนที่ยังไม่ได้ใช้',
+        'ถ้าแจ้งลาออกถูกต้องและยังมีวันพักร้อนสะสมเหลือ นายจ้างต้องจ่ายค่าจ้างแทนวันที่ไม่ได้ใช้ (มาตรา 67)',
+      ],
+      pointsEn: [
+        'Employment certificate: your employer must issue one when the contract ends. New employers often ask for it.',
+        'Your 50 Tawi for this year, to file tax together with your new job.',
+        'Ask when your final pay arrives and about pay for unused annual leave.',
+        'If you gave proper notice and still have accumulated annual leave, the employer must pay for the unused days (section 67).',
+      ],
+    ),
+    GuideSection(
+      title: '💰 กองทุนสำรองเลี้ยงชีพ (PVD)',
+      titleEn: '💰 Provident fund (PVD)',
+      intro: 'ถ้าบริษัทมี PVD เลือกได้ประมาณนี้ เงื่อนไขแต่ละกองทุนต่างกัน ถาม HR ก่อน',
+      introEn: 'If your company has a provident fund, these are the usual choices. Rules differ by fund, so ask HR.',
+      points: [
+        'เงินสะสมส่วนของเราได้คืนเต็ม ส่วนเงินสมทบของนายจ้างได้มากน้อยตามอายุงานและข้อบังคับกองทุน (อยู่ไม่ถึง 1 ปีอาจไม่ได้เลย)',
+        'ถ้าถอนออกมาตอนอายุงานยังไม่ถึง 5 ปี เงินสมทบนายจ้างและผลประโยชน์ต้องนำไปรวมเสียภาษีปลายปี',
+        'ไม่อยากเสียภาษี: โอนไปกองทุนของที่ทำงานใหม่ คงเงินไว้ในกองทุนเดิม (ถ้ากองทุนอนุญาต) หรือโอนไป RMF for PVD',
+      ],
+      pointsEn: [
+        'Your own contributions come back in full. How much of the employer\'s share you get depends on your years of service and the fund rules (under 1 year may mean none).',
+        'If you withdraw with under 5 years of service, the employer\'s contributions and returns are taxed with your yearly income.',
+        'To avoid that tax: move it to your new employer\'s fund, leave it in the old fund (if allowed), or transfer it to an RMF for PVD.',
+      ],
+    ),
+    GuideSection(
+      title: '🏥 ประกันสังคมช่วงว่างงาน',
+      titleEn: '🏥 Social security between jobs',
+      points: [
+        'ใช้สิทธิรักษาพยาบาลต่อได้อีก 6 เดือน',
+        'ยังไม่มีงานใหม่ ขึ้นทะเบียนว่างงานภายใน 30 วัน ลาออกเองได้ 30% ของค่าจ้าง สูงสุด 90 วัน',
+        'ได้งานใหม่แล้ว บริษัทใหม่จะแจ้งเข้าประกันสังคมให้ เช็กในแอปว่าย้ายนายจ้างแล้ว และเลือกโรงพยาบาลใกล้ที่ทำงานใหม่',
+      ],
+      pointsEn: [
+        'Medical cover continues for 6 months.',
+        'No new job yet? Register as unemployed within 30 days. If you resigned, you get 30% of your wage for up to 90 days.',
+        'Got a new job? Your new employer registers you. Check the app shows the new employer and pick a hospital near your new office.',
+      ],
+    ),
+  ],
+  tip: '💡 อย่าลาออกก่อนได้สัญญาจ้างที่ใหม่เป็นลายลักษณ์อักษร และเผื่อเงินสำรองไว้อย่างน้อย 1–2 เดือนเผื่อเงินเดือนงวดแรกที่ใหม่ออกช้า',
+  tipEn: '💡 Do not resign before you have the new contract in writing, and keep 1–2 months of savings in case your first salary at the new job arrives late.',
+  actions: [
+    GuideAction('/email-templates', 'เทมเพลตจดหมายลาออก', 'Resignation letter template'),
+    GuideAction('/tools/unemployment', 'คำนวณเงินทดแทนว่างงาน', 'Unemployment benefit calculator'),
+    GuideAction('/tools/offers', 'เปรียบเทียบข้อเสนองาน', 'Compare job offers'),
+  ],
+);
+
+/// รู้ทันมิจฉาชีพ
+const scamGuide = GuideArticle(
+  id: 'scams',
+  title: 'รู้ทันมิจฉาชีพ',
+  titleEn: 'Avoiding scams',
+  heading: 'กลโกงที่ชอบหลอกเด็กจบใหม่ 🚨',
+  headingEn: 'Scams that target new graduates 🚨',
+  sourceLabel: 'คำแนะนำจากศูนย์ AOC 1441 และสำนักงานตำรวจแห่งชาติ',
+  sourceLabelEn: 'Advice from the AOC 1441 centre and the Royal Thai Police',
+  sources: [DataSources.policeOnline],
+  sections: [
+    GuideSection(
+      title: '💼 งานหลอก',
+      titleEn: '💼 Fake jobs',
+      points: [
+        '"งานง่าย รายได้สูง" ทำที่บ้าน กดไลก์ รีวิวสินค้า แล้วได้เงิน ช่วงแรกจ่ายจริง ต่อมาให้โอนเงิน "ลงทุน" เพื่อปลดล็อกงานใหญ่',
+        'ให้โอนค่าอบรม ค่าชุด ค่าประกัน หรือค่าเปิดบัญชีก่อนเริ่มงาน งานจริงไม่เก็บเงินคนสมัคร',
+        'ชวนไปทำงานต่างประเทศ ออกค่าตั๋วให้ เงินเดือนสูงมาก แต่ไม่มีสัญญาจ้างชัดเจน อาจถูกพาไปทำงานแก๊งคอลเซ็นเตอร์',
+        'ติดต่อแค่ทาง LINE หรือ Telegram ไม่มีชื่อบริษัทหรือที่อยู่ที่เช็กได้',
+      ],
+      pointsEn: [
+        '"Easy work, high pay" from home: liking posts or writing reviews for money. Early tasks pay out, then you are asked to "invest" to unlock bigger tasks.',
+        'Being asked to pay for training, uniforms, a deposit or opening an account before you start. Real employers do not charge applicants.',
+        'Overseas jobs with free tickets and very high pay but no clear contract. Some lead to forced work in call-centre scam gangs.',
+        'Contact only through LINE or Telegram, with no company name or address you can verify.',
+      ],
+    ),
+    GuideSection(
+      title: '🐴 บัญชีม้า',
+      titleEn: '🐴 Money mule accounts',
+      points: [
+        'ห้ามเปิดบัญชี ให้ยืม หรือขายบัญชีธนาคาร/ซิมการ์ดให้คนอื่นใช้ แม้จะได้ค่าตอบแทน',
+        'เจ้าของบัญชีมีความผิดตามกฎหมายเอง ทั้งโทษจำคุกและปรับ และบัญชีจะถูกอายัด',
+        'ไม่ให้ใครยืมแอปธนาคาร รหัส OTP หรือถ่ายรูปบัตรประชาชนคู่หน้าเพื่อ "สมัครงาน"',
+      ],
+      pointsEn: [
+        'Never open, lend or sell a bank account or SIM card for someone else to use, even for payment.',
+        'The account owner commits a crime, with possible jail time and fines, and the account gets frozen.',
+        'Do not share your banking app, OTP codes, or a selfie holding your ID card "for a job application".',
+      ],
+    ),
+    GuideSection(
+      title: '📞 แอบอ้างหน่วยงาน',
+      titleEn: '📞 Impersonating officials',
+      points: [
+        'โทรมาอ้างเป็นตำรวจ ไปรษณีย์ กรมสรรพากร หรือประกันสังคม บอกว่ามีพัสดุผิดกฎหมาย หรือจะได้เงินคืน',
+        'หน่วยงานรัฐไม่ให้โอนเงินเพื่อ "ตรวจสอบ" และไม่ส่งลิงก์ให้ติดตั้งแอปทาง SMS หรือ LINE',
+        'เงินคืนภาษีโอนเข้าพร้อมเพย์ที่ผูกเลขบัตรประชาชนเอง ไม่ต้องกดลิงก์ใดๆ',
+        'สงสัยให้วางสายแล้วโทรกลับเบอร์ทางการของหน่วยงานนั้นเอง',
+      ],
+      pointsEn: [
+        'Callers claiming to be police, the post office, the Revenue Department or social security, saying you have an illegal parcel or a refund waiting.',
+        'Government agencies never ask you to transfer money "for checking" and do not send app-install links by SMS or LINE.',
+        'Tax refunds go straight to your PromptPay linked to your ID number. No link is needed.',
+        'If in doubt, hang up and call the agency\'s official number yourself.',
+      ],
+    ),
+    GuideSection(
+      title: '🆘 ถ้าโดนหลอกแล้ว',
+      titleEn: '🆘 If you have been scammed',
+      intro: 'ยิ่งแจ้งเร็ว ยิ่งมีโอกาสระงับบัญชีคนร้ายได้ทัน',
+      introEn: 'The sooner you report, the better the chance of freezing the scammer\'s account.',
+      points: [
+        'โทรสายด่วน AOC 1441 ได้ตลอด 24 ชั่วโมง เพื่อขอระงับบัญชีปลายทาง',
+        'แจ้งความออนไลน์ที่ thaipoliceonline.go.th เท่านั้น',
+        'ระวังเพจหรือ LINE ปลอมที่อ้างว่าช่วยตามเงินคืน ศูนย์ AOC ติดต่อผ่านเบอร์ 1441 อย่างเดียว',
+        'โทรแจ้งธนาคารของตัวเองด้วย และเก็บหลักฐาน: สลิป แชต เบอร์โทร ลิงก์',
+      ],
+      pointsEn: [
+        'Call the AOC hotline 1441 (24 hours) to freeze the receiving account.',
+        'File a police report online only at thaipoliceonline.go.th.',
+        'Beware of fake pages or LINE accounts offering to recover your money. The AOC centre only uses the 1441 hotline.',
+        'Also call your own bank, and keep evidence: transfer slips, chats, phone numbers, links.',
+      ],
+    ),
+  ],
+  tip: '🔍 ก่อนสมัครงาน ค้นชื่อบริษัทในระบบของกรมพัฒนาธุรกิจการค้า (DBD DataWarehouse) ว่าจดทะเบียนจริงไหม และดูรีวิวจากคนที่เคยทำงาน',
+  tipEn: '🔍 Before applying, look the company up in the Department of Business Development database (DBD DataWarehouse) to confirm it is registered, and read reviews from past employees.',
+  actions: [
+    GuideAction('/links', 'ลิงก์และแอปทางการ', 'Official links'),
+  ],
+);
+
+const guideArticles = [
+  taxFilingGuide,
+  socialSecurityBenefitsGuide,
+  probationGuide,
+  resigningGuide,
+  scamGuide,
+];

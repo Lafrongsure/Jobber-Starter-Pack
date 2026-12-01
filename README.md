@@ -30,6 +30,8 @@ The home screen groups every tool into 6 categories — **Job hunting · Salary 
 | | Feature | Description |
 |---|---|---|
 | ✅ | **Post-graduation checklist** | 25 to-dos from graduation to your first tax return, filtered by your profile (job seeker / employee / freelancer, student loan, military service). Progress is saved and each item links to the right tool |
+| 📅 | **Add deadlines to your calendar** | One tap adds yearly deadlines (tax filing, student loan, military selection) to Google Calendar as recurring all-day events |
+| 👋 | **First-run welcome** | A 3-step intro that sets up your profile and takes you to the checklist |
 | ⏰ | **Deadline reminders** | Yearly deadlines (tax filing, 50 Tawi, year-end deductions, military selection, student loan) appear on the home screen when they are coming up |
 | 👤 | **Profile** | Saved on device; personalises the checklist and pre-fills your salary |
 | 💰 | **Net salary calculator** | Monthly take-home pay after social security and estimated income tax |
@@ -45,6 +47,7 @@ The home screen groups every tool into 6 categories — **Job hunting · Salary 
 | ✉️ | **Work email templates** | 12 ready-to-use emails in Thai & English (sick leave, follow-up, resignation, job application…) — fill in the blanks and copy |
 | ⚖️ | **Labor law guide** | Pick a situation (laid off, unpaid salary, forced OT, pressured to resign…) to see the relevant sections of the Labor Protection Act and what to do next; basic rights; severance pay calculator |
 | 💼 | **Probation guide** | Rights during probation, the 119/120-day severance rule, notice when you don't pass, and how to pass |
+| 🚪 | **Resigning & changing jobs** | Notice period, what to ask for before your last day, unused annual leave, provident fund options, social security between jobs |
 | 📤 | **Filing tax online** | Step-by-step e-Filing: PND 91 vs 90, what to prepare, entering your 50 Tawi, refunds via PromptPay |
 | 🎤 | **Interview question bank** | Common questions for 9 career fields (TH/EN) with answer tips |
 | 📝 | **Resume builder** | English resume form saved on device, 2 templates (Classic / Modern), export & share as PDF |
@@ -57,6 +60,7 @@ The home screen groups every tool into 6 categories — **Job hunting · Salary 
 | 📖 | **Workplace glossary** | KPI, Probation, PVD, 50 Tawi, ภ.ง.ด.91 and more — searchable |
 | 🔗 | **Official links** | e-Filing, Social Security, unemployment registration, student loan, job boards, mental-health hotline |
 | 🏠 | **First-time renting** | Tenant rights under the 2025 OCPB rental rules (utility pricing, deposit refund, landlord entry), what to check before signing, move-in and move-out |
+| 🚨 | **Avoiding scams** | Fake job ads, mule accounts, callers impersonating officials, and what to do right away (AOC 1441, police online report) |
 | 🌐 | **Thai / English** | Switch menus and buttons to English from the home screen (long-form content stays in Thai) |
 | 📲 | **Install, share & backup** | Install to the home screen (PWA guide), share via QR code, and back up / move your data between devices |
 | 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |

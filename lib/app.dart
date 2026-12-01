@@ -4,6 +4,7 @@ import 'core/i18n/app_language.dart';
 import 'core/storage/app_storage.dart';
 
 import 'features/navigation/presentation/main_navigation.dart';
+import 'features/onboarding/presentation/onboarding_page.dart';
 import 'features/tax/presentation/tax_page.dart';
 import 'features/salary/presentation/salary_page.dart';
 import 'features/social_security/presentation/social_security_page.dart';
@@ -18,6 +19,7 @@ import 'features/labor/presentation/labor_law_page.dart';
 import 'features/tax/presentation/tax_deduction_page.dart';
 import 'features/profile/presentation/profile_page.dart';
 import 'features/checklist/presentation/checklist_page.dart';
+import 'features/checklist/presentation/calendar_page.dart';
 import 'features/interview/presentation/interview_page.dart';
 import 'features/resume/presentation/resume_page.dart';
 import 'features/tools/presentation/ot_page.dart';
@@ -155,7 +157,13 @@ class JobberStarterPackApp extends StatelessWidget {
             const GuideArticlePage(article: socialSecurityBenefitsGuide),
         '/probation': (context) =>
             const GuideArticlePage(article: probationGuide),
+        '/resigning': (context) =>
+            const GuideArticlePage(article: resigningGuide),
+        '/scams': (context) =>
+            const GuideArticlePage(article: scamGuide),
 
+        '/calendar': (context) => const CalendarPage(),
+        '/welcome': (context) => const OnboardingPage(),
         '/install': (context) => const InstallGuidePage(),
         '/share': (context) => const ShareAppPage(),
         '/backup': (context) => const BackupPage(),

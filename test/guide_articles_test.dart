@@ -26,10 +26,10 @@ void main() {
       for (final category in featureCategories)
         for (final item in category.items) item.route,
     ];
-    expect(routes, containsAll(['/tax-filing', '/sso-benefits', '/probation']));
+    expect(routes, containsAll(['/tax-filing', '/sso-benefits', '/probation', '/resigning', '/scams']));
 
     final checklistRoutes = checklistItems.map((item) => item.route);
-    expect(checklistRoutes, containsAll(['/tax-filing', '/sso-benefits', '/probation']));
+    expect(checklistRoutes, containsAll(['/tax-filing', '/sso-benefits', '/probation', '/scams']));
   });
 
   testWidgets('เปิดคู่มือยื่นภาษีแล้วเห็นหัวข้อ', (tester) async {

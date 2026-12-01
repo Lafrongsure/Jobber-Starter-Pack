@@ -229,6 +229,16 @@ class _ProfilePageState extends State<ProfilePage> {
               '/install',
             ),
           _moreTile(
+            Icons.edit_calendar_outlined,
+            context.tr('เพิ่มวันสำคัญลงปฏิทิน', 'Add deadlines to calendar'),
+            '/calendar',
+          ),
+          _moreTile(
+            Icons.waving_hand_outlined,
+            context.tr('ดูหน้าแนะนำแอปอีกครั้ง', 'Show the welcome tour again'),
+            '/welcome',
+          ),
+          _moreTile(
             Icons.qr_code,
             context.tr('แชร์แอปให้เพื่อน', 'Share with friends'),
             '/share',

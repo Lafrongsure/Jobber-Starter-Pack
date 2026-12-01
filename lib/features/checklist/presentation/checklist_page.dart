@@ -45,6 +45,11 @@ class ChecklistPage extends StatelessWidget {
         title: Text(context.tr('เช็กลิสต์', 'Checklist')),
         centerTitle: true,
         actions: [
+          IconButton(
+            tooltip: context.tr('เพิ่มวันสำคัญลงปฏิทิน', 'Add deadlines to calendar'),
+            icon: const Icon(Icons.edit_calendar_outlined),
+            onPressed: () => Navigator.pushNamed(context, '/calendar'),
+          ),
           if (done.isNotEmpty)
             IconButton(
               tooltip: context.tr('เริ่มใหม่', 'Start over'),

@@ -132,6 +132,9 @@ const List<ChecklistItem> checklistItems = [
     detail:
         'งานจริงไม่ให้โอนเงินก่อน ไม่ขอรหัส OTP หรือให้เปิดบัญชีให้ใคร '
         'ระวังงานที่เงินดีเกินจริงแต่ไม่บอกรายละเอียดบริษัท',
+    route: '/scams',
+    routeLabel: 'เปิดรู้ทันมิจฉาชีพ',
+    routeLabelEn: 'Open scam guide',
     forStatuses: [CareerStatus.seeking],
   ),
 

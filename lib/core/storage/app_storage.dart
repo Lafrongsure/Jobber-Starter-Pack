@@ -17,6 +17,11 @@ class AppStorage {
   static const _inputsKey = 'calculator_inputs';
   static const _installTipKey = 'install_tip_dismissed';
   static const _languageKey = 'language';
+  static const _onboardingKey = 'onboarding_done';
+
+  /// ดูหน้าแนะนำตอนเปิดครั้งแรกแล้ว
+  /// ค่าเริ่มต้นเป็น true เพื่อไม่ให้หน้าแนะนำโผล่ในเทสต์ ค่าจริงตั้งตอน [load]
+  static final ValueNotifier<bool> onboardingDone = ValueNotifier<bool>(true);
 
   /// ภาษาของเมนูและปุ่ม
   static final ValueNotifier<AppLanguage> language =
@@ -65,6 +70,10 @@ class AppStorage {
       );
 
       installTipDismissed.value = prefs.getBool(_installTipKey) ?? false;
+
+      // คนที่เคยกรอกโปรไฟล์แล้ว (ใช้แอปก่อนมีหน้าแนะนำ) ไม่ต้องเห็นอีก
+      onboardingDone.value =
+          prefs.getBool(_onboardingKey) ?? (profileJson != null);
 
       final languageName = prefs.getString(_languageKey);
       language.value = AppLanguage.values.firstWhere(
@@ -127,6 +136,13 @@ class AppStorage {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_resumeKey, jsonEncode(value.toJson()));
+  }
+
+  static Future<void> completeOnboarding() async {
+    onboardingDone.value = true;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_onboardingKey, true);
   }
 
   static Future<void> saveThemeMode(ThemeMode mode) async {

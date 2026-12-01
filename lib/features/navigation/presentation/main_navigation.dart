@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../core/i18n/app_language.dart';
+import '../../../core/storage/app_storage.dart';
 
 import '../../checklist/presentation/checklist_page.dart';
 import '../../dashboard/presentation/dashboard_page.dart';
+import '../../onboarding/presentation/onboarding_page.dart';
 import '../../profile/presentation/profile_page.dart';
 
 class MainNavigation extends StatefulWidget {
@@ -16,6 +18,28 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState
     extends State<MainNavigation> {
   int currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+
+    if (!AppStorage.onboardingDone.value) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showOnboarding());
+    }
+  }
+
+  Future<void> _showOnboarding() async {
+    final openChecklist = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        fullscreenDialog: true,
+        builder: (_) => const OnboardingPage(),
+      ),
+    );
+
+    if (openChecklist == true && mounted) {
+      _openTab(1);
+    }
+  }
 
   void _openTab(int index) {
     setState(() {

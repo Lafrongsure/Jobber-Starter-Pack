@@ -28,4 +28,9 @@ class DataSources {
     'สคบ.',
     'https://www.ocpb.go.th',
   );
+
+  static const policeOnline = DataSource(
+    'แจ้งความออนไลน์ (ตำรวจ)',
+    'https://www.thaipoliceonline.go.th',
+  );
 }
