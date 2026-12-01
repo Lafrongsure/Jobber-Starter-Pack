@@ -111,6 +111,14 @@ class _DashboardPageState extends State<DashboardPage> {
             _WelcomeCard(onOpenProfile: widget.onOpenProfile),
             const _InstallTipCard(),
             const DeadlineBanner(),
+            const _ForYouSection(),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                context.tr('📂 หมวดทั้งหมด', '📂 All categories'),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+            ),
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -199,6 +207,48 @@ class _CategoryCard extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// ทางลัดไปเครื่องมือที่น่าจะต้องใช้ตอนนี้ ตามโปรไฟล์และช่วงเวลา
+class _ForYouSection extends StatelessWidget {
+  const _ForYouSection();
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<UserProfile?>(
+      valueListenable: AppStorage.profile,
+      builder: (context, profile, _) {
+        final items = recommendedFor(profile, DateTime.now());
+        if (items.isEmpty) return const SizedBox.shrink();
+
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.tr('⭐ แนะนำสำหรับคุณตอนนี้', '⭐ Suggested for you'),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final item in items)
+                    ActionChip(
+                      avatar: Text(item.emoji),
+                      label: Text(context.tr(item.title, item.titleEn)),
+                      onPressed: () => Navigator.pushNamed(context, item.route),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

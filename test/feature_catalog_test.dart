@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:firstpay/features/dashboard/domain/feature_catalog.dart';
+import 'package:firstpay/features/profile/domain/user_profile.dart';
 
 void main() {
   test('เครื่องมือแต่ละอันอยู่ในหมวดเดียว ไม่ซ้ำกัน', () {
@@ -20,5 +21,29 @@ void main() {
     expect(tax, containsAll(['/tax', '/tax-deduction', '/tools/freelance-tax']));
 
     expect(searchFeatures('   '), isEmpty);
+  });
+
+  test('ไม่มีหมวดไหนอัดเกิน 6 อย่าง', () {
+    for (final category in featureCategories) {
+      expect(category.items.length, lessThanOrEqualTo(6), reason: category.title);
+    }
+  });
+
+  test('แนะนำเครื่องมือตามสถานะและช่วงเวลา', () {
+    final seeking = recommendedFor(
+      const UserProfile(status: CareerStatus.seeking),
+      DateTime(2026, 8, 1),
+    ).map((item) => item.route);
+    expect(seeking, contains('/resume'));
+    expect(seeking, isNot(contains('/tax-filing')));
+
+    final workingInFeb = recommendedFor(
+      const UserProfile(status: CareerStatus.working),
+      DateTime(2027, 2, 1),
+    ).map((item) => item.route).toList();
+    expect(workingInFeb.first, '/tax-filing');
+    expect(workingInFeb.length, lessThanOrEqualTo(4));
+
+    expect(recommendedFor(null, DateTime(2026, 8, 1)), isNotEmpty);
   });
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../profile/domain/user_profile.dart';
+
 /// 1 เครื่องมือในแอป
 class FeatureLink {
   final String emoji;
@@ -48,7 +50,7 @@ const List<FeatureCategory> featureCategories = [
     title: 'หางาน',
     subtitle: 'เรซูเม่ สัมภาษณ์ ต่อรองเงินเดือน',
     titleEn: 'Job hunting',
-    subtitleEn: 'Resume, interviews, salary talk',
+    subtitleEn: 'Resume, interviews, offers',
     icon: Icons.work_outline,
     color: Colors.deepOrange,
     items: [
@@ -60,20 +62,42 @@ const List<FeatureCategory> featureCategories = [
           titleEn: 'Salary negotiation', subtitleEn: 'Prepare before talking money'),
       FeatureLink('⚖️', 'เทียบข้อเสนองาน', 'บริษัทไหนได้เงินจริงมากกว่า', '/tools/offers',
           titleEn: 'Compare job offers', subtitleEn: 'Which company really pays more'),
+      FeatureLink('🚨', 'รู้ทันมิจฉาชีพ', 'งานหลอก บัญชีม้า โดนหลอกต้องทำไง', '/scams',
+          titleEn: 'Avoiding scams', subtitleEn: 'Fake jobs, mule accounts, what to do'),
     ],
   ),
   FeatureCategory(
-    title: 'เงินเดือนและการเงิน',
-    subtitle: 'เงินเดือนสุทธิ สลิป วางแผนใช้เงิน',
-    titleEn: 'Salary & money',
-    subtitleEn: 'Net pay, payslip, budgeting',
+    title: 'เริ่มงานใหม่',
+    subtitle: 'ทดลองงาน สลิป อีเมล เช่าห้อง',
+    titleEn: 'Starting a job',
+    subtitleEn: 'Probation, payslip, emails, renting',
+    icon: Icons.badge_outlined,
+    color: Colors.blue,
+    items: [
+      FeatureLink('💼', 'ช่วงทดลองงาน', 'สิทธิช่วงโปร 119 วัน ทำยังไงให้ผ่าน', '/probation',
+          titleEn: 'Probation period', subtitleEn: 'Your rights, the 119-day rule, passing'),
+      FeatureLink('📄', 'อ่านสลิปเงินเดือน', 'เข้าใจทุกบรรทัดในสลิป', '/payslip',
+          titleEn: 'Read your payslip', subtitleEn: 'Understand every line'),
+      FeatureLink('✉️', 'อีเมลงาน', 'template ไทย-อังกฤษ กรอกแล้วคัดลอก', '/email-templates',
+          titleEn: 'Work emails', subtitleEn: 'Thai/English templates, fill & copy'),
+      FeatureLink('🇬🇧', 'ภาษาอังกฤษในที่ทำงาน', 'ประโยคที่ใช้บ่อย', '/english',
+          titleEn: 'English at work', subtitleEn: 'Useful phrases'),
+      FeatureLink('📖', 'ศัพท์ที่ทำงาน', 'KPI, Probation, 50 ทวิ, PVD ฯลฯ', '/glossary',
+          titleEn: 'Workplace glossary', subtitleEn: 'KPI, Probation, 50 Tawi, PVD…'),
+      FeatureLink('🏠', 'เช่าห้องครั้งแรก', 'สิทธิผู้เช่า ค่าน้ำไฟ เงินประกัน', '/renting',
+          titleEn: 'First-time renting', subtitleEn: 'Tenant rights, utilities, deposit'),
+    ],
+  ),
+  FeatureCategory(
+    title: 'เงินเดือนและเงินออม',
+    subtitle: 'เงินสุทธิ แบ่งเงิน ลงทุน กยศ.',
+    titleEn: 'Salary & savings',
+    subtitleEn: 'Net pay, budgeting, investing, loans',
     icon: Icons.payments_outlined,
     color: Colors.teal,
     items: [
       FeatureLink('💰', 'เงินเดือนสุทธิ', 'หักภาษีและประกันสังคมแล้วเหลือเท่าไร', '/salary',
           titleEn: 'Net salary', subtitleEn: 'Take-home pay after tax & social security'),
-      FeatureLink('📄', 'อ่านสลิปเงินเดือน', 'เข้าใจทุกบรรทัดในสลิป', '/payslip',
-          titleEn: 'Read your payslip', subtitleEn: 'Understand every line'),
       FeatureLink('📊', 'วางแผนแบ่งเงิน', 'จำเป็น ออม ลงทุน ใช้เล่น', '/financial-planning',
           titleEn: 'Budget your salary', subtitleEn: 'Needs, savings, investing, fun'),
       FeatureLink('🏙️', 'ค่าครองชีพในเมือง', 'เงินเดือนนี้พออยู่กรุงเทพฯ ไหม', '/tools/living',
@@ -82,13 +106,15 @@ const List<FeatureCategory> featureCategories = [
           titleEn: 'Start investing', subtitleEn: 'Basics for beginners'),
       FeatureLink('💳', 'เครดิตและหนี้', 'จัดการหนี้ สร้างเครดิตที่ดี', '/debt',
           titleEn: 'Credit & debt', subtitleEn: 'Manage debt, build good credit'),
+      FeatureLink('🎓', 'กยศ. หลังเรียนจบ', 'ปลอดหนี้ งวดแรก หักผ่านนายจ้าง', '/student-loan',
+          titleEn: 'Student loan (กยศ.)', subtitleEn: 'Grace period, first payment, payroll deduction'),
     ],
   ),
   FeatureCategory(
     title: 'ภาษี',
-    subtitle: 'คำนวณ ลดหย่อน ยื่นภาษี ฟรีแลนซ์',
+    subtitle: 'คำนวณ ลดหย่อน ยื่นภาษี',
     titleEn: 'Tax',
-    subtitleEn: 'Calculate, deductions, filing, freelance',
+    subtitleEn: 'Calculate, deductions, filing',
     icon: Icons.receipt_long,
     color: Colors.indigo,
     items: [
@@ -103,59 +129,35 @@ const List<FeatureCategory> featureCategories = [
     ],
   ),
   FeatureCategory(
-    title: 'สิทธิพนักงาน',
-    subtitle: 'กฎหมายแรงงาน ทดลองงาน ประกันสังคม OT',
-    titleEn: 'Employee rights',
-    subtitleEn: 'Labor law, probation, social security, OT',
-    icon: Icons.gavel,
-    color: Colors.red,
+    title: 'ประกันสังคม',
+    subtitle: 'เงินสมทบ สิทธิรักษา ว่างงาน',
+    titleEn: 'Social security',
+    subtitleEn: 'Contributions, benefits, unemployment',
+    icon: Icons.health_and_safety_outlined,
+    color: Colors.green,
     items: [
-      FeatureLink('⚖️', 'กฎหมายแรงงาน', 'เจอปัญหาแบบไหน ทำอะไรได้บ้าง', '/labor',
-          titleEn: 'Labor law', subtitleEn: 'Your rights and what to do'),
       FeatureLink('🏥', 'ประกันสังคม', 'เงินสมทบและสิทธิที่ได้', '/social-security',
           titleEn: 'Social security', subtitleEn: 'Contributions and benefits'),
       FeatureLink('🦷', 'สิทธิประกันสังคมที่ใช้ได้', 'ทำฟัน ตรวจสุขภาพ เปลี่ยนโรงพยาบาล', '/sso-benefits',
           titleEn: 'Using your SSO benefits', subtitleEn: 'Dental, health checks, changing hospital'),
-      FeatureLink('💼', 'ช่วงทดลองงาน', 'สิทธิช่วงโปร 119 วัน ทำยังไงให้ผ่าน', '/probation',
-          titleEn: 'Probation period', subtitleEn: 'Your rights, the 119-day rule, passing'),
-      FeatureLink('🚪', 'ลาออกและเปลี่ยนงาน', 'แจ้งล่วงหน้า PVD ประกันสังคม', '/resigning',
-          titleEn: 'Resigning', subtitleEn: 'Notice, provident fund, social security'),
-      FeatureLink('⏰', 'คำนวณค่า OT', 'OT วันทำงาน วันหยุด ได้กี่บาท', '/tools/ot',
-          titleEn: 'OT calculator', subtitleEn: 'Overtime and holiday pay'),
       FeatureLink('🧾', 'เงินทดแทนว่างงาน', 'ลาออก/ถูกเลิกจ้าง ได้เงินประกันสังคมเท่าไร', '/tools/unemployment',
           titleEn: 'Unemployment benefit', subtitleEn: 'What social security pays if you leave'),
     ],
   ),
   FeatureCategory(
-    title: 'สื่อสารในที่ทำงาน',
-    subtitle: 'อีเมลงาน ภาษาอังกฤษ',
-    titleEn: 'Workplace communication',
-    subtitleEn: 'Work emails, English',
-    icon: Icons.forum_outlined,
-    color: Colors.amber,
+    title: 'สิทธิและกฎหมาย',
+    subtitle: 'กฎหมายแรงงาน OT ลาออก เบอร์ช่วยเหลือ',
+    titleEn: 'Rights & law',
+    subtitleEn: 'Labor law, OT, resigning, helplines',
+    icon: Icons.gavel,
+    color: Colors.red,
     items: [
-      FeatureLink('✉️', 'อีเมลงาน', 'template ไทย-อังกฤษ กรอกแล้วคัดลอก', '/email-templates',
-          titleEn: 'Work emails', subtitleEn: 'Thai/English templates, fill & copy'),
-      FeatureLink('🇬🇧', 'ภาษาอังกฤษในที่ทำงาน', 'ประโยคที่ใช้บ่อย', '/english',
-          titleEn: 'English at work', subtitleEn: 'Useful phrases'),
-    ],
-  ),
-  FeatureCategory(
-    title: 'ข้อมูลที่ควรรู้',
-    subtitle: 'กยศ. เช่าห้อง มิจฉาชีพ ศัพท์ ลิงก์',
-    titleEn: 'Good to know',
-    subtitleEn: 'Student loan, renting, scams, glossary, links',
-    icon: Icons.menu_book_outlined,
-    color: Colors.purple,
-    items: [
-      FeatureLink('🎓', 'กยศ. หลังเรียนจบ', 'ปลอดหนี้ งวดแรก หักผ่านนายจ้าง', '/student-loan',
-          titleEn: 'Student loan (กยศ.)', subtitleEn: 'Grace period, first payment, payroll deduction'),
-      FeatureLink('🏠', 'เช่าห้องครั้งแรก', 'สิทธิผู้เช่า ค่าน้ำไฟ เงินประกัน', '/renting',
-          titleEn: 'First-time renting', subtitleEn: 'Tenant rights, utilities, deposit'),
-      FeatureLink('🚨', 'รู้ทันมิจฉาชีพ', 'งานหลอก บัญชีม้า โดนหลอกต้องทำไง', '/scams',
-          titleEn: 'Avoiding scams', subtitleEn: 'Fake jobs, mule accounts, what to do'),
-      FeatureLink('📖', 'ศัพท์ที่ทำงาน', 'KPI, Probation, 50 ทวิ, PVD ฯลฯ', '/glossary',
-          titleEn: 'Workplace glossary', subtitleEn: 'KPI, Probation, 50 Tawi, PVD…'),
+      FeatureLink('⚖️', 'กฎหมายแรงงาน', 'เจอปัญหาแบบไหน ทำอะไรได้บ้าง', '/labor',
+          titleEn: 'Labor law', subtitleEn: 'Your rights and what to do'),
+      FeatureLink('⏰', 'คำนวณค่า OT', 'OT วันทำงาน วันหยุด ได้กี่บาท', '/tools/ot',
+          titleEn: 'OT calculator', subtitleEn: 'Overtime and holiday pay'),
+      FeatureLink('🚪', 'ลาออกและเปลี่ยนงาน', 'แจ้งล่วงหน้า PVD ประกันสังคม', '/resigning',
+          titleEn: 'Resigning', subtitleEn: 'Notice, provident fund, social security'),
       FeatureLink('🔗', 'ลิงก์และแอปทางการ', 'ยื่นภาษี ประกันสังคม ว่างงาน หางาน', '/links',
           titleEn: 'Official links', subtitleEn: 'e-Filing, social security, job boards'),
     ],
@@ -180,4 +182,48 @@ List<FeatureLink> searchFeatures(String query) {
         ].any((text) => text.toLowerCase().contains(q)))
           item,
   ];
+}
+
+FeatureLink? featureByRoute(String route) {
+  for (final category in featureCategories) {
+    for (final item in category.items) {
+      if (item.route == route) return item;
+    }
+  }
+  return null;
+}
+
+/// เครื่องมือแนะนำบนหน้าหลัก ตามสถานะในโปรไฟล์และช่วงเวลาของปี (สูงสุด 4 อย่าง)
+List<FeatureLink> recommendedFor(UserProfile? profile, DateTime date) {
+  final routes = <String>[];
+  final hasIncome = profile?.hasJob ?? false;
+
+  // ช่วงยื่นภาษี / ช่วงลดหย่อนปลายปี ขึ้นก่อน
+  if (hasIncome && date.month <= 4) routes.add('/tax-filing');
+  if (hasIncome && date.month >= 11) routes.add('/tax-deduction');
+  // ช่วงผ่อน กยศ. รายปี (ครบกำหนด 5 ก.ค.)
+  if ((profile?.hasStudentLoan ?? false) && date.month >= 6 && date.month <= 7) {
+    routes.add('/student-loan');
+  }
+
+  switch (profile?.status) {
+    case null:
+      routes.addAll(['/salary', '/resume', '/labor', '/tax']);
+    case CareerStatus.seeking:
+      routes.addAll(['/resume', '/interview', '/scams', '/tools/offers']);
+    case CareerStatus.working:
+      routes.addAll(['/salary', '/payslip', '/probation', '/sso-benefits']);
+    case CareerStatus.freelance:
+      routes.addAll(['/tools/freelance-tax', '/financial-planning', '/tools/living', '/tax-filing']);
+    case CareerStatus.furtherStudy:
+      routes.addAll(['/financial-planning', '/tools/living', '/resume', '/scams']);
+  }
+
+  if (profile?.hasStudentLoan ?? false) routes.add('/student-loan');
+
+  final seen = <String>{};
+  return [
+    for (final route in routes)
+      if (seen.add(route)) ?featureByRoute(route),
+  ].take(4).toList();
 }

@@ -25,7 +25,7 @@ Most new graduates in Thailand start their first job without knowing how income 
 
 ## ✨ Features
 
-The home screen groups every tool into 6 categories — **Job hunting · Salary & money · Tax · Employee rights · Workplace communication · Good to know** — with a search bar, and upcoming-deadline cards.
+The home screen shows a **Suggested for you** row (based on your profile and the time of year, e.g. tax filing in Jan–Apr), upcoming-deadline cards, a search bar, and 6 categories of at most 6 tools each — **Job hunting · Starting a job · Salary & savings · Tax · Social security · Rights & law**.
 
 | | Feature | Description |
 |---|---|---|

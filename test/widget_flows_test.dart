@@ -142,6 +142,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Home'), findsOneWidget);
+    expect(find.text('⭐ Suggested for you'), findsOneWidget);
+
+    // หมวดอยู่ใต้แถบแนะนำ เลื่อนลงไปหาก่อน
+    await tester.scrollUntilVisible(
+      find.text('Job hunting'),
+      300,
+      scrollable: find
+          .descendant(
+            of: find.byType(DashboardPage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text('Job hunting'), findsWidgets);
     expect(AppStorage.language.value, AppLanguage.en);
 
