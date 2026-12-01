@@ -17,8 +17,6 @@ class FeatureCategory {
   final IconData icon;
   final Color color;
 
-  /// หัวข้อคำถามแนะนำของ AI สำหรับหมวดนี้
-  final String aiTopic;
   final List<FeatureLink> items;
 
   const FeatureCategory({
@@ -26,7 +24,6 @@ class FeatureCategory {
     required this.subtitle,
     required this.icon,
     required this.color,
-    required this.aiTopic,
     required this.items,
   });
 }
@@ -37,10 +34,9 @@ const List<FeatureCategory> featureCategories = [
     subtitle: 'เรซูเม่ สัมภาษณ์ ต่อรองเงินเดือน',
     icon: Icons.work_outline,
     color: Colors.deepOrange,
-    aiTopic: 'interview',
     items: [
       FeatureLink('📝', 'สร้างเรซูเม่', 'กรอกแล้วออกเป็น PDF', '/resume'),
-      FeatureLink('🎤', 'คำถามสัมภาษณ์', 'คลังคำถามแต่ละสายงาน พร้อมฝึกกับ AI', '/interview'),
+      FeatureLink('🎤', 'คำถามสัมภาษณ์', 'คลังคำถามแต่ละสายงาน พร้อมเคล็ดลับการตอบ', '/interview'),
       FeatureLink('🤝', 'ต่อรองเงินเดือน', 'เตรียมตัวก่อนคุยเรื่องเงิน', '/salary-negotiation'),
       FeatureLink('⚖️', 'เทียบข้อเสนองาน', 'บริษัทไหนได้เงินจริงมากกว่า', '/tools/offers'),
     ],
@@ -50,7 +46,6 @@ const List<FeatureCategory> featureCategories = [
     subtitle: 'เงินเดือนสุทธิ สลิป วางแผนใช้เงิน',
     icon: Icons.payments_outlined,
     color: Colors.teal,
-    aiTopic: 'salary',
     items: [
       FeatureLink('💰', 'เงินเดือนสุทธิ', 'หักภาษีและประกันสังคมแล้วเหลือเท่าไร', '/salary'),
       FeatureLink('📄', 'อ่านสลิปเงินเดือน', 'เข้าใจทุกบรรทัดในสลิป', '/payslip'),
@@ -65,7 +60,6 @@ const List<FeatureCategory> featureCategories = [
     subtitle: 'คำนวณ ลดหย่อน ฟรีแลนซ์',
     icon: Icons.receipt_long,
     color: Colors.indigo,
-    aiTopic: 'tax',
     items: [
       FeatureLink('🧾', 'คำนวณภาษี', 'ภาษีเงินเดือนทั้งปี', '/tax'),
       FeatureLink('🧮', 'วางแผนลดหย่อน', 'ลดหย่อนแล้วประหยัดเท่าไร', '/tax-deduction'),
@@ -77,7 +71,6 @@ const List<FeatureCategory> featureCategories = [
     subtitle: 'กฎหมายแรงงาน ประกันสังคม OT',
     icon: Icons.gavel,
     color: Colors.red,
-    aiTopic: 'labor',
     items: [
       FeatureLink('⚖️', 'กฎหมายแรงงาน', 'เจอปัญหาแบบไหน ทำอะไรได้บ้าง', '/labor'),
       FeatureLink('🏥', 'ประกันสังคม', 'เงินสมทบและสิทธิที่ได้', '/social-security'),
@@ -89,7 +82,6 @@ const List<FeatureCategory> featureCategories = [
     subtitle: 'อีเมลงาน ภาษาอังกฤษ',
     icon: Icons.forum_outlined,
     color: Colors.amber,
-    aiTopic: 'email',
     items: [
       FeatureLink('✉️', 'อีเมลงาน', 'template ไทย-อังกฤษ กรอกแล้วคัดลอก', '/email-templates'),
       FeatureLink('🇬🇧', 'ภาษาอังกฤษในที่ทำงาน', 'ประโยคที่ใช้บ่อย', '/english'),

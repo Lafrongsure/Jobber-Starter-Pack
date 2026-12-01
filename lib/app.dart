@@ -12,7 +12,6 @@ import 'features/debt/presentation/debt_page.dart';
 import 'features/salary/presentation/salary_negotiation_page.dart';
 import 'features/salary/presentation/payslip_page.dart';
 import 'features/english/presentation/english_page.dart';
-import 'features/ai/presentation/ai_page.dart';
 import 'features/email/presentation/email_templates_page.dart';
 import 'features/labor/presentation/labor_law_page.dart';
 import 'features/tax/presentation/tax_deduction_page.dart';
@@ -100,8 +99,6 @@ class JobberStarterPackApp extends StatelessWidget {
 
         '/english': (context) =>
             const EnglishPage(),
-
-        '/ai': (context) => const AiPage(),
 
         '/email-templates': (context) =>
             const EmailTemplatesPage(),

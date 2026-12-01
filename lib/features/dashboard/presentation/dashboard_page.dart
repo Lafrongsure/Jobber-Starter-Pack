@@ -55,13 +55,8 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
         centerTitle: false,
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.pushNamed(context, '/ai'),
-        icon: const Icon(Icons.smart_toy_outlined),
-        label: const Text('ถาม AI'),
-      ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        padding: const EdgeInsets.all(16),
         children: [
           TextField(
             controller: searchController,
@@ -88,7 +83,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 padding: const EdgeInsets.only(top: 24),
                 child: Center(
                   child: Text(
-                    'ไม่พบเครื่องมือที่ค้นหา ลองถาม AI ดูนะ',
+                    'ไม่พบเครื่องมือที่ค้นหา ลองใช้คำอื่นดูนะ',
                     style: TextStyle(color: Colors.grey.shade600),
                   ),
                 ),

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/widgets/ask_ai_button.dart';
 
 import '../domain/interview_questions.dart';
 
@@ -15,20 +14,6 @@ class _InterviewPageState extends State<InterviewPage> {
   int selected = 0;
   bool showEnglish = false;
 
-  void _practiceWithAi(CareerField field, InterviewQuestion question) {
-    Navigator.pushNamed(
-      context,
-      '/ai',
-      arguments: {
-        'topic': 'interview',
-        'message':
-            'ช่วยจำลองสัมภาษณ์งานสาย ${field.name} หน่อย '
-            'ถามฉันว่า "${showEnglish ? question.english : question.thai}" '
-            'แล้วรอฉันตอบ จากนั้นติชมคำตอบและบอกวิธีตอบให้ดีขึ้น',
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final field = careerFields[selected];
@@ -38,7 +23,6 @@ class _InterviewPageState extends State<InterviewPage> {
         title: const Text('คำถามสัมภาษณ์งาน'),
         centerTitle: true,
         actions: [
-          const AskAiButton(topic: 'interview'),
           TextButton(
             onPressed: () => setState(() => showEnglish = !showEnglish),
             child: Text(showEnglish ? 'TH' : 'EN'),
@@ -98,13 +82,6 @@ class _InterviewPageState extends State<InterviewPage> {
                     Text(
                       '💡 ${field.questions[i].tip}',
                       style: const TextStyle(height: 1.5),
-                    ),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      onPressed: () =>
-                          _practiceWithAi(field, field.questions[i]),
-                      icon: const Icon(Icons.smart_toy_outlined, size: 18),
-                      label: const Text('ฝึกตอบกับ AI'),
                     ),
                   ],
                 ),

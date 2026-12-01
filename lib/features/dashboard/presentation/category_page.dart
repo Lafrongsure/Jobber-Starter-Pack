@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/widgets/ask_ai_button.dart';
 import '../domain/feature_catalog.dart';
 
 /// หน้ารวมเครื่องมือของแต่ละหมวด
@@ -18,7 +17,6 @@ class CategoryPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(category.title),
         centerTitle: true,
-        actions: [AskAiButton(topic: category.aiTopic)],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

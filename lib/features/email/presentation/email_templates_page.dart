@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/widgets/ask_ai_button.dart';
-
 import '../domain/email_template.dart';
 import '../domain/email_templates_data.dart';
 import 'email_template_detail_page.dart';
@@ -42,7 +40,6 @@ class _EmailTemplatesPageState
     return Scaffold(
       appBar: AppBar(
         title: const Text('อีเมลงาน'),
-        actions: const [AskAiButton(topic: 'email')],
         centerTitle: true,
       ),
       body: ListView(

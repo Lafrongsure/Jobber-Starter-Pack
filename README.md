@@ -17,15 +17,15 @@ Most new graduates in Thailand start their first job without knowing how income 
 ## 📸 Screenshots
 
 <!-- เพิ่มรูปไว้ในโฟลเดอร์ docs/screenshots แล้วแก้ชื่อไฟล์ด้านล่าง -->
-| Dashboard | Salary | Tax | AI Assistant |
+| Dashboard | Salary | Tax | Checklist |
 |---|---|---|---|
-| ![](docs/screenshots/dashboard.png) | ![](docs/screenshots/salary.png) | ![](docs/screenshots/tax.png) | ![](docs/screenshots/ai.png) |
+| ![](docs/screenshots/dashboard.png) | ![](docs/screenshots/salary.png) | ![](docs/screenshots/tax.png) | ![](docs/screenshots/checklist.png) |
 
 ---
 
 ## ✨ Features
 
-The home screen groups every tool into 5 categories — **Job hunting · Salary & money · Tax · Employee rights · Workplace communication** — with a search bar, upcoming-deadline cards, and an "Ask AI" button.
+The home screen groups every tool into 5 categories — **Job hunting · Salary & money · Tax · Employee rights · Workplace communication** — with a search bar, and upcoming-deadline cards.
 
 | | Feature | Description |
 |---|---|---|
@@ -43,14 +43,13 @@ The home screen groups every tool into 5 categories — **Job hunting · Salary 
 | 📄 | **Payslip reader** | Understand every line on your payslip |
 | ✉️ | **Work email templates** | 12 ready-to-use emails in Thai & English (sick leave, follow-up, resignation, job application…) — fill in the blanks and copy |
 | ⚖️ | **Labor law guide** | Pick a situation (laid off, unpaid salary, forced OT, pressured to resign…) to see the relevant sections of the Labor Protection Act and what to do next; basic rights; severance pay calculator |
-| 🎤 | **Interview question bank** | Common questions for 9 career fields (TH/EN) with answer tips and a "practice with AI" button |
+| 🎤 | **Interview question bank** | Common questions for 9 career fields (TH/EN) with answer tips |
 | 📝 | **Resume builder** | English resume form saved on device, 2 templates (Classic / Modern), export & share as PDF |
 | ⏰ | **OT calculator** | Overtime and holiday pay at the legal rates (1.5× / 1× / 3×) |
 | ⚖️ | **Job offer comparison** | Compare 2–3 offers by real monthly value: net pay incl. bonus, employer PVD, minus commute |
 | 🏙️ | **Cost of living** | Can your salary cover rent, food and transport in Bangkok? Savings rate & rent warnings |
 | 🧑‍💻 | **Freelance tax** | 3% withholding vs. actual tax — see if you pay more or get a refund |
 | 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |
-| 🤖 | **Jobber AI** | OpenAI-powered chat that streams answers word by word, knows your profile (status, salary), and offers topic-based suggestions from each page; falls back to a rule-based demo when no API key is set |
 
 Calculators are connected (salary → tax → deductions), remember your last inputs, and every tax, social-security and labor-law page shows the data year and a link to the official source.
 
@@ -59,7 +58,6 @@ Calculators are connected (salary → tax → deductions), remember your last in
 ## 🛠 Tech Stack
 
 - **Mobile app:** Flutter (Material 3), Dart
-- **Backend:** Node.js, Express, OpenAI API
 - **Storage:** shared_preferences (on-device)
 - **PDF:** pdf, printing
 - **Font:** [IBM Plex Sans Thai](https://fonts.google.com/specimen/IBM+Plex+Sans+Thai) (SIL Open Font License)
@@ -84,71 +82,29 @@ lib/
 │   ├── email/               # work email templates
 │   ├── labor/               # labor law guide & severance calculator
 │   ├── english/
-│   ├── ai/                  # chat UI
 │   └── dashboard/
-backend/
-└── server.js                # Jobber AI API (/api/chat)
 ```
 
 Each feature keeps its calculation logic in `domain/` separate from the UI in `presentation/`.
 All yearly tax and social-security figures live in one file: `lib/core/config/thai_rates.dart`.
-Jobber AI answers from the same verified data (`backend/knowledge.md`), and a test fails if the two files drift apart.
 
 ### 🧪 Tests
 
 - **Unit tests** for every calculator (tax, deductions, social security, severance, OT, freelance tax, offers)
 - **Widget tests** for key flows: salary calculation, checklist progress saved to device, and layouts at 1×, 1.5× and 2× text size
-- **Sync test** that keeps the AI's reference data in line with the app's figures
 
 ---
 
 ## 🚀 Getting Started
 
-**Requirements:** Flutter SDK, Node.js 18+
+**Requirements:** Flutter SDK
 
 ```bash
-# 1. Run the app
 flutter pub get
-flutter run
+flutter run -d chrome   # or any device
 
-# Run unit tests
+# Run tests
 flutter test
-
-# 2. Run the AI backend (optional, for the AI Assistant page)
-cd backend
-npm install
-node server.js        # runs on http://localhost:3000
-```
-
-To use the real AI, create `backend/.env` (never commit this file):
-
-```env
-OPENAI_API_KEY=sk-...
-OPENAI_MODEL=gpt-4o-mini   # optional
-```
-
-Without a key the backend answers in demo mode.
-
-### ☁️ Deploy the backend (Render)
-
-The repo includes a `render.yaml` blueprint.
-
-1. Sign in to [Render](https://render.com) with GitHub → **New → Blueprint** → choose this repo
-2. Enter `OPENAI_API_KEY` when asked, then deploy
-3. Build the app with your backend URL:
-
-```bash
-flutter run --dart-define=API_URL=https://<your-service>.onrender.com/api/chat
-```
-
-The backend limits each IP to 30 requests per 10 minutes (`RATE_LIMIT_MAX`) to protect your OpenAI bill.
-On Render's free plan the service sleeps when idle, so the first request may take ~30–60 seconds.
-
-The app picks the backend URL automatically (`10.0.2.2` on the Android emulator, `127.0.0.1` elsewhere).
-On a physical phone, pass your computer's IP:
-
-```bash
-flutter run --dart-define=API_URL=http://<your-computer-ip>:3000/api/chat
 ```
 
 ---

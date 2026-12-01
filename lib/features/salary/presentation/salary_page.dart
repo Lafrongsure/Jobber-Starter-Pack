@@ -5,8 +5,6 @@ import '../../../core/config/data_sources.dart';
 
 import '../../../shared/utils/format.dart';
 
-import '../../../shared/widgets/ask_ai_button.dart';
-
 import '../../../core/storage/app_storage.dart';
 
 import '../../social_security/domain/social_security_calculator.dart';
@@ -145,7 +143,6 @@ class _SalaryPageState extends State<SalaryPage> {
         title: const Text(
           'เงินเดือน',
         ),
-        actions: const [AskAiButton(topic: 'salary')],
         centerTitle: true,
       ),
 
