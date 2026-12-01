@@ -116,12 +116,22 @@ class _AiPageState extends State<AiPage> {
           isLoading = false;
         });
       } else {
+        // ใช้ข้อความ error จาก backend ถ้ามี (เช่น ถามถี่เกินไป)
+        String? serverError;
+        try {
+          final data =
+              jsonDecode(response.body) as Map<String, dynamic>;
+          serverError = data['error']?.toString();
+        } catch (_) {
+          serverError = null;
+        }
+
         setState(() {
           messages.add(
-            const _ChatMessage(
-              text:
+            _ChatMessage(
+              text: serverError ??
                   'ขออภัยค่ะ 😥\n'
-                  'Jobber AI ไม่สามารถตอบคำถามได้ในขณะนี้',
+                      'Jobber AI ไม่สามารถตอบคำถามได้ในขณะนี้',
               isUser: false,
             ),
           );

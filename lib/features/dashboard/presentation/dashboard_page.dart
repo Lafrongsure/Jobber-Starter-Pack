@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../checklist/presentation/deadline_banner.dart';
+
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
 
@@ -96,32 +98,37 @@ class DashboardPage extends StatelessWidget {
         ),
         centerTitle: false,
       ),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(16),
-        child: GridView.builder(
-          itemCount: menuItems.length,
-          gridDelegate:
-              const SliverGridDelegateWithMaxCrossAxisExtent(
-            maxCrossAxisExtent: 220,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-            // ความสูงคงที่ ไม่ผูกกับความกว้าง การ์ดจะไม่ล้นบนจอแคบ
-            mainAxisExtent: 210,
-          ),
-          itemBuilder: (context, index) {
-            final item = menuItems[index];
+        children: [
+          const DeadlineBanner(),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: menuItems.length,
+            gridDelegate:
+                const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 220,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              // ความสูงคงที่ ไม่ผูกกับความกว้าง การ์ดจะไม่ล้นบนจอแคบ
+              mainAxisExtent: 210,
+            ),
+            itemBuilder: (context, index) {
+              final item = menuItems[index];
 
-            return _DashboardCard(
-              item: item,
-              onTap: () {
-                _openFeature(
-                  context,
-                  item.title,
-                );
-              },
-            );
-          },
-        ),
+              return _DashboardCard(
+                item: item,
+                onTap: () {
+                  _openFeature(
+                    context,
+                    item.title,
+                  );
+                },
+              );
+            },
+          ),
+        ],
       ),
     );
   }

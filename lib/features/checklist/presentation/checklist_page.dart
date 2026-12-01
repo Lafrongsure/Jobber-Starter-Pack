@@ -4,6 +4,7 @@ import '../../../core/storage/app_storage.dart';
 import '../../profile/domain/user_profile.dart';
 import '../domain/checklist_data.dart';
 import '../domain/checklist_item.dart';
+import 'deadline_banner.dart';
 
 class ChecklistPage extends StatelessWidget {
   /// เปิดแท็บโปรไฟล์ (ส่งมาจาก MainNavigation)
@@ -69,6 +70,8 @@ class ChecklistPage extends StatelessWidget {
             done: doneCount,
             total: items.length,
           ),
+          const SizedBox(height: 12),
+          const DeadlineBanner(),
           if (profile == null) ...[
             const SizedBox(height: 12),
             Card(

@@ -24,6 +24,7 @@ Most new graduates in Thailand start their first job without knowing how income 
 | | Feature | Description |
 |---|---|---|
 | ✅ | **Post-graduation checklist** | 23 to-dos from graduation to your first tax return, filtered by your profile (job seeker / employee / freelancer, student loan, military service). Progress is saved and each item links to the right tool |
+| ⏰ | **Deadline reminders** | Yearly deadlines (tax filing, 50 Tawi, year-end deductions, military selection, student loan) appear on the home screen when they are coming up |
 | 👤 | **Profile** | Saved on device; personalises the checklist and pre-fills your salary |
 | 💰 | **Net salary calculator** | Monthly take-home pay after social security and estimated income tax |
 | 🧾 | **Income tax planner** | Thai progressive tax brackets, employment expense deduction, personal allowance and other deductions |
@@ -102,6 +103,21 @@ OPENAI_MODEL=gpt-4o-mini   # optional
 
 Without a key the backend answers in demo mode.
 
+### ☁️ Deploy the backend (Render)
+
+The repo includes a `render.yaml` blueprint.
+
+1. Sign in to [Render](https://render.com) with GitHub → **New → Blueprint** → choose this repo
+2. Enter `OPENAI_API_KEY` when asked, then deploy
+3. Build the app with your backend URL:
+
+```bash
+flutter run --dart-define=API_URL=https://<your-service>.onrender.com/api/chat
+```
+
+The backend limits each IP to 30 requests per 10 minutes (`RATE_LIMIT_MAX`) to protect your OpenAI bill.
+On Render's free plan the service sleeps when idle, so the first request may take ~30–60 seconds.
+
 The app picks the backend URL automatically (`10.0.2.2` on the Android emulator, `127.0.0.1` elsewhere).
 On a physical phone, pass your computer's IP:
 
@@ -113,8 +129,7 @@ flutter run --dart-define=API_URL=http://<your-computer-ip>:3000/api/chat
 
 ## 🗺 Roadmap
 
-- [ ] 🔔 Deadline reminders (push notifications) for checklist items
-- [ ] ☁️ Deploy the backend so the AI works outside local development
+- [ ] 📲 Push notifications for deadlines (in-app reminders are done)
 
 ---
 

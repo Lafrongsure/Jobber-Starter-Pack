@@ -1,0 +1,18 @@
+# Render Blueprint: deploy Jobber AI backend
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: jobber-ai
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false   # ใส่ค่าเองในหน้า Render ห้าม commit key
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: RATE_LIMIT_MAX
+        value: "30"

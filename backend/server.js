@@ -6,7 +6,44 @@ const cors = require('cors');
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '50kb' }));
+
+// อยู่หลัง proxy ของผู้ให้บริการ (เช่น Render) จะได้ IP จริงของผู้ใช้
+app.set('trust proxy', 1);
+
+// ───────────── Rate limit ─────────────
+// กันคนยิง API รัว ๆ จนค่า OpenAI บาน (จำกัดต่อ IP)
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 นาที
+const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX) || 30;
+const requestLog = new Map();
+
+function rateLimit(req, res, next) {
+  const now = Date.now();
+  const key = req.ip || 'unknown';
+  const recent = (requestLog.get(key) || []).filter(
+    (time) => now - time < RATE_LIMIT_WINDOW_MS,
+  );
+
+  if (recent.length >= RATE_LIMIT_MAX) {
+    return res.status(429).json({
+      error: 'ถามถี่เกินไป ลองใหม่อีกสักครู่นะคะ',
+    });
+  }
+
+  recent.push(now);
+  requestLog.set(key, recent);
+
+  // ล้าง IP เก่า ๆ ไม่ให้กินหน่วยความจำ
+  if (requestLog.size > 5000) {
+    for (const [ip, times] of requestLog) {
+      if (times.every((time) => now - time >= RATE_LIMIT_WINDOW_MS)) {
+        requestLog.delete(ip);
+      }
+    }
+  }
+
+  next();
+}
 
 app.get('/', (req, res) => {
   res.json({
@@ -335,7 +372,7 @@ async function generateAiResponse(message, history) {
   return reply;
 }
 
-app.post('/api/chat', async (req, res) => {
+app.post('/api/chat', rateLimit, async (req, res) => {
   const { message, history } = req.body || {};
 
   if (typeof message !== 'string' || message.trim() === '') {
