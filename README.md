@@ -29,13 +29,14 @@ The home screen groups every tool into 6 categories — **Job hunting · Salary 
 
 | | Feature | Description |
 |---|---|---|
-| ✅ | **Post-graduation checklist** | 24 to-dos from graduation to your first tax return, filtered by your profile (job seeker / employee / freelancer, student loan, military service). Progress is saved and each item links to the right tool |
+| ✅ | **Post-graduation checklist** | 25 to-dos from graduation to your first tax return, filtered by your profile (job seeker / employee / freelancer, student loan, military service). Progress is saved and each item links to the right tool |
 | ⏰ | **Deadline reminders** | Yearly deadlines (tax filing, 50 Tawi, year-end deductions, military selection, student loan) appear on the home screen when they are coming up |
 | 👤 | **Profile** | Saved on device; personalises the checklist and pre-fills your salary |
 | 💰 | **Net salary calculator** | Monthly take-home pay after social security and estimated income tax |
 | 🧾 | **Income tax planner** | Thai progressive tax brackets, employment expense deduction, personal allowance and other deductions |
 | 🧮 | **Tax deduction planner** | Enter insurance, PVD, RMF, Thai ESG, parents' support etc. to see how much tax you save, which items hit their caps, and how much room is left |
 | 🏥 | **Social security** | Employee & employer contributions using the 2026–2028 wage ceiling (17,500 THB), with the future ceilings built in |
+| 🦷 | **Using your social security** | Dental (900 THB/yr, separate wisdom-tooth budget), free health checks, changing hospital, what happens when you leave a job |
 | 📊 | **Financial planning** | Split your salary into essentials, savings, investment and lifestyle |
 | 📈 | **Investment basics** | Getting started with investing as a first jobber |
 | 💳 | **Credit & debt** | Understanding debt and credit |
@@ -43,6 +44,8 @@ The home screen groups every tool into 6 categories — **Job hunting · Salary 
 | 📄 | **Payslip reader** | Understand every line on your payslip |
 | ✉️ | **Work email templates** | 12 ready-to-use emails in Thai & English (sick leave, follow-up, resignation, job application…) — fill in the blanks and copy |
 | ⚖️ | **Labor law guide** | Pick a situation (laid off, unpaid salary, forced OT, pressured to resign…) to see the relevant sections of the Labor Protection Act and what to do next; basic rights; severance pay calculator |
+| 💼 | **Probation guide** | Rights during probation, the 119/120-day severance rule, notice when you don't pass, and how to pass |
+| 📤 | **Filing tax online** | Step-by-step e-Filing: PND 91 vs 90, what to prepare, entering your 50 Tawi, refunds via PromptPay |
 | 🎤 | **Interview question bank** | Common questions for 9 career fields (TH/EN) with answer tips |
 | 📝 | **Resume builder** | English resume form saved on device, 2 templates (Classic / Modern), export & share as PDF |
 | ⏰ | **OT calculator** | Overtime and holiday pay at the legal rates (1.5× / 1× / 3×) |

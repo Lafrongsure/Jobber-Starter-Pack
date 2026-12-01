@@ -219,6 +219,21 @@ const List<ChecklistItem> checklistItems = [
     forStatuses: [CareerStatus.working],
   ),
   ChecklistItem(
+    id: 'month_probation',
+    phase: ChecklistPhase.firstMonth,
+    title: 'คุยเป้าหมายช่วงทดลองงานกับหัวหน้า',
+    titleEn: 'Agree on probation goals with your manager',
+    detailEn:
+        'Ask how you will be assessed, book a mid-point feedback chat, and know your rights before day 120.',
+    detail:
+        'ถามว่าประเมินจากอะไร นัดคุยฟีดแบ็กกลางทาง '
+        'และรู้สิทธิของตัวเองก่อนครบ 120 วัน',
+    route: '/probation',
+    routeLabel: 'เปิดคู่มือทดลองงาน',
+    routeLabelEn: 'Open probation guide',
+    forStatuses: [CareerStatus.working],
+  ),
+  ChecklistItem(
     id: 'month_social_security',
     phase: ChecklistPhase.firstMonth,
     title: 'เช็กสิทธิประกันสังคมและเลือกโรงพยาบาล',
@@ -228,9 +243,9 @@ const List<ChecklistItem> checklistItems = [
     detail:
         'ดูสิทธิและโรงพยาบาลของตัวเองในแอป SSO Connect '
         'เปลี่ยนโรงพยาบาลให้ใกล้บ้านหรือที่ทำงานได้',
-    route: '/social-security',
-    routeLabel: 'เปิดประกันสังคม',
-    routeLabelEn: 'Open social security',
+    route: '/sso-benefits',
+    routeLabel: 'เปิดสิทธิประกันสังคม',
+    routeLabelEn: 'Open SSO benefits',
     forStatuses: [CareerStatus.working],
   ),
   ChecklistItem(
@@ -322,9 +337,9 @@ const List<ChecklistItem> checklistItems = [
         'ยื่นช่วง 1 ม.ค. – 31 มี.ค. ของปีถัดไป (ยื่นออนไลน์มักได้ขยายเวลา) '
         'พนักงานยื่น ภ.ง.ด.91 ฟรีแลนซ์ยื่น ภ.ง.ด.90 '
         'แม้ไม่ต้องเสียภาษีก็ควรยื่น เพื่อขอคืนภาษีที่ถูกหักไว้',
-    route: '/tax',
-    routeLabel: 'เปิดภาษี',
-    routeLabelEn: 'Open tax',
+    route: '/tax-filing',
+    routeLabel: 'เปิดคู่มือยื่นภาษี',
+    routeLabelEn: 'Open filing guide',
     forStatuses: _hasIncome,
   ),
 ];

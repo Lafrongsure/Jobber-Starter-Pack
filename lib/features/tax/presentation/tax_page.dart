@@ -268,6 +268,15 @@ class _TaxPageState
                 label: Text(context.tr('วางแผนลดหย่อนภาษีเพิ่ม', 'Plan tax deductions')),
               ),
             ),
+            const SizedBox(height: 12),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.pushNamed(context, '/tax-filing'),
+                icon: const Icon(Icons.upload_file_outlined),
+                label: Text(context.tr('วิธียื่นภาษีออนไลน์', 'How to file online')),
+              ),
+            ),
             const SizedBox(height: 32),
 
             if (annualIncome > 0)

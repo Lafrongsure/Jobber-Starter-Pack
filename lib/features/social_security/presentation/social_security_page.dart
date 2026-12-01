@@ -140,6 +140,21 @@ class _SocialSecurityPageState
               ),
             ),
 
+            const SizedBox(height: 12),
+
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () =>
+                    Navigator.pushNamed(context, '/sso-benefits'),
+                icon: const Icon(Icons.local_hospital_outlined),
+                label: Text(context.tr(
+                  'สิทธิที่ใช้ได้: ทำฟัน ตรวจสุขภาพ เปลี่ยนโรงพยาบาล',
+                  'Benefits: dental, health checks, hospital',
+                )),
+              ),
+            ),
+
             const SizedBox(height: 32),
 
             if (employeeContribution > 0)

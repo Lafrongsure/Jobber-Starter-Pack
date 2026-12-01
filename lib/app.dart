@@ -29,6 +29,8 @@ import 'features/guide/presentation/glossary_page.dart';
 import 'features/guide/presentation/links_page.dart';
 import 'features/guide/presentation/student_loan_page.dart';
 import 'features/guide/presentation/renting_page.dart';
+import 'features/guide/presentation/guide_article_page.dart';
+import 'features/guide/domain/guide_articles.dart';
 import 'features/more/presentation/backup_page.dart';
 import 'features/more/presentation/install_guide_page.dart';
 import 'features/more/presentation/share_app_page.dart';
@@ -147,6 +149,12 @@ class JobberStarterPackApp extends StatelessWidget {
         '/glossary': (context) => const GlossaryPage(),
         '/links': (context) => const LinksPage(),
         '/renting': (context) => const RentingPage(),
+        '/tax-filing': (context) =>
+            const GuideArticlePage(article: taxFilingGuide),
+        '/sso-benefits': (context) =>
+            const GuideArticlePage(article: socialSecurityBenefitsGuide),
+        '/probation': (context) =>
+            const GuideArticlePage(article: probationGuide),
 
         '/install': (context) => const InstallGuidePage(),
         '/share': (context) => const ShareAppPage(),

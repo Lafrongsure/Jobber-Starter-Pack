@@ -106,7 +106,7 @@ const List<DeadlineReminder> deadlineReminders = [
     startDay: 1,
     endMonth: 4,
     endDay: 8,
-    route: '/tax',
+    route: '/tax-filing',
     onlyIfHasIncome: true,
   ),
   DeadlineReminder(
