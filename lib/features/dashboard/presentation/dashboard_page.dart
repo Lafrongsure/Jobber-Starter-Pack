@@ -105,7 +105,8 @@ class DashboardPage extends StatelessWidget {
             maxCrossAxisExtent: 220,
             crossAxisSpacing: 16,
             mainAxisSpacing: 16,
-            childAspectRatio: 0.95,
+            // ความสูงคงที่ ไม่ผูกกับความกว้าง การ์ดจะไม่ล้นบนจอแคบ
+            mainAxisExtent: 210,
           ),
           itemBuilder: (context, index) {
             final item = menuItems[index];
@@ -187,6 +188,13 @@ class DashboardPage extends StatelessWidget {
       );
       return;
     }
+    if (title == 'กฎหมายแรงงาน') {
+      Navigator.pushNamed(
+        context,
+        '/labor',
+      );
+      return;
+    }
     if (title == 'อีเมลงาน') {
       Navigator.pushNamed(
         context,
@@ -251,14 +259,14 @@ class _DashboardCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(12),
           child: Column(
             mainAxisAlignment:
                 MainAxisAlignment.center,
             children: [
               Container(
-                width: 58,
-                height: 58,
+                width: 50,
+                height: 50,
                 decoration: BoxDecoration(
                   color: item.color.withValues(alpha: 0.12),
                   borderRadius:
@@ -270,10 +278,12 @@ class _DashboardCard extends StatelessWidget {
                   color: item.color,
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 10),
               Text(
                 item.title,
                 textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,

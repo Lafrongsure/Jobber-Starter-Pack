@@ -12,6 +12,7 @@ import 'features/salary/presentation/payslip_page.dart';
 import 'features/english/presentation/english_page.dart';
 import 'features/ai/presentation/ai_page.dart';
 import 'features/email/presentation/email_templates_page.dart';
+import 'features/labor/presentation/labor_law_page.dart';
 
 class JobberStarterPackApp extends StatelessWidget {
   const JobberStarterPackApp({super.key});
@@ -78,6 +79,8 @@ class JobberStarterPackApp extends StatelessWidget {
 
         '/email-templates': (context) =>
             const EmailTemplatesPage(),
+
+        '/labor': (context) => const LaborLawPage(),
       },
     );
   }

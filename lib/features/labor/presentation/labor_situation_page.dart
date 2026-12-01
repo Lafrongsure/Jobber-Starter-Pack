@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+
+import '../domain/labor_law_data.dart';
+import 'labor_law_page.dart';
+
+class LaborSituationPage extends StatelessWidget {
+  final LaborSituation situation;
+
+  const LaborSituationPage({
+    super.key,
+    required this.situation,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(situation.title),
+        centerTitle: true,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text(
+            '${situation.emoji} ${situation.title}',
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            situation.subtitle,
+            style: TextStyle(color: Colors.grey.shade600),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            '⚖️ กฎหมายว่ายังไง',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (final law in situation.laws)
+            Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      law.section,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.indigo.shade400,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      law.summary,
+                      style: const TextStyle(height: 1.4),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          const SizedBox(height: 16),
+          const Text(
+            '✅ ควรทำอะไรต่อ',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          for (var i = 0; i < situation.steps.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 13,
+                    backgroundColor:
+                        Colors.indigo.withValues(alpha: 0.12),
+                    child: Text(
+                      '${i + 1}',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.indigo,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Text(situation.steps[i]),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const LaborDisclaimer(),
+        ],
+      ),
+    );
+  }
+}

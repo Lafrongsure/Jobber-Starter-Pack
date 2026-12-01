@@ -32,6 +32,7 @@ Most new graduates in Thailand start their first job without knowing how income 
 | 🤝 | **Salary negotiation** | How to prepare and negotiate your first salary |
 | 📄 | **Payslip reader** | Understand every line on your payslip |
 | ✉️ | **Work email templates** | 12 ready-to-use emails in Thai & English (sick leave, follow-up, resignation, job application…) — fill in the blanks and copy |
+| ⚖️ | **Labor law guide** | Pick a situation (laid off, unpaid salary, forced OT, pressured to resign…) to see the relevant sections of the Labor Protection Act and what to do next; basic rights; severance pay calculator |
 | 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |
 | 🤖 | **Jobber AI (demo)** | Chat assistant for common first-job questions (currently rule-based) |
 
@@ -56,6 +57,7 @@ lib/
 │   ├── investment/
 │   ├── debt/
 │   ├── email/               # work email templates
+│   ├── labor/               # labor law guide & severance calculator
 │   ├── english/
 │   ├── ai/                  # chat UI
 │   └── dashboard/
@@ -76,6 +78,9 @@ Each feature keeps its calculation logic in `domain/` separate from the UI in `p
 flutter pub get
 flutter run
 
+# Run unit tests
+flutter test
+
 # 2. Run the AI backend (optional, for the AI Assistant page)
 cd backend
 npm install
@@ -93,12 +98,10 @@ flutter run --dart-define=API_URL=http://<your-computer-ip>:3000/api/chat
 
 ## 🗺 Roadmap
 
-- [ ] ⚖️ Labor law guide — pick a situation, see the relevant sections and where to get help
 - [ ] ✅ Post-graduation checklist with deadline reminders
 - [ ] 🧮 Tax deduction planner
 - [ ] 👤 User profile with saved data
 - [ ] 🤖 Connect Jobber AI to a real LLM
-- [ ] 🧪 Unit tests for tax & social security calculators
 
 ---
 
