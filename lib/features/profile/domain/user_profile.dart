@@ -22,14 +22,15 @@ class UserProfile {
   final CareerStatus status;
   final double monthlySalary;
   final bool hasStudentLoan;
-  final bool isMale;
+  /// ยังต้องเข้ารับการตรวจเลือกทหาร (ใช้แสดงเช็กลิสต์และการเตือนเรื่องเกณฑ์ทหาร)
+  final bool needsMilitaryService;
 
   const UserProfile({
     this.name = '',
     this.status = CareerStatus.seeking,
     this.monthlySalary = 0,
     this.hasStudentLoan = false,
-    this.isMale = false,
+    this.needsMilitaryService = false,
   });
 
   bool get hasJob =>
@@ -41,14 +42,15 @@ class UserProfile {
     CareerStatus? status,
     double? monthlySalary,
     bool? hasStudentLoan,
-    bool? isMale,
+    bool? needsMilitaryService,
   }) {
     return UserProfile(
       name: name ?? this.name,
       status: status ?? this.status,
       monthlySalary: monthlySalary ?? this.monthlySalary,
       hasStudentLoan: hasStudentLoan ?? this.hasStudentLoan,
-      isMale: isMale ?? this.isMale,
+      needsMilitaryService:
+          needsMilitaryService ?? this.needsMilitaryService,
     );
   }
 
@@ -58,7 +60,7 @@ class UserProfile {
       'status': status.name,
       'monthlySalary': monthlySalary,
       'hasStudentLoan': hasStudentLoan,
-      'isMale': isMale,
+      'needsMilitaryService': needsMilitaryService,
     };
   }
 
@@ -69,7 +71,10 @@ class UserProfile {
       monthlySalary:
           (json['monthlySalary'] as num?)?.toDouble() ?? 0,
       hasStudentLoan: json['hasStudentLoan'] as bool? ?? false,
-      isMale: json['isMale'] as bool? ?? false,
+      // รองรับข้อมูลเก่าที่เคยเก็บเป็น isMale
+      needsMilitaryService: json['needsMilitaryService'] as bool? ??
+          json['isMale'] as bool? ??
+          false,
     );
   }
 }

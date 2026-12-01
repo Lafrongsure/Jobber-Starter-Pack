@@ -26,8 +26,8 @@ class ChecklistItem {
   /// แสดงเฉพาะคนที่มีหนี้ กยศ.
   final bool onlyIfStudentLoan;
 
-  /// แสดงเฉพาะผู้ชาย
-  final bool onlyIfMale;
+  /// แสดงเฉพาะคนที่ยังต้องเข้ารับการตรวจเลือกทหาร
+  final bool onlyIfMilitaryService;
 
   /// แสดงเฉพาะสถานะเหล่านี้ (null = ทุกคน)
   final List<CareerStatus>? forStatuses;
@@ -40,7 +40,7 @@ class ChecklistItem {
     this.route,
     this.routeLabel,
     this.onlyIfStudentLoan = false,
-    this.onlyIfMale = false,
+    this.onlyIfMilitaryService = false,
     this.forStatuses,
   });
 
@@ -49,7 +49,7 @@ class ChecklistItem {
     if (profile == null) return true;
 
     if (onlyIfStudentLoan && !profile.hasStudentLoan) return false;
-    if (onlyIfMale && !profile.isMale) return false;
+    if (onlyIfMilitaryService && !profile.needsMilitaryService) return false;
 
     final statuses = forStatuses;
     if (statuses != null && !statuses.contains(profile.status)) {

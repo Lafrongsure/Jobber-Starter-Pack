@@ -20,7 +20,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   CareerStatus status = CareerStatus.seeking;
   bool hasStudentLoan = false;
-  bool isMale = false;
+  bool needsMilitaryService = false;
 
   @override
   void initState() {
@@ -45,7 +45,7 @@ class _ProfilePageState extends State<ProfilePage> {
         : '';
     status = saved?.status ?? CareerStatus.seeking;
     hasStudentLoan = saved?.hasStudentLoan ?? false;
-    isMale = saved?.isMale ?? false;
+    needsMilitaryService = saved?.needsMilitaryService ?? false;
   }
 
   @override
@@ -65,7 +65,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ) ??
           0,
       hasStudentLoan: hasStudentLoan,
-      isMale: isMale,
+      needsMilitaryService: needsMilitaryService,
     );
 
     FocusScope.of(context).unfocus();
@@ -171,12 +171,14 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: const Text('เป็นผู้ชาย'),
-            subtitle: const Text('ใช้แสดงเรื่องการเกณฑ์ทหาร'),
-            value: isMale,
+            title: const Text('ยังต้องเข้ารับการตรวจเลือกทหาร'),
+            subtitle: const Text(
+              'ผู้ชายที่ยังไม่ผ่าน รด. ปี 3 และยังไม่เคยเข้ารับการตรวจเลือก',
+            ),
+            value: needsMilitaryService,
             onChanged: (value) {
               setState(() {
-                isMale = value;
+                needsMilitaryService = value;
               });
             },
           ),

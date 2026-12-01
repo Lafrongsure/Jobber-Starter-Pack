@@ -7,7 +7,7 @@ void main() {
   const worker = UserProfile(status: CareerStatus.working);
   const seekerMaleWithLoan = UserProfile(
     status: CareerStatus.seeking,
-    isMale: true,
+    needsMilitaryService: true,
     hasStudentLoan: true,
   );
 
@@ -30,7 +30,7 @@ void main() {
     );
   });
 
-  test('เมษายน: เตือนตรวจเลือกทหารเฉพาะผู้ชาย', () {
+  test('เมษายน: เตือนตรวจเลือกทหารเฉพาะคนที่ยังต้องเกณฑ์', () {
     expect(
       idsOn(DateTime(2027, 4, 5), seekerMaleWithLoan),
       ['military_selection'],

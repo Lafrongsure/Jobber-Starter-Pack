@@ -12,7 +12,7 @@ void main() {
         status: CareerStatus.working,
         monthlySalary: 28000,
         hasStudentLoan: true,
-        isMale: false,
+        needsMilitaryService: false,
       );
 
       final restored = UserProfile.fromJson(profile.toJson());
@@ -21,7 +21,7 @@ void main() {
       expect(restored.status, CareerStatus.working);
       expect(restored.monthlySalary, 28000);
       expect(restored.hasStudentLoan, isTrue);
-      expect(restored.isMale, isFalse);
+      expect(restored.needsMilitaryService, isFalse);
     });
 
     test('ข้อมูลเสียหรือไม่ครบ ใช้ค่าเริ่มต้น', () {
@@ -46,7 +46,7 @@ void main() {
       );
     });
 
-    test('ไม่มี กยศ. และไม่ใช่ผู้ชาย จะไม่เห็นข้อ กยศ. และทหาร', () {
+    test('ไม่มี กยศ. และไม่ต้องเกณฑ์ทหาร จะไม่เห็นข้อ กยศ. และทหาร', () {
       const profile = UserProfile(status: CareerStatus.working);
 
       final ids = itemsFor(checklistItems, profile)
@@ -62,7 +62,7 @@ void main() {
       const profile = UserProfile(
         status: CareerStatus.seeking,
         hasStudentLoan: true,
-        isMale: true,
+        needsMilitaryService: true,
       );
 
       final ids = itemsFor(checklistItems, profile)
@@ -80,5 +80,11 @@ void main() {
       expect(checklistLevel(0), contains('จบใหม่'));
       expect(checklistLevel(1), contains('มือโปร'));
     });
+  });
+
+  test('ข้อมูลโปรไฟล์เก่าที่เก็บเป็น isMale ยังใช้ได้', () {
+    final restored = UserProfile.fromJson({'isMale': true});
+
+    expect(restored.needsMilitaryService, isTrue);
   });
 }

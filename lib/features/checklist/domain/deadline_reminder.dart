@@ -13,7 +13,7 @@ class DeadlineReminder {
   final String? route;
 
   final bool onlyIfStudentLoan;
-  final bool onlyIfMale;
+  final bool onlyIfMilitaryService;
 
   /// ต้องมีรายได้ (ทำงานประจำหรือฟรีแลนซ์)
   final bool onlyIfHasIncome;
@@ -29,7 +29,7 @@ class DeadlineReminder {
     required this.endDay,
     this.route,
     this.onlyIfStudentLoan = false,
-    this.onlyIfMale = false,
+    this.onlyIfMilitaryService = false,
     this.onlyIfHasIncome = false,
   });
 
@@ -52,11 +52,11 @@ class DeadlineReminder {
   bool appliesTo(UserProfile? profile) {
     if (profile == null) {
       // ยังไม่มีโปรไฟล์: แสดงเฉพาะเรื่องที่ใช้กับทุกคน
-      return !onlyIfStudentLoan && !onlyIfMale;
+      return !onlyIfStudentLoan && !onlyIfMilitaryService;
     }
 
     if (onlyIfStudentLoan && !profile.hasStudentLoan) return false;
-    if (onlyIfMale && !profile.isMale) return false;
+    if (onlyIfMilitaryService && !profile.needsMilitaryService) return false;
     if (onlyIfHasIncome && !profile.hasJob) return false;
 
     return true;
@@ -108,7 +108,7 @@ const List<DeadlineReminder> deadlineReminders = [
     startDay: 1,
     endMonth: 4,
     endDay: 12,
-    onlyIfMale: true,
+    onlyIfMilitaryService: true,
   ),
   DeadlineReminder(
     id: 'student_loan_payment',
