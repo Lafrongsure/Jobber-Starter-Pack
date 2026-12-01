@@ -54,6 +54,9 @@ class JobberStarterPackApp extends StatelessWidget {
       darkTheme: _buildTheme(Brightness.dark),
       themeMode: themeMode,
 
+      // จอกว้าง (คอม/แท็บเล็ต): จำกัดความกว้างเนื้อหาไว้ตรงกลาง อ่านง่ายขึ้น
+      builder: (context, child) => _CenteredLayout(child: child!),
+
       initialRoute: '/',
 
       routes: {
@@ -127,6 +130,34 @@ class JobberStarterPackApp extends StatelessWidget {
           );
         },
       },
+    );
+  }
+}
+
+/// จำกัดความกว้างของแอปบนจอกว้าง ให้อยู่ตรงกลางเหมือนเว็บทั่วไป
+/// บนมือถือ (จอแคบกว่า maxWidth) หน้าตาเหมือนเดิมทุกอย่าง
+class _CenteredLayout extends StatelessWidget {
+  static const double maxWidth = 720;
+
+  final Widget child;
+
+  const _CenteredLayout({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+
+    return ColoredBox(
+      color: colors.surfaceContainerHighest,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: maxWidth),
+          child: Material(
+            elevation: 1,
+            child: child,
+          ),
+        ),
+      ),
     );
   }
 }

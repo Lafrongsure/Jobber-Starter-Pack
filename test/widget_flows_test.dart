@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:firstpay/app.dart';
 import 'package:firstpay/core/storage/app_storage.dart';
 import 'package:firstpay/features/checklist/domain/checklist_data.dart';
 import 'package:firstpay/features/checklist/presentation/checklist_page.dart';
@@ -99,4 +100,29 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('จอคอมกว้าง เนื้อหาไม่ยืดเกิน 720 และอยู่ตรงกลาง', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const JobberStarterPackApp());
+    await tester.pumpAndSettle();
+
+    final navBar = tester.getRect(find.byType(NavigationBar));
+    expect(navBar.width, lessThanOrEqualTo(720));
+    expect(navBar.center.dx, closeTo(720, 1));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('จอมือถือ ใช้ความกว้างเต็มจอเหมือนเดิม', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const JobberStarterPackApp());
+    await tester.pumpAndSettle();
+
+    expect(tester.getRect(find.byType(NavigationBar)).width, 360);
+  });
 }
