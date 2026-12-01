@@ -75,6 +75,7 @@ const List<FeatureCategory> featureCategories = [
       FeatureLink('⚖️', 'กฎหมายแรงงาน', 'เจอปัญหาแบบไหน ทำอะไรได้บ้าง', '/labor'),
       FeatureLink('🏥', 'ประกันสังคม', 'เงินสมทบและสิทธิที่ได้', '/social-security'),
       FeatureLink('⏰', 'คำนวณค่า OT', 'OT วันทำงาน วันหยุด ได้กี่บาท', '/tools/ot'),
+      FeatureLink('🧾', 'เงินทดแทนว่างงาน', 'ลาออก/ถูกเลิกจ้าง ได้เงินประกันสังคมเท่าไร', '/tools/unemployment'),
     ],
   ),
   FeatureCategory(
@@ -85,6 +86,17 @@ const List<FeatureCategory> featureCategories = [
     items: [
       FeatureLink('✉️', 'อีเมลงาน', 'template ไทย-อังกฤษ กรอกแล้วคัดลอก', '/email-templates'),
       FeatureLink('🇬🇧', 'ภาษาอังกฤษในที่ทำงาน', 'ประโยคที่ใช้บ่อย', '/english'),
+    ],
+  ),
+  FeatureCategory(
+    title: 'ข้อมูลที่ควรรู้',
+    subtitle: 'กยศ. ศัพท์ที่ทำงาน ลิงก์ทางการ',
+    icon: Icons.menu_book_outlined,
+    color: Colors.purple,
+    items: [
+      FeatureLink('🎓', 'กยศ. หลังเรียนจบ', 'ปลอดหนี้ งวดแรก หักผ่านนายจ้าง', '/student-loan'),
+      FeatureLink('📖', 'ศัพท์ที่ทำงาน', 'KPI, Probation, 50 ทวิ, PVD ฯลฯ', '/glossary'),
+      FeatureLink('🔗', 'ลิงก์และแอปทางการ', 'ยื่นภาษี ประกันสังคม ว่างงาน หางาน', '/links'),
     ],
   ),
 ];

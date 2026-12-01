@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/storage/app_storage.dart';
@@ -91,6 +92,7 @@ class _DashboardPageState extends State<DashboardPage> {
             for (final item in results) FeatureTile(item: item),
           ] else ...[
             _WelcomeCard(onOpenProfile: widget.onOpenProfile),
+            const _InstallTipCard(),
             const DeadlineBanner(),
             GridView.builder(
               shrinkWrap: true,
@@ -223,6 +225,56 @@ class _WelcomeCard extends StatelessWidget {
                   onPressed: onOpenProfile,
                   icon: const Icon(Icons.arrow_forward),
                   label: const Text('เริ่มตั้งค่า'),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// บนเว็บ: ชวนติดตั้งเป็นแอปบนหน้าจอโฮม (ปิดได้ และจำไว้)
+class _InstallTipCard extends StatelessWidget {
+  const _InstallTipCard();
+
+  @override
+  Widget build(BuildContext context) {
+    if (!kIsWeb) return const SizedBox.shrink();
+
+    return ValueListenableBuilder<bool>(
+      valueListenable: AppStorage.installTipDismissed,
+      builder: (context, dismissed, _) {
+        if (dismissed) return const SizedBox.shrink();
+
+        return Card(
+          margin: const EdgeInsets.only(bottom: 12),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  '📲 ติดตั้งเป็นแอปบนมือถือ',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                const Text('เพิ่มไอคอนลงหน้าจอโฮม เปิดได้ทันทีแบบเต็มจอ'),
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 4,
+                  children: [
+                    TextButton(
+                      onPressed: AppStorage.dismissInstallTip,
+                      child: const Text('ไม่ต้องแล้ว'),
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, '/install'),
+                      child: const Text('ดูวิธี'),
+                    ),
+                  ],
                 ),
               ],
             ),

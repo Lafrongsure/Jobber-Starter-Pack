@@ -35,8 +35,10 @@ const List<ChecklistItem> checklistItems = [
     phase: ChecklistPhase.graduation,
     title: 'เช็กยอดหนี้และวันเริ่มชำระ กยศ.',
     detail:
-        'หลังจบมีระยะปลอดหนี้ก่อนเริ่มผ่อน เช็กยอดหนี้ ค่างวด และวันครบกำหนด '
-        'ในแอป กยศ. Connect อย่าปล่อยให้ค้างชำระ เพราะจะมีเบี้ยปรับ',
+        'หลังจบมีระยะปลอดหนี้ 2 ปี งวดแรกครบกำหนด 5 ก.ค. เช็กยอดหนี้และตารางผ่อน '
+        'ในแอป กยศ. Connect อย่าปล่อยให้ค้างชำระ เพราะจะมีเงินเพิ่ม',
+    route: '/student-loan',
+    routeLabel: 'เปิดหน้า กยศ.',
     onlyIfStudentLoan: true,
   ),
   ChecklistItem(
@@ -133,8 +135,8 @@ const List<ChecklistItem> checklistItems = [
     phase: ChecklistPhase.beforeStart,
     title: 'แจ้งเรื่องหนี้ กยศ. กับฝ่ายบุคคล',
     detail:
-        'ผู้กู้ กยศ. ที่ทำงานมีเงินเดือน จะถูกหักชำระหนี้ผ่านนายจ้าง '
-        'เช็กยอดหักในสลิปทุกเดือน',
+        'ผู้กู้ กยศ. ที่ทำงานมีเงินเดือน จะถูกหักชำระหนี้ผ่านนายจ้างตั้งแต่งวดปีที่ 2 '
+        '(งวดแรกจ่ายเอง) เช็กยอดหักในสลิปทุกเดือน',
     onlyIfStudentLoan: true,
     forStatuses: [CareerStatus.working],
   ),

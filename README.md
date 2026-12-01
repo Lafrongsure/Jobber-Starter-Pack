@@ -25,7 +25,7 @@ Most new graduates in Thailand start their first job without knowing how income 
 
 ## ✨ Features
 
-The home screen groups every tool into 5 categories — **Job hunting · Salary & money · Tax · Employee rights · Workplace communication** — with a search bar, and upcoming-deadline cards.
+The home screen groups every tool into 6 categories — **Job hunting · Salary & money · Tax · Employee rights · Workplace communication · Good to know** — with a search bar, and upcoming-deadline cards.
 
 | | Feature | Description |
 |---|---|---|
@@ -49,6 +49,11 @@ The home screen groups every tool into 5 categories — **Job hunting · Salary 
 | ⚖️ | **Job offer comparison** | Compare 2–3 offers by real monthly value: net pay incl. bonus, employer PVD, minus commute |
 | 🏙️ | **Cost of living** | Can your salary cover rent, food and transport in Bangkok? Savings rate & rent warnings |
 | 🧑‍💻 | **Freelance tax** | 3% withholding vs. actual tax — see if you pay more or get a refund |
+| 🧾 | **Unemployment benefit** | How much social security pays per month if you resign or are laid off, eligibility, and what to do within 30 days |
+| 🎓 | **Student loan (กยศ.) guide** | Grace period, first installment, employer deduction and where to check your balance |
+| 📖 | **Workplace glossary** | KPI, Probation, PVD, 50 Tawi, ภ.ง.ด.91 and more — searchable |
+| 🔗 | **Official links** | e-Filing, Social Security, unemployment registration, student loan, job boards, mental-health hotline |
+| 📲 | **Install, share & backup** | Install to the home screen (PWA guide), share via QR code, and back up / move your data between devices |
 | 🇬🇧 | **English at work** | Useful phrases for emails and the workplace |
 
 Calculators are connected (salary → tax → deductions), remember your last inputs, and every tax, social-security and labor-law page shows the data year and a link to the official source.
@@ -68,6 +73,8 @@ Calculators are connected (salary → tax → deductions), remember your last in
 lib/
 ├── app.dart                 # routes & theme
 ├── features/
+│   ├── guide/               # student loan, glossary, official links
+│   ├── more/                # install guide, share QR, backup
 │   ├── interview/           # interview question bank
 │   ├── resume/              # resume builder & PDF
 │   ├── tools/               # OT, offers, cost of living, freelance tax

@@ -23,6 +23,13 @@ import 'features/tools/presentation/ot_page.dart';
 import 'features/tools/presentation/offer_compare_page.dart';
 import 'features/tools/presentation/living_cost_page.dart';
 import 'features/tools/presentation/freelance_tax_page.dart';
+import 'features/tools/presentation/unemployment_page.dart';
+import 'features/guide/presentation/glossary_page.dart';
+import 'features/guide/presentation/links_page.dart';
+import 'features/guide/presentation/student_loan_page.dart';
+import 'features/more/presentation/backup_page.dart';
+import 'features/more/presentation/install_guide_page.dart';
+import 'features/more/presentation/share_app_page.dart';
 
 class JobberStarterPackApp extends StatelessWidget {
   const JobberStarterPackApp({super.key});
@@ -120,6 +127,15 @@ class JobberStarterPackApp extends StatelessWidget {
         '/tools/offers': (context) => const OfferComparePage(),
         '/tools/living': (context) => const LivingCostPage(),
         '/tools/freelance-tax': (context) => const FreelanceTaxPage(),
+        '/tools/unemployment': (context) => const UnemploymentPage(),
+
+        '/student-loan': (context) => const StudentLoanPage(),
+        '/glossary': (context) => const GlossaryPage(),
+        '/links': (context) => const LinksPage(),
+
+        '/install': (context) => const InstallGuidePage(),
+        '/share': (context) => const ShareAppPage(),
+        '/backup': (context) => const BackupPage(),
 
         '/tax-deduction': (context) {
           final arguments =

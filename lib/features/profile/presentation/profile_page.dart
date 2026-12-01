@@ -1,4 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../../core/config/app_info.dart';
 
 import '../../../core/storage/app_storage.dart';
 import '../domain/user_profile.dart';
@@ -21,23 +25,32 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
+    _applyProfile();
 
+    // อัปเดตช่องกรอกเมื่อโปรไฟล์ถูกเปลี่ยนจากที่อื่น (เช่น นำข้อมูลสำรองกลับมา)
+    AppStorage.profile.addListener(_onProfileChanged);
+  }
+
+  void _onProfileChanged() {
+    if (!mounted) return;
+    setState(_applyProfile);
+  }
+
+  void _applyProfile() {
     final saved = AppStorage.profile.value;
 
-    if (saved != null) {
-      nameController.text = saved.name;
-      if (saved.monthlySalary > 0) {
-        salaryController.text =
-            saved.monthlySalary.toStringAsFixed(0);
-      }
-      status = saved.status;
-      hasStudentLoan = saved.hasStudentLoan;
-      isMale = saved.isMale;
-    }
+    nameController.text = saved?.name ?? '';
+    salaryController.text = saved != null && saved.monthlySalary > 0
+        ? saved.monthlySalary.toStringAsFixed(0)
+        : '';
+    status = saved?.status ?? CareerStatus.seeking;
+    hasStudentLoan = saved?.hasStudentLoan ?? false;
+    isMale = saved?.isMale ?? false;
   }
 
   @override
   void dispose() {
+    AppStorage.profile.removeListener(_onProfileChanged);
     nameController.dispose();
     salaryController.dispose();
     super.dispose();
@@ -180,6 +193,36 @@ class _ProfilePageState extends State<ProfilePage> {
           const Divider(),
           const SizedBox(height: 16),
           const Text(
+            '✨ เพิ่มเติม',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          if (kIsWeb)
+            _moreTile(
+              Icons.install_mobile,
+              'ติดตั้งเป็นแอปบนมือถือ',
+              '/install',
+            ),
+          _moreTile(Icons.qr_code, 'แชร์แอปให้เพื่อน', '/share'),
+          _moreTile(Icons.backup_outlined, 'สำรอง / ย้ายข้อมูล', '/backup'),
+          if (AppInfo.feedbackFormUrl.isNotEmpty)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.feedback_outlined),
+              title: const Text('ส่งความคิดเห็น / แจ้งปัญหา'),
+              trailing: const Icon(Icons.open_in_new, size: 20),
+              onTap: () => launchUrl(
+                Uri.parse(AppInfo.feedbackFormUrl),
+                mode: LaunchMode.externalApplication,
+              ),
+            ),
+          const SizedBox(height: 16),
+          const Divider(),
+          const SizedBox(height: 16),
+          const Text(
             '🎨 หน้าตาแอป',
             style: TextStyle(
               fontSize: 16,
@@ -218,6 +261,16 @@ class _ProfilePageState extends State<ProfilePage> {
           const SizedBox(height: 24),
         ],
       ),
+    );
+  }
+
+  Widget _moreTile(IconData icon, String title, String route) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(icon),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.pushNamed(context, route),
     );
   }
 }

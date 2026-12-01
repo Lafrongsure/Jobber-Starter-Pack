@@ -58,4 +58,21 @@ class ThaiRates {
     [2026, 17500],
     [0, 15000],
   ];
+
+  // ───────────── เงินทดแทนกรณีว่างงาน (ม.33) ─────────────
+
+  /// ถูกเลิกจ้าง: % ของค่าจ้าง และจำนวนวันสูงสุดต่อปี
+  static const double unemploymentLaidOffRate = 0.50;
+  static const int unemploymentLaidOffDays = 180;
+
+  /// ลาออก / สิ้นสุดสัญญา
+  static const double unemploymentResignRate = 0.30;
+  static const int unemploymentResignDays = 90;
+
+  /// ต้องส่งเงินสมทบอย่างน้อยกี่เดือน ภายในกี่เดือนก่อนว่างงาน
+  static const int unemploymentMinContributionMonths = 6;
+  static const int unemploymentLookbackMonths = 15;
+
+  /// ต้องขึ้นทะเบียนว่างงานภายในกี่วัน
+  static const int unemploymentRegisterWithinDays = 30;
 }

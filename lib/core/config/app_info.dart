@@ -1,0 +1,12 @@
+/// ลิงก์ของแอป
+class AppInfo {
+  AppInfo._();
+
+  /// เว็บเดโมบน GitHub Pages (ใช้ทำ QR / แชร์ให้เพื่อน)
+  static const String webUrl =
+      'https://lafrongsure.github.io/Jobber-Starter-Pack/';
+
+  /// ลิงก์ Google Form สำหรับส่งความคิดเห็น
+  /// ปล่อยว่าง = ซ่อนปุ่ม "ส่งความคิดเห็น"
+  static const String feedbackFormUrl = '';
+}

@@ -14,6 +14,11 @@ class AppStorage {
   static const _resumeKey = 'resume';
   static const _themeKey = 'theme_mode';
   static const _inputsKey = 'calculator_inputs';
+  static const _installTipKey = 'install_tip_dismissed';
+
+  /// ผู้ใช้กดปิดการ์ด "ติดตั้งเป็นแอป" แล้ว
+  static final ValueNotifier<bool> installTipDismissed =
+      ValueNotifier<bool>(false);
 
   /// ค่าที่กรอกล่าสุดในเครื่องคิดเลขแต่ละหน้า: {หน้า: {ช่อง: ค่า}}
   static Map<String, Map<String, String>> savedInputs = {};
@@ -52,6 +57,8 @@ class AppStorage {
         (mode) => mode.name == themeName,
         orElse: () => ThemeMode.system,
       );
+
+      installTipDismissed.value = prefs.getBool(_installTipKey) ?? false;
 
       final inputsJson = prefs.getString(_inputsKey);
       if (inputsJson != null) {
@@ -125,5 +132,98 @@ class AppStorage {
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_inputsKey, jsonEncode(savedInputs));
+  }
+
+  static Future<void> dismissInstallTip() async {
+    installTipDismissed.value = true;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_installTipKey, true);
+  }
+
+  // ───────────── สำรอง / ย้ายข้อมูล ─────────────
+
+  static const String _backupApp = 'jobber-starter-pack';
+  static const int _backupVersion = 1;
+
+  /// รวมข้อมูลทั้งหมดของผู้ใช้เป็นข้อความเดียว (JSON)
+  static String exportBackup() {
+    return jsonEncode({
+      'app': _backupApp,
+      'version': _backupVersion,
+      'exportedAt': DateTime.now().toIso8601String(),
+      'profile': profile.value?.toJson(),
+      'checklist': completedTasks.value.toList(),
+      'resume': resume?.toJson(),
+      'theme': themeMode.value.name,
+      'inputs': savedInputs,
+    });
+  }
+
+  /// นำข้อมูลสำรองกลับมา (แทนที่ข้อมูลเดิมในเครื่องนี้)
+  /// ข้อความไม่ถูกต้อง = FormatException และข้อมูลเดิมไม่ถูกแตะ
+  static Future<void> importBackup(String text) async {
+    final dynamic decoded;
+    try {
+      decoded = jsonDecode(text.trim());
+    } catch (_) {
+      throw const FormatException('ข้อความนี้ไม่ใช่ข้อมูลสำรองของแอป');
+    }
+
+    if (decoded is! Map || decoded['app'] != _backupApp) {
+      throw const FormatException('ข้อความนี้ไม่ใช่ข้อมูลสำรองของแอป');
+    }
+
+    final data = Map<String, dynamic>.from(decoded);
+
+    // แปลงข้อมูลให้ครบก่อน ค่อยบันทึก จะได้ไม่บันทึกครึ่ง ๆ กลาง ๆ
+    final newProfile = data['profile'] is Map
+        ? UserProfile.fromJson(Map<String, dynamic>.from(data['profile']))
+        : null;
+    final newChecklist = data['checklist'] is List
+        ? (data['checklist'] as List).whereType<String>().toSet()
+        : <String>{};
+    final newResume = data['resume'] is Map
+        ? ResumeData.fromJson(Map<String, dynamic>.from(data['resume']))
+        : null;
+    final newTheme = ThemeMode.values.firstWhere(
+      (mode) => mode.name == data['theme'],
+      orElse: () => ThemeMode.system,
+    );
+    final newInputs = <String, Map<String, String>>{};
+    if (data['inputs'] is Map) {
+      for (final entry in (data['inputs'] as Map).entries) {
+        if (entry.value is Map) {
+          newInputs[entry.key.toString()] = {
+            for (final field in (entry.value as Map).entries)
+              field.key.toString(): field.value.toString(),
+          };
+        }
+      }
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+
+    if (newProfile != null) {
+      await saveProfile(newProfile);
+    } else {
+      profile.value = null;
+      await prefs.remove(_profileKey);
+    }
+
+    completedTasks.value = newChecklist;
+    await prefs.setStringList(_checklistKey, newChecklist.toList());
+
+    if (newResume != null) {
+      await saveResume(newResume);
+    } else {
+      resume = null;
+      await prefs.remove(_resumeKey);
+    }
+
+    await saveThemeMode(newTheme);
+
+    savedInputs = newInputs;
+    await prefs.setString(_inputsKey, jsonEncode(newInputs));
   }
 }
