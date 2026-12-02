@@ -6,6 +6,7 @@ import '../../../core/storage/app_storage.dart';
 import '../domain/resume_data.dart';
 import '../domain/resume_pdf.dart';
 import '../domain/resume_samples.dart';
+import 'resume_preview_page.dart';
 
 class _EntryForm {
   final title = TextEditingController();
@@ -175,20 +176,23 @@ class _ResumePageState extends State<ResumePage> {
     });
   }
 
+  /// เปิดดูตัวอย่างในแอป กด "ใช้เป็นแบบ" แล้วใส่ลงฟอร์ม
   Future<void> _previewSample(ResumeSample sample) async {
-    try {
-      await Printing.layoutPdf(
-        name: 'Sample_Resume_${sample.fieldEn.split(' ').first}.pdf',
-        onLayout: (_) => ResumePdf.build(sample.data),
-      );
-    } catch (error) {
-      debugPrint('Sample PDF error: $error');
-    }
+    final use = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (context) => ResumePreviewPage(
+          data: sample.data,
+          title: '${sample.emoji} ${context.tr(sample.field, sample.fieldEn)}',
+          fileName: 'Sample_Resume.pdf',
+          useLabel: context.tr('ใช้เป็นแบบ แล้วแก้เป็นของฉัน', 'Use this as my starting point'),
+        ),
+      ),
+    );
+
+    if (use == true) await _useSample(sample);
   }
 
   Future<void> _useSample(ResumeSample sample) async {
-    Navigator.of(context).pop();
-
     if (_hasContent) {
       final confirmed = await showDialog<bool>(
         context: context,
@@ -269,12 +273,18 @@ class _ResumePageState extends State<ResumePage> {
                         runSpacing: 8,
                         children: [
                           OutlinedButton.icon(
-                            onPressed: () => _previewSample(sample),
+                            onPressed: () {
+                              Navigator.pop(sheetContext);
+                              _previewSample(sample);
+                            },
                             icon: const Icon(Icons.picture_as_pdf_outlined),
                             label: Text(context.tr('ดู PDF', 'View PDF')),
                           ),
                           FilledButton.tonalIcon(
-                            onPressed: () => _useSample(sample),
+                            onPressed: () {
+                              Navigator.pop(sheetContext);
+                              _useSample(sample);
+                            },
                             icon: const Icon(Icons.edit_note),
                             label: Text(context.tr('ใช้เป็นแบบ', 'Use as a start')),
                           ),
@@ -361,10 +371,16 @@ class _ResumePageState extends State<ResumePage> {
       if (share) {
         final bytes = await ResumePdf.build(resume);
         await Printing.sharePdf(bytes: bytes, filename: fileName);
-      } else {
-        await Printing.layoutPdf(
-          name: fileName,
-          onLayout: (_) => ResumePdf.build(resume),
+      } else if (mounted) {
+        // ดูในแอป มีปุ่มพิมพ์/ดาวน์โหลด/แชร์ในหน้านั้น
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (context) => ResumePreviewPage(
+              data: resume,
+              title: context.tr('เรซูเม่ของฉัน', 'My resume'),
+              fileName: fileName,
+            ),
+          ),
         );
       }
     } catch (error) {
@@ -407,15 +423,44 @@ class _ResumePageState extends State<ResumePage> {
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: _showSamples,
-              icon: const Icon(Icons.lightbulb_outline),
-              label: Text(context.tr(
-                'ยังไม่รู้จะเขียนยังไง? ดูเรซูเม่ตัวอย่าง',
-                'Not sure what to write? See sample resumes',
-              )),
+          Card(
+            color: Theme.of(context).colorScheme.primaryContainer,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr('💡 ยังไม่รู้จะเขียนยังไง?', '💡 Not sure what to write?'),
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onPrimaryContainer,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    context.tr(
+                      'กดดูเรซูเม่ตัวอย่างของเด็กจบใหม่ ชอบแบบไหนกดใช้เป็นแบบแล้วแก้เป็นของตัวเองได้เลย',
+                      'Tap to see a sample new-grad resume. Like one? Use it as your starting point.',
+                    ),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onPrimaryContainer),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final sample in resumeSamples)
+                        ActionChip(
+                          avatar: Text(sample.emoji),
+                          label: Text(context.tr(sample.field, sample.fieldEn)),
+                          onPressed: () => _previewSample(sample),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -466,7 +511,7 @@ class _ResumePageState extends State<ResumePage> {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.picture_as_pdf),
-            label: Text(context.tr('ดูตัวอย่าง / บันทึกเป็น PDF', 'Preview / save as PDF')),
+            label: Text(context.tr('ดูเรซูเม่ของฉัน / บันทึกเป็น PDF', 'Preview my resume / save as PDF')),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
