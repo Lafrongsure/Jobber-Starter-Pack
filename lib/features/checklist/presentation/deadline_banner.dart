@@ -33,7 +33,7 @@ class DeadlineBanner extends StatelessWidget {
           children: [
             for (final reminder in reminders)
               Card(
-                color: Colors.orange.withValues(alpha: 0.12),
+                color: Color.alphaBlend(Colors.orange.withValues(alpha: 0.12), Theme.of(context).colorScheme.surface),
                 margin: const EdgeInsets.only(bottom: 8),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(

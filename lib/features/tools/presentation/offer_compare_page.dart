@@ -209,7 +209,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
       const SizedBox(height: 8),
       for (var i = 0; i < results.length; i++)
         Card(
-          color: i == 0 ? Colors.green.withValues(alpha: 0.08) : null,
+          color: i == 0 ? Color.alphaBlend(Colors.green.withValues(alpha: 0.08), Theme.of(context).colorScheme.surface) : null,
           margin: const EdgeInsets.only(bottom: 12),
           child: Padding(
             padding: const EdgeInsets.all(16),

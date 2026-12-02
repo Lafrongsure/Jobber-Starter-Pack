@@ -267,7 +267,7 @@ class _WelcomeCard extends StatelessWidget {
         if (profile != null) return const SizedBox.shrink();
 
         return Card(
-          color: Colors.indigo.withValues(alpha: 0.08),
+          color: Color.alphaBlend(Colors.indigo.withValues(alpha: 0.08), Theme.of(context).colorScheme.surface),
           margin: const EdgeInsets.only(bottom: 12),
           child: Padding(
             padding: const EdgeInsets.all(20),

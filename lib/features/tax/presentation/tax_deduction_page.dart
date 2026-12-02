@@ -244,7 +244,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
     return [
       const SizedBox(height: 28),
       Card(
-        color: Colors.green.withValues(alpha: 0.08),
+        color: Color.alphaBlend(Colors.green.withValues(alpha: 0.08), Theme.of(context).colorScheme.surface),
         child: Padding(
           padding: const EdgeInsets.all(20),
           child: Column(
