@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# ผลรันเทสต์/analyze ในเครื่อง
+test_log.txt
+analyze_log.txt
