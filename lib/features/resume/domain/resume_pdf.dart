@@ -16,12 +16,21 @@ class ResumePdf {
     );
 
     final accent = PdfColor.fromInt(data.color.argb);
+    final bytes = data.photoBytes;
+    pw.ImageProvider? photo;
+    if (bytes != null) {
+      try {
+        photo = pw.MemoryImage(bytes);
+      } catch (_) {
+        photo = null; // ไฟล์รูปเสีย: สร้างเรซูเม่ต่อโดยไม่มีรูป
+      }
+    }
 
     doc.addPage(
       switch (data.template) {
-        ResumeTemplate.classic => _classic(data, accent),
-        ResumeTemplate.modern => _modern(data, accent),
-        ResumeTemplate.banner => _banner(data, accent),
+        ResumeTemplate.classic => _classic(data, accent, photo),
+        ResumeTemplate.modern => _modern(data, accent, photo),
+        ResumeTemplate.banner => _banner(data, accent, photo),
       },
     );
 
@@ -36,6 +45,18 @@ class ResumePdf {
         color.green + (1 - color.green) * amount,
         color.blue + (1 - color.blue) * amount,
       );
+
+  /// รูปถ่ายวงกลม
+  static pw.Widget _photo(pw.ImageProvider image, double size) {
+    return pw.ClipOval(
+      child: pw.Image(
+        image,
+        width: size,
+        height: size,
+        fit: pw.BoxFit.cover,
+      ),
+    );
+  }
 
   static pw.Widget _sectionTitle(String title, PdfColor color) {
     return pw.Container(
@@ -175,11 +196,22 @@ class ResumePdf {
 
   // ───────────── Template: Classic (เรียบ อ่านง่าย ระบบคัดเรซูเม่อ่านได้ดี) ─────────────
 
-  static pw.Page _classic(ResumeData data, PdfColor accent) {
+  static pw.Page _classic(
+    ResumeData data,
+    PdfColor accent,
+    pw.ImageProvider? photo,
+  ) {
     return pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.symmetric(horizontal: 40, vertical: 36),
       build: (context) => [
+        if (photo != null)
+          pw.Center(
+            child: pw.Padding(
+              padding: const pw.EdgeInsets.only(bottom: 8),
+              child: _photo(photo, 72),
+            ),
+          ),
         pw.Center(
           child: pw.Text(
             data.fullName,
@@ -222,7 +254,11 @@ class ResumePdf {
 
   // ───────────── Template: Banner (แถบสีด้านบน) ─────────────
 
-  static pw.Page _banner(ResumeData data, PdfColor accent) {
+  static pw.Page _banner(
+    ResumeData data,
+    PdfColor accent,
+    pw.ImageProvider? photo,
+  ) {
     const bannerHeight = 124.0;
     const marginTop = 30.0;
 
@@ -246,7 +282,14 @@ class ResumePdf {
         // ส่วนหัวอยู่บนแถบสี สูงพอดีกับแถบ
         pw.SizedBox(
           height: bannerHeight - marginTop,
-          child: pw.Column(
+          child: pw.Row(
+            children: [
+              if (photo != null) ...[
+                _photo(photo, 74),
+                pw.SizedBox(width: 16),
+              ],
+              pw.Expanded(
+                child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.start,
             mainAxisAlignment: pw.MainAxisAlignment.center,
             children: [
@@ -275,6 +318,9 @@ class ResumePdf {
                 style: const pw.TextStyle(fontSize: 9, color: PdfColors.white),
               ),
             ],
+                ),
+              ),
+            ],
           ),
         ),
         pw.SizedBox(height: 4),
@@ -286,7 +332,11 @@ class ResumePdf {
 
   // ───────────── Template: Modern (แถบสีด้านซ้าย) ─────────────
 
-  static pw.Page _modern(ResumeData data, PdfColor accent) {
+  static pw.Page _modern(
+    ResumeData data,
+    PdfColor accent,
+    pw.ImageProvider? photo,
+  ) {
     const sidebarWidth = 170.0;
 
     pw.Widget sidebarTitle(String title) => pw.Padding(
@@ -328,6 +378,13 @@ class ResumePdf {
                 child: pw.Column(
                   crossAxisAlignment: pw.CrossAxisAlignment.start,
                   children: [
+                    if (photo != null)
+                      pw.Center(
+                        child: pw.Padding(
+                          padding: const pw.EdgeInsets.only(bottom: 4),
+                          child: _photo(photo, 96),
+                        ),
+                      ),
                     sidebarTitle('Contact'),
                     for (final item in data.contactItems)
                       pw.Padding(

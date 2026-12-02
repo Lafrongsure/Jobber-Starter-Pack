@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 /// 1 รายการในเรซูเม่ เช่น การศึกษา ประสบการณ์ หรือโปรเจกต์
 class ResumeEntry {
   final String title;
@@ -83,6 +86,9 @@ class ResumeData {
   final ResumeTemplate template;
   final ResumeColor color;
 
+  /// รูปถ่าย (JPEG/PNG เข้ารหัส base64) ว่าง = ไม่ใส่รูป
+  final String photo;
+
   const ResumeData({
     this.fullName = '',
     this.headline = '',
@@ -98,7 +104,19 @@ class ResumeData {
     this.languages = '',
     this.template = ResumeTemplate.classic,
     this.color = ResumeColor.indigo,
+    this.photo = '',
   });
+
+  bool get hasPhoto => photo.isNotEmpty;
+
+  Uint8List? get photoBytes {
+    if (photo.isEmpty) return null;
+    try {
+      return base64Decode(photo);
+    } catch (_) {
+      return null;
+    }
+  }
 
   /// ข้อมูลเดิม แต่เปลี่ยนแบบและสี (ใช้ดูหน้าตาแต่ละแบบด้วยข้อมูลตัวอย่าง)
   ResumeData withLook(ResumeTemplate newTemplate, ResumeColor newColor) {
@@ -117,6 +135,7 @@ class ResumeData {
       languages: languages,
       template: newTemplate,
       color: newColor,
+      photo: photo,
     );
   }
 
@@ -168,6 +187,7 @@ class ResumeData {
         'languages': languages,
         'template': template.name,
         'color': color.name,
+        'photo': photo,
       };
 
   static List<ResumeEntry> _entries(dynamic value) {
@@ -201,6 +221,7 @@ class ResumeData {
         (c) => c.name == json['color'],
         orElse: () => ResumeColor.indigo,
       ),
+      photo: json['photo'] as String? ?? '',
     );
   }
 }

@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import '../../../core/i18n/app_language.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:printing/printing.dart';
 
 import '../../../core/storage/app_storage.dart';
@@ -100,6 +103,9 @@ class _ResumePageState extends State<ResumePage> {
 
   ResumeTemplate template = ResumeTemplate.classic;
   ResumeColor color = ResumeColor.indigo;
+
+  /// รูปถ่าย base64 (ว่าง = ไม่ใส่)
+  String photo = '';
   bool busy = false;
 
   List<TextEditingController> get _fields => [
@@ -132,6 +138,7 @@ class _ResumePageState extends State<ResumePage> {
       languages.text = saved.languages;
       template = saved.template;
       color = saved.color;
+      photo = saved.photo;
     }
 
     List<_EntryForm> forms(List<ResumeEntry>? entries) {
@@ -173,6 +180,8 @@ class _ResumePageState extends State<ResumePage> {
     setState(() {
       template = resume.template;
       color = resume.color;
+      // ตัวอย่างไม่มีรูป: เก็บรูปเดิมของผู้ใช้ไว้
+      if (resume.hasPhoto) photo = resume.photo;
       education = replace(education, resume.education);
       experience = replace(experience, resume.experience);
       projects = replace(projects, resume.projects);
@@ -233,6 +242,99 @@ class _ResumePageState extends State<ResumePage> {
         ),
       );
     }
+  }
+
+  Future<void> _pickPhoto() async {
+    try {
+      final file = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 400,
+        maxHeight: 400,
+        imageQuality: 80,
+      );
+      if (file == null) return;
+
+      final bytes = await file.readAsBytes();
+      final isJpeg = bytes.length > 2 && bytes[0] == 0xFF && bytes[1] == 0xD8;
+      final isPng = bytes.length > 4 &&
+          bytes[0] == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47;
+
+      if (!isJpeg && !isPng) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(context.tr(
+                'รองรับเฉพาะรูป JPG หรือ PNG (รูป HEIC จาก iPhone ให้แปลงก่อน)',
+                'Only JPG or PNG photos are supported (convert iPhone HEIC photos first)',
+              )),
+            ),
+          );
+        }
+        return;
+      }
+
+      setState(() => photo = base64Encode(bytes));
+    } catch (error) {
+      debugPrint('Pick photo error: $error');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.tr('เลือกรูปไม่สำเร็จ', 'Could not load the photo'))),
+        );
+      }
+    }
+  }
+
+  Widget _photoPicker(BuildContext context) {
+    final bytes = photo.isEmpty ? null : base64Decode(photo);
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 36,
+            backgroundImage: bytes == null ? null : MemoryImage(bytes),
+            child: bytes == null ? const Icon(Icons.person_outline, size: 36) : null,
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: _pickPhoto,
+                      icon: const Icon(Icons.add_a_photo_outlined),
+                      label: Text(bytes == null
+                          ? context.tr('ใส่รูป', 'Add photo')
+                          : context.tr('เปลี่ยนรูป', 'Change photo')),
+                    ),
+                    if (bytes != null)
+                      TextButton(
+                        onPressed: () => setState(() => photo = ''),
+                        child: Text(context.tr('ลบรูป', 'Remove')),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  context.tr(
+                    'ไม่บังคับ บริษัทไทยหลายที่อยากเห็นรูป บริษัทต่างชาติส่วนใหญ่ไม่ต้องการ ใช้รูปหน้าตรง พื้นหลังเรียบ',
+                    'Optional. Many Thai companies expect a photo; most international ones do not. Use a clear, plain-background headshot.',
+                  ),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   void _showSamples() {
@@ -330,6 +432,7 @@ class _ResumePageState extends State<ResumePage> {
         languages: languages.text.trim(),
         template: template,
         color: color,
+        photo: photo,
       );
 
   Future<void> save({bool showMessage = true}) async {
@@ -563,6 +666,7 @@ class _ResumePageState extends State<ResumePage> {
             )),
           ),
           _heading('👤 About you'),
+          _photoPicker(context),
           _text(fullName, 'Full name', 'Somchai Jaidee'),
           _text(headline, 'Job title / headline', 'Junior Flutter Developer'),
           _text(email, 'Email', 'somchai.j@gmail.com'),

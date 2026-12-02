@@ -112,4 +112,32 @@ void main() {
         .toSet();
     expect(looks.length, resumeSamples.length);
   });
+
+  test('ใส่รูปแล้วสร้าง PDF ได้ทุกแบบ และจำรูปไว้', () async {
+    // PNG ขนาด 1x1
+    const pngBase64 =
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+    for (final template in ResumeTemplate.values) {
+      final data = ResumeData(
+        fullName: 'Photo Person',
+        headline: 'Graduate',
+        template: template,
+        photo: pngBase64,
+      );
+      expect(data.hasPhoto, isTrue);
+      expect(data.photoBytes, isNotNull);
+
+      final bytes = await ResumePdf.build(data);
+      expect(bytes.length, greaterThan(1000), reason: '$template');
+    }
+
+    const withPhoto = ResumeData(fullName: 'A', photo: pngBase64);
+    expect(ResumeData.fromJson(withPhoto.toJson()).photo, pngBase64);
+    expect(
+      withPhoto.withLook(ResumeTemplate.banner, ResumeColor.teal).photo,
+      pngBase64,
+    );
+    expect(const ResumeData(photo: 'not-base64!').photoBytes, isNull);
+  });
 }
