@@ -100,6 +100,26 @@ class ResumeData {
     this.color = ResumeColor.indigo,
   });
 
+  /// ข้อมูลเดิม แต่เปลี่ยนแบบและสี (ใช้ดูหน้าตาแต่ละแบบด้วยข้อมูลตัวอย่าง)
+  ResumeData withLook(ResumeTemplate newTemplate, ResumeColor newColor) {
+    return ResumeData(
+      fullName: fullName,
+      headline: headline,
+      email: email,
+      phone: phone,
+      location: location,
+      links: links,
+      summary: summary,
+      education: education,
+      experience: experience,
+      projects: projects,
+      skills: skills,
+      languages: languages,
+      template: newTemplate,
+      color: newColor,
+    );
+  }
+
   /// ทักษะคั่นด้วยคอมมา
   List<String> get skillList => skills
       .split(',')

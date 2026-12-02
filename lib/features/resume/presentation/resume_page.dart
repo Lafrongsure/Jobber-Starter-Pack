@@ -180,8 +180,9 @@ class _ResumePageState extends State<ResumePage> {
   }
 
   /// เปิดดูตัวอย่างในแอป กด "ใช้เป็นแบบ" แล้วใส่ลงฟอร์ม
+  /// เปิดดูตัวอย่างในแอป สลับแบบ/สีได้ในหน้านั้น กด "ใช้เป็นแบบ" แล้วใส่ลงฟอร์ม
   Future<void> _previewSample(ResumeSample sample) async {
-    final use = await Navigator.of(context).push<bool>(
+    final chosen = await Navigator.of(context).push<ResumeData>(
       MaterialPageRoute(
         builder: (context) => ResumePreviewPage(
           data: sample.data,
@@ -192,10 +193,10 @@ class _ResumePageState extends State<ResumePage> {
       ),
     );
 
-    if (use == true) await _useSample(sample);
+    if (chosen != null) await _useSample(sample, chosen);
   }
 
-  Future<void> _useSample(ResumeSample sample) async {
+  Future<void> _useSample(ResumeSample sample, [ResumeData? chosen]) async {
     if (_hasContent) {
       final confirmed = await showDialog<bool>(
         context: context,
@@ -220,7 +221,7 @@ class _ResumePageState extends State<ResumePage> {
       if (confirmed != true) return;
     }
 
-    _fill(sample.data);
+    _fill(chosen ?? sample.data);
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -473,13 +474,39 @@ class _ResumePageState extends State<ResumePage> {
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          SegmentedButton<ResumeTemplate>(
-            segments: [
-              for (final t in ResumeTemplate.values)
-                ButtonSegment(value: t, label: Text(t.label)),
+          // รูปย่อแต่ละแบบ เปลี่ยนสีตามที่เลือก เห็นความต่างทันที
+          Row(
+            children: [
+              for (final t in ResumeTemplate.values) ...[
+                Expanded(
+                  child: _TemplateThumb(
+                    template: t,
+                    color: Color(color.argb),
+                    selected: t == template,
+                    onTap: () => setState(() => template = t),
+                  ),
+                ),
+                if (t != ResumeTemplate.values.last) const SizedBox(width: 10),
+              ],
             ],
-            selected: {template},
-            onSelectionChanged: (s) => setState(() => template = s.first),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            switch (template) {
+              ResumeTemplate.classic => context.tr(
+                  '📄 เรียบที่สุด ชื่ออยู่กลาง ตัวหนังสือบนพื้นขาว ระบบคัดเรซูเม่อ่านง่าย เหมาะกับบัญชี การเงิน ราชการ',
+                  '📄 Simplest: centred name, text on white. Easy for screening software. Good for finance or government.'),
+              ResumeTemplate.modern => context.tr(
+                  '📐 แถบสีด้านซ้ายใส่ช่องทางติดต่อและทักษะ เนื้อหาหลักด้านขวา ดูทันสมัย เหมาะกับไอที ดีไซน์',
+                  '📐 Colored left sidebar for contact and skills, main content on the right. Good for tech or design.'),
+              ResumeTemplate.banner => context.tr(
+                  '🎨 แถบสีเต็มด้านบน ชื่อตัวขาวเด่น ทักษะเป็นป้ายสี เหมาะกับการตลาด ธุรกิจ วิศวกรรม',
+                  '🎨 Full-width color band at the top with your name in white, skills as tags. Good for marketing, business, engineering.'),
+            },
+            style: TextStyle(
+              fontSize: 13,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
           ),
           const SizedBox(height: 12),
           Text(
@@ -517,6 +544,23 @@ class _ResumePageState extends State<ResumePage> {
                   ),
                 ),
             ],
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => ResumePreviewPage(
+                  data: resumeSamples.first.data.withLook(template, color),
+                  title: '${template.label} · ${context.tr(color.label, color.labelEn)}',
+                  fileName: 'Resume_${template.label}.pdf',
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.visibility_outlined),
+            label: Text(context.tr(
+              'ดูหน้าตาแบบ ${template.label} สีนี้ (ใช้ข้อมูลตัวอย่าง)',
+              'See ${template.label} in this color (sample content)',
+            )),
           ),
           _heading('👤 About you'),
           _text(fullName, 'Full name', 'Somchai Jaidee'),
@@ -638,5 +682,167 @@ class _ResumePageState extends State<ResumePage> {
         label: const Text('เพิ่ม'),
       ),
     ];
+  }
+}
+
+/// รูปย่อหน้าตาของแต่ละแบบ (วาดด้วยกล่องสี ไม่ต้องสร้าง PDF)
+class _TemplateThumb extends StatelessWidget {
+  final ResumeTemplate template;
+  final Color color;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _TemplateThumb({
+    required this.template,
+    required this.color,
+    required this.selected,
+    required this.onTap,
+  });
+
+  Widget _line(double widthFactor, {Color? tone, double height = 4}) {
+    return FractionallySizedBox(
+      widthFactor: widthFactor,
+      alignment: Alignment.centerLeft,
+      child: Container(
+        height: height,
+        margin: const EdgeInsets.only(bottom: 4),
+        decoration: BoxDecoration(
+          color: tone ?? Colors.grey.shade300,
+          borderRadius: BorderRadius.circular(2),
+        ),
+      ),
+    );
+  }
+
+  Widget _body() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _line(0.45, tone: color, height: 3),
+        _line(0.95),
+        _line(0.85),
+        const SizedBox(height: 3),
+        _line(0.45, tone: color, height: 3),
+        _line(0.9),
+        _line(0.7),
+      ],
+    );
+  }
+
+  Widget _page() {
+    switch (template) {
+      case ResumeTemplate.classic:
+        return Padding(
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            children: [
+              Center(child: FractionallySizedBox(widthFactor: 0.6, child: _line(1, tone: color, height: 7))),
+              Center(child: FractionallySizedBox(widthFactor: 0.75, child: _line(1))),
+              Container(height: 2, color: color, margin: const EdgeInsets.only(bottom: 6)),
+              _body(),
+            ],
+          ),
+        );
+      case ResumeTemplate.modern:
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              width: 26,
+              color: color,
+              padding: const EdgeInsets.fromLTRB(4, 10, 4, 4),
+              child: Column(
+                children: [
+                  for (var i = 0; i < 6; i++)
+                    _line(1, tone: Colors.white.withValues(alpha: 0.7), height: 3),
+                ],
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(7),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _line(0.8, tone: Colors.black87, height: 7),
+                    _line(0.5, tone: color, height: 3),
+                    const SizedBox(height: 3),
+                    _body(),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      case ResumeTemplate.banner:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              height: 34,
+              color: color,
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _line(0.6, tone: Colors.white, height: 7),
+                  _line(0.4, tone: Colors.white.withValues(alpha: 0.7), height: 3),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: _body(),
+            ),
+          ],
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      child: Column(
+        children: [
+          AspectRatio(
+            aspectRatio: 0.72,
+            child: Container(
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: selected ? scheme.primary : scheme.outlineVariant,
+                  width: selected ? 3 : 1,
+                ),
+              ),
+              child: _page(),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (selected)
+                Icon(Icons.check_circle, size: 16, color: scheme.primary),
+              if (selected) const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  template.label,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
