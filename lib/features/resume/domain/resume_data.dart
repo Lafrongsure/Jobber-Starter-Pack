@@ -44,11 +44,27 @@ class ResumeEntry {
 
 enum ResumeTemplate {
   classic('Classic'),
-  modern('Modern');
+  modern('Modern'),
+  banner('Banner');
 
   final String label;
 
   const ResumeTemplate(this.label);
+}
+
+/// สีหลักของเรซูเม่ (ARGB)
+enum ResumeColor {
+  indigo('น้ำเงิน', 'Indigo', 0xFF3F51B5),
+  teal('เขียว', 'Teal', 0xFF00796B),
+  maroon('แดงเลือดหมู', 'Maroon', 0xFF8E2442),
+  charcoal('เทาเข้ม', 'Charcoal', 0xFF37474F),
+  orange('ส้มอิฐ', 'Burnt orange', 0xFFC0501F);
+
+  final String label;
+  final String labelEn;
+  final int argb;
+
+  const ResumeColor(this.label, this.labelEn, this.argb);
 }
 
 class ResumeData {
@@ -65,6 +81,7 @@ class ResumeData {
   final String skills;
   final String languages;
   final ResumeTemplate template;
+  final ResumeColor color;
 
   const ResumeData({
     this.fullName = '',
@@ -80,6 +97,7 @@ class ResumeData {
     this.skills = '',
     this.languages = '',
     this.template = ResumeTemplate.classic,
+    this.color = ResumeColor.indigo,
   });
 
   /// ทักษะคั่นด้วยคอมมา
@@ -129,6 +147,7 @@ class ResumeData {
         'skills': skills,
         'languages': languages,
         'template': template.name,
+        'color': color.name,
       };
 
   static List<ResumeEntry> _entries(dynamic value) {
@@ -157,6 +176,10 @@ class ResumeData {
       template: ResumeTemplate.values.firstWhere(
         (t) => t.name == json['template'],
         orElse: () => ResumeTemplate.classic,
+      ),
+      color: ResumeColor.values.firstWhere(
+        (c) => c.name == json['color'],
+        orElse: () => ResumeColor.indigo,
       ),
     );
   }

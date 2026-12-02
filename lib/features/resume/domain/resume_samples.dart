@@ -73,6 +73,7 @@ const resumeSamples = [
       skills: 'Flutter, Dart, Java, Python, SQL, Git, REST APIs, Firebase',
       languages: 'Thai (Native), English (Intermediate - TOEIC 750)',
       template: ResumeTemplate.modern,
+      color: ResumeColor.indigo,
     ),
   ),
   ResumeSample(
@@ -128,6 +129,8 @@ const resumeSamples = [
       ],
       skills: 'Content planning, Meta Ads, TikTok, Canva, Google Analytics, Excel, Presentation',
       languages: 'Thai (Native), English (Good)',
+      template: ResumeTemplate.banner,
+      color: ResumeColor.maroon,
     ),
   ),
   ResumeSample(
@@ -176,6 +179,8 @@ const resumeSamples = [
       ],
       skills: 'Financial statements, Thai tax basics, Excel (VLOOKUP, PivotTable), Express, Attention to detail',
       languages: 'Thai (Native), English (Intermediate)',
+      template: ResumeTemplate.classic,
+      color: ResumeColor.teal,
     ),
   ),
   ResumeSample(
@@ -224,6 +229,8 @@ const resumeSamples = [
       ],
       skills: 'AutoCAD, SolidWorks, Preventive maintenance, Root cause analysis, Excel',
       languages: 'Thai (Native), English (Intermediate)',
+      template: ResumeTemplate.banner,
+      color: ResumeColor.charcoal,
     ),
   ),
 ];

@@ -83,4 +83,33 @@ void main() {
       expect(bytes.length, greaterThan(1000));
     }
   });
+
+  test('ทุกแบบและทุกสีสร้าง PDF ได้ และจำสีที่เลือกไว้', () async {
+    for (final template in ResumeTemplate.values) {
+      for (final color in ResumeColor.values) {
+        final data = ResumeData(
+          fullName: 'Test Person',
+          headline: 'Graduate',
+          email: 'test@example.com',
+          skills: 'Excel, Teamwork',
+          experience: const [ResumeEntry(title: 'Intern', details: 'Did things')],
+          template: template,
+          color: color,
+        );
+        final bytes = await ResumePdf.build(data);
+        expect(bytes.length, greaterThan(1000), reason: '$template $color');
+      }
+    }
+
+    const saved = ResumeData(fullName: 'A', color: ResumeColor.maroon);
+    expect(ResumeData.fromJson(saved.toJson()).color, ResumeColor.maroon);
+    expect(ResumeData.fromJson({'fullName': 'A'}).color, ResumeColor.indigo);
+  });
+
+  test('ตัวอย่างแต่ละสายหน้าตาไม่ซ้ำกัน', () {
+    final looks = resumeSamples
+        .map((sample) => '${sample.data.template}-${sample.data.color}')
+        .toSet();
+    expect(looks.length, resumeSamples.length);
+  });
 }

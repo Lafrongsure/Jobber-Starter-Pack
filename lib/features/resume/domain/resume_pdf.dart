@@ -7,7 +7,6 @@ import 'resume_data.dart';
 
 /// สร้างไฟล์ PDF เรซูเม่ (ภาษาอังกฤษ)
 class ResumePdf {
-  static const _accent = PdfColor.fromInt(0xFF3F51B5);
   static const _muted = PdfColor.fromInt(0xFF616161);
 
   static Future<Uint8List> build(ResumeData data) async {
@@ -16,10 +15,14 @@ class ResumePdf {
       author: data.fullName,
     );
 
+    final accent = PdfColor.fromInt(data.color.argb);
+
     doc.addPage(
-      data.template == ResumeTemplate.modern
-          ? _modern(data)
-          : _classic(data),
+      switch (data.template) {
+        ResumeTemplate.classic => _classic(data, accent),
+        ResumeTemplate.modern => _modern(data, accent),
+        ResumeTemplate.banner => _banner(data, accent),
+      },
     );
 
     return doc.save();
@@ -27,7 +30,14 @@ class ResumePdf {
 
   // ───────────── ส่วนประกอบที่ใช้ร่วมกัน ─────────────
 
-  static pw.Widget _sectionTitle(String title, {PdfColor color = _accent}) {
+  /// สีอ่อนลง (ผสมกับสีขาว) ใช้เป็นพื้นหลังป้ายทักษะ
+  static PdfColor _tint(PdfColor color, double amount) => PdfColor(
+        color.red + (1 - color.red) * amount,
+        color.green + (1 - color.green) * amount,
+        color.blue + (1 - color.blue) * amount,
+      );
+
+  static pw.Widget _sectionTitle(String title, PdfColor color) {
     return pw.Container(
       margin: const pw.EdgeInsets.only(top: 14, bottom: 6),
       padding: const pw.EdgeInsets.only(bottom: 3),
@@ -48,7 +58,7 @@ class ResumePdf {
     );
   }
 
-  static pw.Widget _entry(ResumeEntry entry) {
+  static pw.Widget _entry(ResumeEntry entry, PdfColor accent) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 8),
       child: pw.Column(
@@ -76,7 +86,7 @@ class ResumePdf {
           if (entry.organization.trim().isNotEmpty)
             pw.Text(
               entry.organization,
-              style: const pw.TextStyle(fontSize: 10, color: _muted),
+              style: pw.TextStyle(fontSize: 10, color: accent),
             ),
           for (final bullet in entry.bullets)
             pw.Padding(
@@ -102,34 +112,70 @@ class ResumePdf {
   static List<pw.Widget> _entrySection(
     String title,
     List<ResumeEntry> entries,
+    PdfColor accent,
   ) {
     final filled = entries.where((e) => !e.isEmpty).toList();
     if (filled.isEmpty) return [];
 
     return [
-      _sectionTitle(title),
-      for (final entry in filled) _entry(entry),
+      _sectionTitle(title, accent),
+      for (final entry in filled) _entry(entry, accent),
     ];
   }
 
-  static List<pw.Widget> _mainSections(ResumeData data) {
+  static List<pw.Widget> _mainSections(ResumeData data, PdfColor accent) {
     return [
       if (data.summary.trim().isNotEmpty) ...[
-        _sectionTitle('Summary'),
+        _sectionTitle('Summary', accent),
         pw.Text(
           data.summary.trim(),
           style: const pw.TextStyle(fontSize: 10, lineSpacing: 1.5),
         ),
       ],
-      ..._entrySection('Experience', data.experience),
-      ..._entrySection('Projects', data.projects),
-      ..._entrySection('Education', data.education),
+      ..._entrySection('Experience', data.experience, accent),
+      ..._entrySection('Projects', data.projects, accent),
+      ..._entrySection('Education', data.education, accent),
     ];
   }
 
-  // ───────────── Template: Classic ─────────────
+  /// ทักษะเป็นป้ายสีอ่อน
+  static pw.Widget _skillPills(List<String> skills, PdfColor accent) {
+    return pw.Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final skill in skills)
+          pw.Container(
+            padding: const pw.EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: pw.BoxDecoration(
+              color: _tint(accent, 0.85),
+              borderRadius: const pw.BorderRadius.all(pw.Radius.circular(8)),
+            ),
+            child: pw.Text(
+              skill,
+              style: pw.TextStyle(fontSize: 9, color: accent),
+            ),
+          ),
+      ],
+    );
+  }
 
-  static pw.Page _classic(ResumeData data) {
+  static List<pw.Widget> _skillsAndLanguages(ResumeData data, PdfColor accent) {
+    return [
+      if (data.skillList.isNotEmpty) ...[
+        _sectionTitle('Skills', accent),
+        _skillPills(data.skillList, accent),
+      ],
+      if (data.languages.trim().isNotEmpty) ...[
+        _sectionTitle('Languages', accent),
+        pw.Text(data.languages, style: const pw.TextStyle(fontSize: 10)),
+      ],
+    ];
+  }
+
+  // ───────────── Template: Classic (เรียบ อ่านง่าย ระบบคัดเรซูเม่อ่านได้ดี) ─────────────
+
+  static pw.Page _classic(ResumeData data, PdfColor accent) {
     return pw.MultiPage(
       pageFormat: PdfPageFormat.a4,
       margin: const pw.EdgeInsets.symmetric(horizontal: 40, vertical: 36),
@@ -137,7 +183,11 @@ class ResumePdf {
         pw.Center(
           child: pw.Text(
             data.fullName,
-            style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold),
+            style: pw.TextStyle(
+              fontSize: 26,
+              fontWeight: pw.FontWeight.bold,
+              color: accent,
+            ),
           ),
         ),
         if (data.headline.trim().isNotEmpty)
@@ -145,8 +195,12 @@ class ResumePdf {
             child: pw.Padding(
               padding: const pw.EdgeInsets.only(top: 4),
               child: pw.Text(
-                data.headline,
-                style: const pw.TextStyle(fontSize: 12, color: _accent),
+                data.headline.toUpperCase(),
+                style: const pw.TextStyle(
+                  fontSize: 11,
+                  color: _muted,
+                  letterSpacing: 1.5,
+                ),
               ),
             ),
           ),
@@ -158,25 +212,81 @@ class ResumePdf {
             style: const pw.TextStyle(fontSize: 9, color: _muted),
           ),
         ),
-        ..._mainSections(data),
-        if (data.skillList.isNotEmpty) ...[
-          _sectionTitle('Skills'),
-          pw.Text(
-            data.skillList.join('  |  '),
-            style: const pw.TextStyle(fontSize: 10, lineSpacing: 1.5),
+        pw.SizedBox(height: 8),
+        pw.Container(height: 2.5, color: accent),
+        ..._mainSections(data, accent),
+        ..._skillsAndLanguages(data, accent),
+      ],
+    );
+  }
+
+  // ───────────── Template: Banner (แถบสีด้านบน) ─────────────
+
+  static pw.Page _banner(ResumeData data, PdfColor accent) {
+    const bannerHeight = 124.0;
+    const marginTop = 30.0;
+
+    return pw.MultiPage(
+      pageTheme: pw.PageTheme(
+        pageFormat: PdfPageFormat.a4,
+        margin: const pw.EdgeInsets.fromLTRB(40, marginTop, 40, 36),
+        buildBackground: (context) => context.pageNumber == 1
+            ? pw.FullPage(
+                ignoreMargins: true,
+                child: pw.Column(
+                  children: [
+                    pw.Container(height: bannerHeight, color: accent),
+                    pw.Expanded(child: pw.Container()),
+                  ],
+                ),
+              )
+            : pw.SizedBox(),
+      ),
+      build: (context) => [
+        // ส่วนหัวอยู่บนแถบสี สูงพอดีกับแถบ
+        pw.SizedBox(
+          height: bannerHeight - marginTop,
+          child: pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            mainAxisAlignment: pw.MainAxisAlignment.center,
+            children: [
+              pw.Text(
+                data.fullName,
+                style: pw.TextStyle(
+                  fontSize: 26,
+                  fontWeight: pw.FontWeight.bold,
+                  color: PdfColors.white,
+                ),
+              ),
+              if (data.headline.trim().isNotEmpty)
+                pw.Padding(
+                  padding: const pw.EdgeInsets.only(top: 2),
+                  child: pw.Text(
+                    data.headline,
+                    style: pw.TextStyle(
+                      fontSize: 12,
+                      color: _tint(accent, 0.75),
+                    ),
+                  ),
+                ),
+              pw.SizedBox(height: 8),
+              pw.Text(
+                data.contactItems.join('   |   '),
+                style: const pw.TextStyle(fontSize: 9, color: PdfColors.white),
+              ),
+            ],
           ),
-        ],
-        if (data.languages.trim().isNotEmpty) ...[
-          _sectionTitle('Languages'),
-          pw.Text(data.languages, style: const pw.TextStyle(fontSize: 10)),
-        ],
+        ),
+        pw.SizedBox(height: 4),
+        ..._mainSections(data, accent),
+        ..._skillsAndLanguages(data, accent),
       ],
     );
   }
 
   // ───────────── Template: Modern (แถบสีด้านซ้าย) ─────────────
 
-  static pw.Page _modern(ResumeData data) {
+  static pw.Page _modern(ResumeData data, PdfColor accent) {
     const sidebarWidth = 170.0;
 
     pw.Widget sidebarTitle(String title) => pw.Padding(
@@ -202,7 +312,7 @@ class ResumePdf {
           ignoreMargins: true,
           child: pw.Row(
             children: [
-              pw.Container(width: sidebarWidth, color: _accent),
+              pw.Container(width: sidebarWidth, color: accent),
               pw.Expanded(child: pw.Container()),
             ],
           ),
@@ -258,13 +368,10 @@ class ResumePdf {
                         padding: const pw.EdgeInsets.only(top: 4),
                         child: pw.Text(
                           data.headline,
-                          style: const pw.TextStyle(
-                            fontSize: 12,
-                            color: _accent,
-                          ),
+                          style: pw.TextStyle(fontSize: 12, color: accent),
                         ),
                       ),
-                    ..._mainSections(data),
+                    ..._mainSections(data, accent),
                   ],
                 ),
               ),

@@ -99,6 +99,7 @@ class _ResumePageState extends State<ResumePage> {
   late List<_EntryForm> projects;
 
   ResumeTemplate template = ResumeTemplate.classic;
+  ResumeColor color = ResumeColor.indigo;
   bool busy = false;
 
   List<TextEditingController> get _fields => [
@@ -130,6 +131,7 @@ class _ResumePageState extends State<ResumePage> {
       skills.text = saved.skills;
       languages.text = saved.languages;
       template = saved.template;
+      color = saved.color;
     }
 
     List<_EntryForm> forms(List<ResumeEntry>? entries) {
@@ -170,6 +172,7 @@ class _ResumePageState extends State<ResumePage> {
 
     setState(() {
       template = resume.template;
+      color = resume.color;
       education = replace(education, resume.education);
       experience = replace(experience, resume.experience);
       projects = replace(projects, resume.projects);
@@ -325,6 +328,7 @@ class _ResumePageState extends State<ResumePage> {
         skills: skills.text,
         languages: languages.text.trim(),
         template: template,
+        color: color,
       );
 
   Future<void> save({bool showMessage = true}) async {
@@ -476,6 +480,43 @@ class _ResumePageState extends State<ResumePage> {
             ],
             selected: {template},
             onSelectionChanged: (s) => setState(() => template = s.first),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            context.tr('สี', 'Color'),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final option in ResumeColor.values)
+                Tooltip(
+                  message: context.tr(option.label, option.labelEn),
+                  child: InkWell(
+                    customBorder: const CircleBorder(),
+                    onTap: () => setState(() => color = option),
+                    child: Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: Color(option.argb),
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: option == color
+                              ? Theme.of(context).colorScheme.onSurface
+                              : Colors.transparent,
+                          width: 3,
+                        ),
+                      ),
+                      child: option == color
+                          ? const Icon(Icons.check, color: Colors.white, size: 20)
+                          : null,
+                    ),
+                  ),
+                ),
+            ],
           ),
           _heading('👤 About you'),
           _text(fullName, 'Full name', 'Somchai Jaidee'),
