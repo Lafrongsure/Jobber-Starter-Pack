@@ -57,7 +57,7 @@ class _OtPageState extends State<OtPage> {
   void calculate() {
     if (parseNumber(salary.text) <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('กรุณากรอกเงินเดือนก่อนค่ะ')),
+        SnackBar(content: Text(context.tr('กรุณากรอกเงินเดือนก่อน', 'Please enter your salary first'))),
       );
       return;
     }
@@ -91,42 +91,42 @@ class _OtPageState extends State<OtPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const SourceNote(label: 'พ.ร.บ.คุ้มครองแรงงาน มาตรา 61–63', sources: [DataSources.laborProtection]),
+          SourceNote(label: context.tr('พ.ร.บ.คุ้มครองแรงงาน มาตรา 61–63', 'Labor Protection Act, sections 61–63'), sources: [DataSources.laborProtection]),
           NumberField(
             controller: salary,
-            label: 'เงินเดือน',
-            hint: 'เช่น 25000',
+            label: context.tr('เงินเดือน', 'Salary'),
+            hint: context.tr('เช่น 25000', 'e.g. 25000'),
             icon: Icons.payments,
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: hoursPerDay,
-            label: 'ชั่วโมงทำงานปกติต่อวัน',
+            label: context.tr('ชั่วโมงทำงานปกติต่อวัน', 'Normal working hours per day'),
             icon: Icons.schedule,
-            suffix: 'ชม.',
+            suffix: context.tr('ชม.', 'hrs'),
           ),
           const SizedBox(height: 20),
-          const Text(
-            'ชั่วโมงที่ทำเพิ่มในเดือนนี้',
+          Text(
+            context.tr('ชั่วโมงที่ทำเพิ่มในเดือนนี้', 'Extra hours this month'),
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: weekdayOt,
-            label: 'OT หลังเลิกงาน (วันทำงาน) × 1.5',
-            suffix: 'ชม.',
+            label: context.tr('OT หลังเลิกงาน (วันทำงาน) × 1.5', 'OT on a workday × 1.5'),
+            suffix: context.tr('ชม.', 'hrs'),
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: holidayWork,
-            label: 'ทำงานในวันหยุด (เวลาปกติ) +1 เท่า',
-            suffix: 'ชม.',
+            label: context.tr('ทำงานในวันหยุด (เวลาปกติ) +1 เท่า', 'Holiday work (normal hours) +1×'),
+            suffix: context.tr('ชม.', 'hrs'),
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: holidayOt,
-            label: 'OT ในวันหยุด (เกินเวลาปกติ) × 3',
-            suffix: 'ชม.',
+            label: context.tr('OT ในวันหยุด (เกินเวลาปกติ) × 3', 'OT on a holiday × 3'),
+            suffix: context.tr('ชม.', 'hrs'),
           ),
           const SizedBox(height: 20),
           FilledButton.icon(
@@ -142,16 +142,16 @@ class _OtPageState extends State<OtPage> {
                 child: Column(
                   children: [
                     ResultRow(
-                      'ค่าจ้างต่อชั่วโมง',
-                      '${r.hourlyWage.toStringAsFixed(2)} บาท',
+                      context.tr('ค่าจ้างต่อชั่วโมง', 'Hourly wage'),
+                      context.tr('${r.hourlyWage.toStringAsFixed(2)} บาท', '${r.hourlyWage.toStringAsFixed(2)} baht'),
                     ),
                     const Divider(),
-                    ResultRow('OT วันทำงาน', formatBaht(r.weekdayOt)),
-                    ResultRow('ทำงานในวันหยุด', formatBaht(r.holidayWork)),
-                    ResultRow('OT ในวันหยุด', formatBaht(r.holidayOt)),
+                    ResultRow(context.tr('OT วันทำงาน', 'Workday OT'), formatBaht(r.weekdayOt)),
+                    ResultRow(context.tr('ทำงานในวันหยุด', 'Holiday work'), formatBaht(r.holidayWork)),
+                    ResultRow(context.tr('OT ในวันหยุด', 'Holiday OT'), formatBaht(r.holidayOt)),
                     const Divider(),
                     ResultRow(
-                      'ควรได้เพิ่มรวม',
+                      context.tr('ควรได้เพิ่มรวม', 'Extra pay due'),
                       formatBaht(r.total),
                       bold: true,
                       color: Colors.indigo,
@@ -162,11 +162,11 @@ class _OtPageState extends State<OtPage> {
             ),
           ],
           const SizedBox(height: 16),
-          const InfoBox(
-            '💡 ลูกจ้างรายเดือน ค่าจ้างต่อชั่วโมง = เงินเดือน ÷ 30 ÷ ชั่วโมงทำงานต่อวัน\n'
+          InfoBox(
+            context.tr('💡 ลูกจ้างรายเดือน ค่าจ้างต่อชั่วโมง = เงินเดือน ÷ 30 ÷ ชั่วโมงทำงานต่อวัน\n'
             'อัตราขั้นต่ำตามมาตรา 61–63: OT วันทำงาน 1.5 เท่า, '
             'ทำงานในวันหยุดได้เพิ่ม 1 เท่า (รายเดือน), OT วันหยุด 3 เท่า\n'
-            'การทำ OT ต้องได้รับความยินยอมจากลูกจ้าง และบางตำแหน่ง (เช่น ผู้บริหาร) อาจไม่มีสิทธิ',
+            'การทำ OT ต้องได้รับความยินยอมจากลูกจ้าง และบางตำแหน่ง (เช่น ผู้บริหาร) อาจไม่มีสิทธิ', '💡 For monthly staff, hourly wage = salary ÷ 30 ÷ hours per day.\nMinimum rates under sections 61–63: workday OT 1.5×, holiday work +1× (monthly staff), holiday OT 3×.\nOT needs your consent, and some roles (such as executives) may not be entitled.'),
           ),
         ],
       ),

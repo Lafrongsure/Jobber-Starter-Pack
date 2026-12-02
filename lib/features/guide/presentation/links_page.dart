@@ -15,7 +15,7 @@ class LinksPage extends StatelessWidget {
 
     if (!opened && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('เปิดลิงก์ไม่ได้: $url')),
+        SnackBar(content: Text(context.tr('เปิดลิงก์ไม่ได้: $url', 'Could not open link: $url'))),
       );
     }
   }

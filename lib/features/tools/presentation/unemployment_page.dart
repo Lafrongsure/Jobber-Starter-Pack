@@ -52,8 +52,8 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
   void calculate() {
     if (parseNumber(salary.text) <= 0 || parseNumber(months.text) <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('กรุณากรอกเงินเดือนและจำนวนเดือนที่ส่งประกันสังคมค่ะ'),
+        SnackBar(
+          content: Text(context.tr('กรุณากรอกเงินเดือนและจำนวนเดือนที่ส่งประกันสังคม', 'Please enter your salary and months of contributions')),
         ),
       );
       return;
@@ -83,12 +83,12 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const SourceNote(
-            label: 'ประกันสังคมมาตรา 33 ปี ${ThaiRates.taxYearBE}',
+          SourceNote(
+            label: context.tr('ประกันสังคมมาตรา 33 ปี ${ThaiRates.taxYearBE}', 'Social security section 33, ${ThaiRates.taxYearBE - 543}'),
             sources: [DataSources.socialSecurityOffice],
           ),
           Text(
-            'ลาออกหรือถูกเลิกจ้าง ได้เงินจากประกันสังคมเดือนละเท่าไร นานแค่ไหน',
+            context.tr('ลาออกหรือถูกเลิกจ้าง ได้เงินจากประกันสังคมเดือนละเท่าไร นานแค่ไหน', 'Resigned or laid off? See how much social security pays each month, and for how long.'),
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 16),
@@ -106,14 +106,14 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
           const SizedBox(height: 16),
           NumberField(
             controller: salary,
-            label: 'เงินเดือนล่าสุด',
+            label: context.tr('เงินเดือนล่าสุด', 'Last salary'),
             icon: Icons.payments,
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: months,
-            label: 'ส่งประกันสังคมมาแล้ว (ใน 15 เดือนก่อนออก)',
-            suffix: 'เดือน',
+            label: context.tr('ส่งประกันสังคมมาแล้ว (ใน 15 เดือนก่อนออก)', 'Months contributed (in the 15 months before leaving)'),
+            suffix: context.tr('เดือน', 'months'),
             icon: Icons.calendar_month,
           ),
           const SizedBox(height: 20),
@@ -125,10 +125,10 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
           if (r != null) ...[
             const SizedBox(height: 24),
             if (!r.eligible)
-              const InfoBox(
-                '⚠️ ยังไม่มีสิทธิ ต้องส่งเงินสมทบอย่างน้อย '
+              InfoBox(
+                context.tr('⚠️ ยังไม่มีสิทธิ ต้องส่งเงินสมทบอย่างน้อย '
                 '${ThaiRates.unemploymentMinContributionMonths} เดือน '
-                'ภายใน ${ThaiRates.unemploymentLookbackMonths} เดือนก่อนว่างงาน',
+                'ภายใน ${ThaiRates.unemploymentLookbackMonths} เดือนก่อนว่างงาน', '⚠️ Not eligible yet. You need at least ${ThaiRates.unemploymentMinContributionMonths} months of contributions within the ${ThaiRates.unemploymentLookbackMonths} months before leaving.'),
                 color: Colors.orange,
               )
             else
@@ -138,9 +138,9 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
-                      const Text('ได้รับประมาณ'),
+                      Text(context.tr('ได้รับประมาณ', 'You get about')),
                       Text(
-                        '${formatBaht(r.perMonth)}/เดือน',
+                        context.tr('${formatBaht(r.perMonth)}/เดือน', '${formatBaht(r.perMonth)}/month'),
                         style: const TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
@@ -149,20 +149,20 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
                       ),
                       const SizedBox(height: 12),
                       ResultRow(
-                        'ฐานค่าจ้างที่ใช้คิด',
+                        context.tr('ฐานค่าจ้างที่ใช้คิด', 'Wage base used'),
                         formatBaht(r.wageBase),
                       ),
                       ResultRow(
-                        'อัตรา',
-                        '${(r.rate * 100).round()}% ของค่าจ้าง',
+                        context.tr('อัตรา', 'Rate'),
+                        context.tr('${(r.rate * 100).round()}% ของค่าจ้าง', '${(r.rate * 100).round()}% of wage'),
                       ),
                       ResultRow(
-                        'รับได้นานสุด',
-                        '${r.maxDays} วัน (ประมาณ ${r.maxMonths.round()} เดือน)',
+                        context.tr('รับได้นานสุด', 'Paid for up to'),
+                        context.tr('${r.maxDays} วัน (ประมาณ ${r.maxMonths.round()} เดือน)', '${r.maxDays} days (about ${r.maxMonths.round()} months)'),
                       ),
                       const Divider(),
                       ResultRow(
-                        'รวมสูงสุด',
+                        context.tr('รวมสูงสุด', 'Maximum total'),
                         formatBaht(r.total),
                         bold: true,
                       ),
@@ -172,14 +172,14 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
               ),
           ],
           const SizedBox(height: 16),
-          const InfoBox(
-            '✅ สิ่งที่ต้องทำ\n'
+          InfoBox(
+            context.tr('✅ สิ่งที่ต้องทำ\n'
             '1. ขึ้นทะเบียนว่างงานที่ e-service.doe.go.th ภายใน '
             '${ThaiRates.unemploymentRegisterWithinDays} วันหลังออกจากงาน '
             '(ช้ากว่านั้นจะไม่ได้เงินย้อนหลังส่วนที่เกิน)\n'
             '2. รายงานตัวออนไลน์ทุกเดือนตามนัด\n'
             '3. ต้องว่างงานติดต่อกันตั้งแต่ 8 วันขึ้นไป และพร้อมทำงานใหม่\n'
-            '4. ถ้ายังไม่ได้งานใหม่ สมัครประกันสังคมมาตรา 39 ภายใน 6 เดือน เพื่อรักษาสิทธิ',
+            '4. ถ้ายังไม่ได้งานใหม่ สมัครประกันสังคมมาตรา 39 ภายใน 6 เดือน เพื่อรักษาสิทธิ', '✅ What to do\n1. Register as unemployed at e-service.doe.go.th within ${ThaiRates.unemploymentRegisterWithinDays} days of leaving (register later and you lose the days in between).\n2. Report online every month as scheduled.\n3. You must be out of work for 8+ days in a row and ready to work.\n4. No new job yet? Apply for Section 39 within 6 months to keep your cover.'),
           ),
         ],
       ),

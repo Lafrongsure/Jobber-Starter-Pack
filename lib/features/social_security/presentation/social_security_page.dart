@@ -40,9 +40,9 @@ class _SocialSecurityPageState
 
     if (salary <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณากรอกเงินเดือนก่อนค่ะ',
+            context.tr('กรุณากรอกเงินเดือนก่อน', 'Please enter your salary first'),
           ),
         ),
       );
@@ -88,12 +88,12 @@ class _SocialSecurityPageState
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const SourceNote(
-              label: 'ข้อมูลปี ${ThaiRates.taxYearBE}',
+            SourceNote(
+              label: context.tr('ข้อมูลปี ${ThaiRates.taxYearBE}', 'Data for ${ThaiRates.taxYearBE - 543}'),
               sources: [DataSources.socialSecurityOffice],
             ),
-            const Text(
-              'ประกันสังคม 🏥',
+            Text(
+              context.tr('ประกันสังคม 🏥', 'Social security 🏥'),
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -103,7 +103,7 @@ class _SocialSecurityPageState
             const SizedBox(height: 8),
 
             Text(
-              'ดูเงินสมทบและสิทธิประโยชน์ของคุณ',
+              context.tr('ดูเงินสมทบและสิทธิประโยชน์ของคุณ', 'See your contributions and benefits'),
               style: TextStyle(
                 color: Colors.grey.shade600,
               ),
@@ -117,9 +117,9 @@ class _SocialSecurityPageState
                   const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: const InputDecoration(
-                labelText: 'เงินเดือนต่อเดือน',
-                hintText: 'เช่น 30000',
+              decoration: InputDecoration(
+                labelText: context.tr('เงินเดือนต่อเดือน', 'Monthly salary'),
+                hintText: context.tr('เช่น 30000', 'e.g. 30000'),
                 prefixIcon:
                     Icon(Icons.payments),
                 border:
@@ -161,7 +161,7 @@ class _SocialSecurityPageState
               Column(
                 children: [
                   _ResultCard(
-                    title: 'เงินสมทบของคุณ',
+                    title: context.tr('เงินสมทบของคุณ', 'Your contribution'),
                     amount:
                         employeeContribution,
                     icon: Icons.person,
@@ -170,7 +170,7 @@ class _SocialSecurityPageState
                   const SizedBox(height: 12),
 
                   _ResultCard(
-                    title: 'เงินสมทบนายจ้าง',
+                    title: context.tr('เงินสมทบนายจ้าง', 'Employer contribution'),
                     amount:
                         employerContribution,
                     icon: Icons.business,
@@ -233,7 +233,7 @@ class _ResultCard extends StatelessWidget {
                   const SizedBox(height: 4),
 
                   Text(
-                    '${formatBaht(amount)}/เดือน',
+                    context.tr('${formatBaht(amount)}/เดือน', '${formatBaht(amount)}/month'),
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight:
@@ -275,8 +275,8 @@ class _AnnualSummaryCard
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'สรุปรายปี',
+            Text(
+              context.tr('สรุปรายปี', 'Yearly summary'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight:
@@ -288,14 +288,14 @@ class _AnnualSummaryCard
 
             _AnnualRow(
               title:
-                  'คุณจ่ายต่อปี',
+                  context.tr('คุณจ่ายต่อปี', 'You pay per year'),
               amount:
                   employeeAnnual,
             ),
 
             _AnnualRow(
               title:
-                  'นายจ้างสมทบต่อปี',
+                  context.tr('นายจ้างสมทบต่อปี', 'Employer pays per year'),
               amount:
                   employerAnnual,
             ),
@@ -368,8 +368,8 @@ class _BenefitsCard
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'สิทธิประโยชน์ที่ควรรู้',
+            Text(
+              context.tr('สิทธิประโยชน์ที่ควรรู้', 'Benefits to know'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight:
@@ -379,30 +379,30 @@ class _BenefitsCard
 
             const SizedBox(height: 16),
 
-            const _BenefitItem(
+            _BenefitItem(
               icon:
                   Icons.local_hospital,
               title:
-                  'กรณีเจ็บป่วย',
+                  context.tr('กรณีเจ็บป่วย', 'Sickness'),
             ),
 
-            const _BenefitItem(
+            _BenefitItem(
               icon: Icons.work_off,
               title:
-                  'กรณีว่างงาน',
+                  context.tr('กรณีว่างงาน', 'Unemployment'),
             ),
 
-            const _BenefitItem(
+            _BenefitItem(
               icon:
                   Icons.child_friendly,
               title:
-                  'กรณีคลอดบุตร',
+                  context.tr('กรณีคลอดบุตร', 'Maternity'),
             ),
 
-            const _BenefitItem(
+            _BenefitItem(
               icon: Icons.elderly,
               title:
-                  'กรณีชราภาพ',
+                  context.tr('กรณีชราภาพ', 'Old age'),
             ),
           ],
         ),

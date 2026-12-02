@@ -62,7 +62,7 @@ class _LivingCostPageState extends State<LivingCostPage> {
   void calculate() {
     if (parseNumber(income.text) <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('กรุณากรอกเงินที่ได้รับต่อเดือนก่อนค่ะ')),
+        SnackBar(content: Text(context.tr('กรุณากรอกเงินที่ได้รับต่อเดือนก่อน', 'Please enter your monthly take-home pay first'))),
       );
       return;
     }
@@ -95,14 +95,14 @@ class _LivingCostPageState extends State<LivingCostPage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'ตัวเลขค่าใช้จ่ายเป็นตัวอย่างคร่าว ๆ ของการอยู่หอในกรุงเทพฯ '
-            'ปรับให้ตรงกับชีวิตจริงของคุณได้เลย',
+            context.tr('ตัวเลขค่าใช้จ่ายเป็นตัวอย่างคร่าว ๆ ของการอยู่หอในกรุงเทพฯ '
+            'ปรับให้ตรงกับชีวิตจริงของคุณได้เลย', 'These costs are rough examples for renting a room in Bangkok. Adjust them to match your life.'),
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 20),
           NumberField(
             controller: income,
-            label: 'เงินที่ได้รับจริงต่อเดือน (หลังหัก)',
+            label: context.tr('เงินที่ได้รับจริงต่อเดือน (หลังหัก)', 'Monthly take-home pay (after deductions)'),
             icon: Icons.payments,
           ),
           const SizedBox(height: 20),
@@ -127,21 +127,21 @@ class _LivingCostPageState extends State<LivingCostPage> {
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    ResultRow('รายได้สุทธิ', formatBaht(r.netIncome)),
-                    ResultRow('ค่าใช้จ่ายรวม', formatBaht(r.totalExpenses)),
+                    ResultRow(context.tr('รายได้สุทธิ', 'Net income'), formatBaht(r.netIncome)),
+                    ResultRow(context.tr('ค่าใช้จ่ายรวม', 'Total expenses'), formatBaht(r.totalExpenses)),
                     const Divider(),
                     ResultRow(
-                      r.leftover >= 0 ? 'เหลือเก็บ' : 'ติดลบ',
+                      r.leftover >= 0 ? context.tr('เหลือเก็บ', 'Left to save') : context.tr('ติดลบ', 'Shortfall'),
                       formatBaht(r.leftover),
                       bold: true,
                       color: r.leftover >= 0 ? Colors.green : Colors.red,
                     ),
                     ResultRow(
-                      'สัดส่วนเงินเก็บ',
+                      context.tr('สัดส่วนเงินเก็บ', 'Savings rate'),
                       '${(r.savingRate * 100).round()}%',
                     ),
                     ResultRow(
-                      'ค่าห้องเทียบรายได้',
+                      context.tr('ค่าห้องเทียบรายได้', 'Rent vs income'),
                       '${(r.rentRatio * 100).round()}%',
                     ),
                   ],
@@ -161,16 +161,16 @@ class _LivingCostPageState extends State<LivingCostPage> {
     final tips = <String>[];
 
     if (r.leftover < 0) {
-      tips.add('⚠️ ใช้จ่ายเกินรายได้ ลองลดค่าห้องหรือค่าใช้จ่ายที่ไม่จำเป็นก่อน');
+      tips.add(context.tr('⚠️ ใช้จ่ายเกินรายได้ ลองลดค่าห้องหรือค่าใช้จ่ายที่ไม่จำเป็นก่อน', '⚠️ You are spending more than you earn. Try cutting rent or non-essential spending first.'));
     } else if (r.savingTooLow) {
-      tips.add('⚠️ เหลือเก็บไม่ถึง 10% ลองตั้งเป้าเก็บก่อนใช้อย่างน้อย 10–20%');
+      tips.add(context.tr('⚠️ เหลือเก็บไม่ถึง 10% ลองตั้งเป้าเก็บก่อนใช้อย่างน้อย 10–20%', '⚠️ You save less than 10%. Aim to set aside at least 10–20% before spending.'));
     } else {
-      tips.add('✅ เหลือเก็บ ${(r.savingRate * 100).round()}% ดีมาก! '
-          'เริ่มจากเงินสำรองฉุกเฉิน 3–6 เดือน');
+      tips.add(context.tr('✅ เหลือเก็บ ${(r.savingRate * 100).round()}% ดีมาก! '
+          'เริ่มจากเงินสำรองฉุกเฉิน 3–6 เดือน', '✅ You save ${(r.savingRate * 100).round()}%. Great! Start with an emergency fund of 3–6 months.'));
     }
 
     if (r.rentTooHigh) {
-      tips.add('🏠 ค่าห้องเกิน 30% ของรายได้ ลองหาห้องไกลขึ้นแต่ใกล้รถไฟฟ้า หรือหารูมเมท');
+      tips.add(context.tr('🏠 ค่าห้องเกิน 30% ของรายได้ ลองหาห้องไกลขึ้นแต่ใกล้รถไฟฟ้า หรือหารูมเมท', '🏠 Rent is over 30% of your income. Try a place further out near a train line, or find a roommate.'));
     }
 
     return tips.join('\n');

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../core/i18n/app_language.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
 import 'package:flutter/services.dart';
 
 class EnglishPage extends StatefulWidget {
@@ -101,7 +103,7 @@ class _EnglishPageState extends State<EnglishPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text(
-          'คัดลอกประโยคแล้วค่ะ 📋',
+          'คัดลอกประโยคแล้ว 📋',
         ),
       ),
     );
@@ -114,12 +116,13 @@ class _EnglishPageState extends State<EnglishPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'English for Work',
+        title: Text(
+          context.tr('ภาษาอังกฤษในที่ทำงาน', 'English at work'),
         ),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
+      body: ThaiContentNotice(
+        child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment:
@@ -196,6 +199,7 @@ class _EnglishPageState extends State<EnglishPage> {
             _buildTip(),
           ],
         ),
+      ),
       ),
     );
   }

@@ -11,6 +11,7 @@ class ThaiRates {
 
   /// วันที่ตรวจสอบตัวเลขในไฟล์นี้กับแหล่งข้อมูลล่าสุด (แก้ทุกครั้งที่อัปเดต)
   static const String lastReviewed = 'ธ.ค. 2569';
+  static const String lastReviewedEn = 'Dec 2026';
 
   // ───────────── ภาษีเงินได้บุคคลธรรมดา ─────────────
 

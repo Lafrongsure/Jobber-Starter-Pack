@@ -73,9 +73,9 @@ class _TaxPageState
     if (income <= 0) {
       ScaffoldMessenger.of(context)
           .showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณากรอกรายได้ต่อปีก่อนค่ะ',
+            context.tr('กรุณากรอกรายได้ต่อปีก่อน', 'Please enter your annual income first'),
           ),
         ),
       );
@@ -158,7 +158,7 @@ class _TaxPageState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('ภาษี', 'Tax')),
+        title: Text(context.tr('คำนวณภาษี', 'Income tax')),
         centerTitle: true,
       ),
 
@@ -171,8 +171,8 @@ class _TaxPageState
 
           children: [
             const SourceNote(sources: [DataSources.revenueDepartment, DataSources.socialSecurityOffice]),
-            const Text(
-              'วางแผนภาษี 🧾',
+            Text(
+              context.tr('คำนวณภาษี 🧾', 'Income tax 🧾'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight:
@@ -183,7 +183,7 @@ class _TaxPageState
             const SizedBox(height: 8),
 
             Text(
-              'ลองคำนวณภาษีเบื้องต้นของคุณ',
+              context.tr('ลองคำนวณภาษีเบื้องต้นของคุณ', 'Estimate your personal income tax'),
               style: TextStyle(
                 color:
                     Colors.grey.shade600,
@@ -196,9 +196,9 @@ class _TaxPageState
               controller:
                   incomeController,
               label:
-                  'รายได้ทั้งปี',
+                  context.tr('รายได้ทั้งปี', 'Annual income'),
               hint:
-                  'เช่น 360000',
+                  context.tr('เช่น 360000', 'e.g. 360000'),
               icon:
                   Icons.payments,
             ),
@@ -209,9 +209,9 @@ class _TaxPageState
               controller:
                   socialSecurityController,
               label:
-                  'ประกันสังคมทั้งปี',
+                  context.tr('ประกันสังคมทั้งปี', 'Social security for the year'),
               hint:
-                  'เช่น 9000',
+                  context.tr('เช่น 9000', 'e.g. 9000'),
               icon:
                   Icons.health_and_safety,
             ),
@@ -222,9 +222,9 @@ class _TaxPageState
               controller:
                   otherDeductionController,
               label:
-                  'ค่าลดหย่อนอื่น ๆ',
+                  context.tr('ค่าลดหย่อนอื่น ๆ', 'Other deductions'),
               hint:
-                  'เช่น 50000',
+                  context.tr('เช่น 50000', 'e.g. 50000'),
               icon:
                   Icons.receipt_long,
             ),
@@ -244,8 +244,8 @@ class _TaxPageState
                 ),
 
                 label:
-                    const Text(
-                  'คำนวณภาษี',
+                    Text(
+                  context.tr('คำนวณภาษี', 'Calculate tax'),
                 ),
               ),
             ),
@@ -321,8 +321,8 @@ class _TaxPageState
           CrossAxisAlignment.start,
 
       children: [
-        const Text(
-          'ผลการคำนวณ',
+        Text(
+          context.tr('ผลการคำนวณ', 'Result'),
           style: TextStyle(
             fontSize: 22,
             fontWeight:
@@ -340,26 +340,26 @@ class _TaxPageState
             child: Column(
               children: [
                 _buildRow(
-                  'รายได้ทั้งปี',
+                  context.tr('รายได้ทั้งปี', 'Annual income'),
                   annualIncome,
                 ),
 
                 _buildRow(
-                  'ค่าใช้จ่าย',
+                  context.tr('ค่าใช้จ่าย', 'Expenses'),
                   expenses,
                 ),
 
                 _buildRow(
-                  'ลดหย่อนส่วนตัว',
+                  context.tr('ลดหย่อนส่วนตัว', 'Personal allowance'),
                   personalAllowance,
                 ),
                 _buildRow(
-                  'ประกันสังคม',
+                  context.tr('ประกันสังคม', 'Social security'),
                   socialSecurity,
                 ),
 
                 _buildRow(
-                  'ค่าลดหย่อนอื่น',
+                  context.tr('ค่าลดหย่อนอื่น', 'Other deductions'),
                   otherDeductions,
                 ),
 
@@ -368,7 +368,7 @@ class _TaxPageState
                 ),
 
                 _buildRow(
-                  'เงินได้สุทธิ',
+                  context.tr('เงินได้สุทธิ', 'Taxable income'),
                   taxableIncome,
                 ),
 
@@ -377,7 +377,7 @@ class _TaxPageState
                 ),
 
                 _buildRow(
-                  'ภาษีโดยประมาณ',
+                  context.tr('ภาษีโดยประมาณ', 'Estimated tax'),
                   tax,
                   highlight: true,
                 ),
@@ -407,10 +407,10 @@ class _TaxPageState
             ),
           ),
 
-          child: const Text(
-            '💡 ผลลัพธ์นี้เป็นการประมาณการ '
+          child: Text(
+            context.tr('💡 ผลลัพธ์นี้เป็นการประมาณการ '
             'ภาษีจริงอาจแตกต่างตามสิทธิ '
-            'ค่าลดหย่อน และเงื่อนไขของแต่ละบุคคล',
+            'ค่าลดหย่อน และเงื่อนไขของแต่ละบุคคล', '💡 This is an estimate. Your actual tax may differ depending on your rights, deductions and personal circumstances.'),
             textAlign:
                 TextAlign.center,
           ),

@@ -1,3 +1,6 @@
+import '../../core/i18n/app_language.dart';
+import '../../core/storage/app_storage.dart';
+
 /// แสดงตัวเลขแบบมีคอมมา เช่น 1234567.8 → "1,234,568"
 String formatNumber(double value) {
   final negative = value < 0;
@@ -15,7 +18,10 @@ String formatNumber(double value) {
   return '${negative ? '-' : ''}$buffer';
 }
 
-String formatBaht(double value) => '${formatNumber(value)} บาท';
+/// ตัวเลขพร้อมหน่วยบาท ตามภาษาที่เลือก
+String formatBaht(double value) => AppStorage.language.value == AppLanguage.en
+    ? '${formatNumber(value)} baht'
+    : '${formatNumber(value)} บาท';
 
 /// อ่านตัวเลขจากช่องกรอก (รองรับคอมมา) อ่านไม่ได้ = 0
 double parseNumber(String text) {

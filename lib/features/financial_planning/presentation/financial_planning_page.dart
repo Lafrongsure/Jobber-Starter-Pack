@@ -28,9 +28,9 @@ class _FinancialPlanningPageState
 
     if (value <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณากรอกเงินเดือนก่อนค่ะ',
+            context.tr('กรุณากรอกเงินเดือนก่อน', 'Please enter your salary first'),
           ),
         ),
       );
@@ -81,7 +81,7 @@ void didChangeDependencies() {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('การวางแผนการเงิน', 'Financial planning')),
+        title: Text(context.tr('วางแผนแบ่งเงิน', 'Budget your salary')),
         centerTitle: true,
       ),
 
@@ -93,8 +93,8 @@ void didChangeDependencies() {
               CrossAxisAlignment.start,
 
           children: [
-            const Text(
-              'วางแผนเงินเดือนของคุณ 💰',
+            Text(
+              context.tr('วางแผนแบ่งเงิน 💰', 'Budget your salary 💰'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -104,7 +104,7 @@ void didChangeDependencies() {
             const SizedBox(height: 8),
 
             Text(
-              'ลองดูว่าเงินเดือนของคุณควรแบ่งอย่างไร',
+              context.tr('ลองดูว่าเงินเดือนของคุณควรแบ่งอย่างไร', 'See how you could split your salary'),
               style: TextStyle(
                 color: Colors.grey.shade600,
               ),
@@ -121,14 +121,14 @@ void didChangeDependencies() {
               ),
 
               decoration:
-                  const InputDecoration(
+                  InputDecoration(
                 labelText:
-                    'เงินเดือนสุทธิ',
+                    context.tr('เงินเดือนสุทธิ', 'Take-home pay'),
                 hintText:
-                    'เช่น 30000',
+                    context.tr('เช่น 30000', 'e.g. 30000'),
                 prefixIcon:
                     Icon(Icons.payments),
-                suffixText: 'บาท',
+                suffixText: context.tr('บาท', 'baht'),
                 border:
                     OutlineInputBorder(),
               ),
@@ -166,8 +166,8 @@ void didChangeDependencies() {
           CrossAxisAlignment.start,
 
       children: [
-        const Text(
-          'แผนแบ่งเงินของคุณ',
+        Text(
+          context.tr('แผนแบ่งเงินของคุณ', 'Your budget plan'),
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -177,28 +177,28 @@ void didChangeDependencies() {
         const SizedBox(height: 16),
 
         _BudgetCard(
-          title: 'ค่าใช้จ่ายจำเป็น',
+          title: context.tr('ค่าใช้จ่ายจำเป็น', 'Needs'),
           percentage: '50%',
           amount: essential,
           icon: Icons.home,
         ),
 
         _BudgetCard(
-          title: 'เงินออม',
+          title: context.tr('เงินออม', 'Savings'),
           percentage: '20%',
           amount: saving,
           icon: Icons.savings,
         ),
 
         _BudgetCard(
-          title: 'การลงทุน',
+          title: context.tr('การลงทุน', 'Investing'),
           percentage: '20%',
           amount: investment,
           icon: Icons.trending_up,
         ),
 
         _BudgetCard(
-          title: 'ไลฟ์สไตล์',
+          title: context.tr('ไลฟ์สไตล์', 'Lifestyle'),
           percentage: '10%',
           amount: lifestyle,
           icon: Icons.celebration,
@@ -215,8 +215,8 @@ void didChangeDependencies() {
                   CrossAxisAlignment.start,
 
               children: [
-                const Text(
-                  '💡 สิ่งที่ควรทำหลังเริ่มทำงาน',
+                Text(
+                  context.tr('💡 สิ่งที่ควรทำหลังเริ่มทำงาน', '💡 What to do once you start work'),
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight:
@@ -228,22 +228,22 @@ void didChangeDependencies() {
 
                 _TipItem(
                   text:
-                      'สร้างเงินสำรองฉุกเฉิน 3–6 เดือน',
+                      context.tr('สร้างเงินสำรองฉุกเฉิน 3–6 เดือน', 'Build a 3–6 month emergency fund'),
                 ),
 
                 _TipItem(
                   text:
-                      'จ่ายหนี้ดอกเบี้ยสูงก่อน',
+                      context.tr('จ่ายหนี้ดอกเบี้ยสูงก่อน', 'Pay off high-interest debt first'),
                 ),
 
                 _TipItem(
                   text:
-                      'ออมเงินอย่างสม่ำเสมอ',
+                      context.tr('ออมเงินอย่างสม่ำเสมอ', 'Save regularly'),
                 ),
 
                 _TipItem(
                   text:
-                      'ศึกษาการลงทุนก่อนลงทุนจริง',
+                      context.tr('ศึกษาการลงทุนก่อนลงทุนจริง', 'Learn before you invest'),
                 ),
               ],
             ),

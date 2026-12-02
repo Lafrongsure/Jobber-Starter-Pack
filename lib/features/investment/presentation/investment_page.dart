@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
@@ -25,7 +26,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
     if (value <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('กรุณากรอกเงินที่ต้องการลงทุนก่อนค่ะ'),
+          content: Text('กรุณากรอกเงินที่ต้องการลงทุนก่อน'),
         ),
       );
       return;
@@ -70,10 +71,11 @@ class _InvestmentPageState extends State<InvestmentPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('การลงทุน', 'Investing')),
+        title: Text(context.tr('เริ่มต้นลงทุน', 'Start investing')),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
+      body: ThaiContentNotice(
+        child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -180,6 +182,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
             _buildInvestmentGuide(),
           ],
         ),
+      ),
       ),
     );
   }

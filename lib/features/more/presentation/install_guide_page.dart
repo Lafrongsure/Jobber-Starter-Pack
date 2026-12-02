@@ -15,35 +15,35 @@ class InstallGuidePage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'เพิ่มไอคอนลงหน้าจอโฮม เปิดได้ทันทีแบบเต็มจอเหมือนแอปทั่วไป '
-            'ไม่ต้องลงจาก App Store / Play Store',
+            context.tr('เพิ่มไอคอนลงหน้าจอโฮม เปิดได้ทันทีแบบเต็มจอเหมือนแอปทั่วไป '
+            'ไม่ต้องลงจาก App Store / Play Store', 'Add an icon to your home screen and open it full-screen like any app. No App Store / Play Store needed.'),
             style: TextStyle(color: Colors.grey.shade600, height: 1.5),
           ),
           const SizedBox(height: 16),
-          const _Platform(
+          _Platform(
             title: '🍎 iPhone / iPad (Safari)',
             steps: [
-              'เปิดลิงก์แอปใน Safari (ต้องเป็น Safari)',
-              'กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างจอ',
-              'เลื่อนหา "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)',
-              'กด "เพิ่ม" มุมขวาบน',
+              context.tr('เปิดลิงก์แอปใน Safari (ต้องเป็น Safari)', 'Open the app link in Safari (it must be Safari)'),
+              context.tr('กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างจอ', 'Tap the Share button (square with an up arrow) at the bottom'),
+              context.tr('เลื่อนหา "เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)', 'Scroll to "Add to Home Screen"'),
+              context.tr('กด "เพิ่ม" มุมขวาบน', 'Tap "Add" in the top right'),
             ],
           ),
-          const _Platform(
+          _Platform(
             title: '🤖 Android (Chrome)',
             steps: [
-              'เปิดลิงก์แอปใน Chrome',
-              'กดเมนู ⋮ มุมขวาบน',
-              'เลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"',
-              'กด "ติดตั้ง"',
+              context.tr('เปิดลิงก์แอปใน Chrome', 'Open the app link in Chrome'),
+              context.tr('กดเมนู ⋮ มุมขวาบน', 'Tap the ⋮ menu in the top right'),
+              context.tr('เลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"', 'Choose "Install app" or "Add to Home screen"'),
+              context.tr('กด "ติดตั้ง"', 'Tap "Install"'),
             ],
           ),
-          const _Platform(
-            title: '💻 คอมพิวเตอร์ (Chrome / Edge)',
+          _Platform(
+            title: context.tr('💻 คอมพิวเตอร์ (Chrome / Edge)', '💻 Computer (Chrome / Edge)'),
             steps: [
-              'เปิดลิงก์แอป',
-              'กดไอคอนติดตั้ง (จอมีลูกศร) ทางขวาของช่องที่อยู่เว็บ',
-              'กด "ติดตั้ง"',
+              context.tr('เปิดลิงก์แอป', 'Open the app link'),
+              context.tr('กดไอคอนติดตั้ง (จอมีลูกศร) ทางขวาของช่องที่อยู่เว็บ', 'Click the install icon (screen with an arrow) at the right of the address bar'),
+              context.tr('กด "ติดตั้ง"', 'Tap "Install"'),
             ],
           ),
           const SizedBox(height: 8),
@@ -53,10 +53,10 @@ class InstallGuidePage extends StatelessWidget {
               color: Colors.indigo.withValues(alpha: 0.08),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: const Text(
-              '💡 ข้อมูลที่กรอก (โปรไฟล์ เช็กลิสต์ เรซูเม่) เก็บแยกตามเบราว์เซอร์ '
+            child: Text(
+              context.tr('💡 ข้อมูลที่กรอก (โปรไฟล์ เช็กลิสต์ เรซูเม่) เก็บแยกตามเบราว์เซอร์ '
               'ถ้าเคยใช้ในเบราว์เซอร์อื่นมาก่อน ใช้เมนู "สำรอง / ย้ายข้อมูล" '
-              'ในหน้าโปรไฟล์ เพื่อย้ายข้อมูลมาได้',
+              'ในหน้าโปรไฟล์ เพื่อย้ายข้อมูลมาได้', '💡 Your data (profile, checklist, resume) is stored per browser. If you used another browser before, move it with "Backup & restore" in Profile.'),
               style: TextStyle(height: 1.5),
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
@@ -53,7 +54,7 @@ class _PayslipPageState extends State<PayslipPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'กรุณากรอกเงินเดือนก่อนค่ะ',
+            'กรุณากรอกเงินเดือนก่อน',
           ),
         ),
       );
@@ -68,7 +69,7 @@ class _PayslipPageState extends State<PayslipPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'กรุณาตรวจสอบจำนวนเงินอีกครั้งค่ะ',
+            'กรุณาตรวจสอบจำนวนเงินอีกครั้ง',
           ),
         ),
       );
@@ -118,7 +119,8 @@ class _PayslipPageState extends State<PayslipPage> {
         title: Text(context.tr('อ่านสลิปเงินเดือน', 'Read your payslip')),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
+      body: ThaiContentNotice(
+        child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment:
@@ -238,6 +240,7 @@ class _PayslipPageState extends State<PayslipPage> {
             _buildGuide(),
           ],
         ),
+      ),
       ),
     );
   }

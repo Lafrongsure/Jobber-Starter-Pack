@@ -37,11 +37,17 @@ class DeductionLine {
   final double allowed;
   final String rule;
 
+  /// ชื่อและเงื่อนไขภาษาอังกฤษ
+  final String labelEn;
+  final String ruleEn;
+
   const DeductionLine({
     required this.label,
     required this.claimed,
     required this.allowed,
     required this.rule,
+    this.labelEn = '',
+    this.ruleEn = '',
   });
 
   bool get isCapped => claimed > allowed + 0.01;
@@ -150,60 +156,80 @@ class TaxDeductionPlanner {
         claimed: personalAllowance,
         allowed: personalAllowance,
         rule: 'ได้ทุกคน 60,000 บาท',
+        labelEn: 'Personal allowance',
+        ruleEn: '60,000 baht for everyone',
       ),
       DeductionLine(
         label: 'ประกันสังคม',
         claimed: input.socialSecurity,
         allowed: socialSecurity,
         rule: 'ตามที่จ่ายจริง',
+        labelEn: 'Social security',
+        ruleEn: 'Amount actually paid',
       ),
       DeductionLine(
         label: 'เลี้ยงดูพ่อแม่',
         claimed: input.parents * parentAllowance,
         allowed: parents * parentAllowance,
         rule: 'คนละ 30,000 บาท (อายุ 60+ รายได้ไม่เกิน 30,000/ปี)',
+        labelEn: 'Parent care',
+        ruleEn: '30,000 baht each (aged 60+, income up to 30,000/year)',
       ),
       DeductionLine(
         label: 'ประกันชีวิต',
         claimed: input.lifeInsurance,
         allowed: life,
         rule: 'ไม่เกิน 100,000 บาท',
+        labelEn: 'Life insurance',
+        ruleEn: 'Up to 100,000 baht',
       ),
       DeductionLine(
         label: 'ประกันสุขภาพตัวเอง',
         claimed: input.healthInsurance,
         allowed: health,
         rule: 'ไม่เกิน 25,000 บาท และรวมกับประกันชีวิตไม่เกิน 100,000',
+        labelEn: 'Own health insurance',
+        ruleEn: 'Up to 25,000 baht, and up to 100,000 combined with life insurance',
       ),
       DeductionLine(
         label: 'ประกันสุขภาพพ่อแม่',
         claimed: input.parentsHealthInsurance,
         allowed: parentsHealth,
         rule: 'ไม่เกิน 15,000 บาท',
+        labelEn: 'Parents\' health insurance',
+        ruleEn: 'Up to 15,000 baht',
       ),
       DeductionLine(
         label: 'กองทุนสำรองเลี้ยงชีพ (PVD)',
         claimed: input.providentFund,
         allowed: providentFund,
         rule: 'ไม่เกิน 15% ของค่าจ้าง',
+        labelEn: 'Provident fund (PVD)',
+        ruleEn: 'Up to 15% of wages',
       ),
       DeductionLine(
         label: 'RMF',
         claimed: input.rmf,
         allowed: rmf,
         rule: 'ไม่เกิน 30% ของเงินได้ และรวม PVD ไม่เกิน 500,000',
+        labelEn: 'RMF',
+        ruleEn: 'Up to 30% of income, and up to 500,000 combined with PVD',
       ),
       DeductionLine(
         label: 'Thai ESG',
         claimed: input.thaiEsg,
         allowed: thaiEsg,
         rule: 'ไม่เกิน 30% ของเงินได้ และไม่เกิน 300,000',
+        labelEn: 'Thai ESG',
+        ruleEn: 'Up to 30% of income, and up to 300,000',
       ),
       DeductionLine(
         label: 'ดอกเบี้ยบ้าน',
         claimed: input.homeLoanInterest,
         allowed: homeLoan,
         rule: 'ไม่เกิน 100,000 บาท',
+        labelEn: 'Home loan interest',
+        ruleEn: 'Up to 100,000 baht',
       ),
     ].where((line) => line.claimed > 0).toList();
 

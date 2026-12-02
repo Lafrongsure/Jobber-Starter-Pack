@@ -18,10 +18,10 @@ class _OfferForm {
   List<TextEditingController> get all =>
       [name, salary, bonus, pvd, allowance, commute];
 
-  JobOffer toOffer(int index) {
+  JobOffer toOffer(int index, BuildContext context) {
     return JobOffer(
       name: name.text.trim().isEmpty
-          ? 'บริษัท ${index + 1}'
+          ? context.tr('บริษัท ${index + 1}', 'Company ${index + 1}')
           : name.text.trim(),
       monthlySalary: parseNumber(salary.text),
       bonusMonths: parseNumber(bonus.text),
@@ -61,15 +61,15 @@ class _OfferComparePageState extends State<OfferComparePage> {
 
   void compare() {
     final offers = [
-      for (var i = 0; i < forms.length; i++) forms[i].toOffer(i),
+      for (var i = 0; i < forms.length; i++) forms[i].toOffer(i, context),
     ];
 
     final valid = offers.where((o) => o.monthlySalary > 0).length;
 
     if (valid < 2) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('กรอกเงินเดือนอย่างน้อย 2 บริษัทก่อนค่ะ'),
+        SnackBar(
+          content: Text(context.tr('กรอกเงินเดือนอย่างน้อย 2 บริษัทก่อน', 'Enter salaries for at least 2 companies first')),
         ),
       );
       return;
@@ -94,8 +94,8 @@ class _OfferComparePageState extends State<OfferComparePage> {
         children: [
           const SourceNote(sources: [DataSources.revenueDepartment, DataSources.socialSecurityOffice]),
           Text(
-            'เงินเดือนสูงกว่าไม่ได้แปลว่าได้เงินจริงมากกว่า '
-            'ลองใส่โบนัส กองทุนสำรองเลี้ยงชีพ และค่าเดินทางด้วย',
+            context.tr('เงินเดือนสูงกว่าไม่ได้แปลว่าได้เงินจริงมากกว่า '
+            'ลองใส่โบนัส กองทุนสำรองเลี้ยงชีพ และค่าเดินทางด้วย', 'A higher salary does not always mean more money. Include bonus, provident fund and commuting costs.'),
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 16),
@@ -134,7 +134,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
                   child: TextField(
                     controller: form.name,
                     decoration: InputDecoration(
-                      labelText: 'ชื่อบริษัท ${index + 1}',
+                      labelText: context.tr('ชื่อบริษัท ${index + 1}', 'Company name ${index + 1}'),
                       border: const OutlineInputBorder(),
                     ),
                   ),
@@ -152,22 +152,22 @@ class _OfferComparePageState extends State<OfferComparePage> {
               ],
             ),
             const SizedBox(height: 12),
-            NumberField(controller: form.salary, label: 'เงินเดือน'),
+            NumberField(controller: form.salary, label: context.tr('เงินเดือน', 'Salary')),
             const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
                   child: NumberField(
                     controller: form.bonus,
-                    label: 'โบนัส',
-                    suffix: 'เดือน',
+                    label: context.tr('โบนัส', 'Bonus'),
+                    suffix: context.tr('เดือน', 'months'),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: NumberField(
                     controller: form.pvd,
-                    label: 'PVD บริษัทสมทบ',
+                    label: context.tr('PVD บริษัทสมทบ', 'Employer PVD'),
                     suffix: '%',
                   ),
                 ),
@@ -179,14 +179,14 @@ class _OfferComparePageState extends State<OfferComparePage> {
                 Expanded(
                   child: NumberField(
                     controller: form.allowance,
-                    label: 'เบี้ยเลี้ยง/เดือน',
+                    label: context.tr('เบี้ยเลี้ยง/เดือน', 'Allowance/month'),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: NumberField(
                     controller: form.commute,
-                    label: 'ค่าเดินทาง/เดือน',
+                    label: context.tr('ค่าเดินทาง/เดือน', 'Commute/month'),
                   ),
                 ),
               ],
@@ -202,8 +202,8 @@ class _OfferComparePageState extends State<OfferComparePage> {
 
     return [
       const SizedBox(height: 24),
-      const Text(
-        'ผลการเปรียบเทียบ',
+      Text(
+        context.tr('ผลการเปรียบเทียบ', 'Comparison'),
         style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       const SizedBox(height: 8),
@@ -225,26 +225,26 @@ class _OfferComparePageState extends State<OfferComparePage> {
                 ),
                 const SizedBox(height: 8),
                 ResultRow(
-                  'สุทธิเฉลี่ย/เดือน (รวมโบนัส)',
+                  context.tr('สุทธิเฉลี่ย/เดือน (รวมโบนัส)', 'Avg take-home/month (incl. bonus)'),
                   formatBaht(results[i].netPerMonth),
                 ),
                 ResultRow(
-                  'PVD ที่บริษัทสมทบ/เดือน',
+                  context.tr('PVD ที่บริษัทสมทบ/เดือน', 'Employer PVD/month'),
                   formatBaht(results[i].employerPvdPerMonth),
                 ),
                 ResultRow(
-                  'หักค่าเดินทาง/เดือน',
+                  context.tr('หักค่าเดินทาง/เดือน', 'Minus commute/month'),
                   '-${formatBaht(results[i].offer.commutePerMonth)}',
                 ),
                 const Divider(),
                 ResultRow(
-                  'มูลค่าจริงต่อเดือน',
+                  context.tr('มูลค่าจริงต่อเดือน', 'Real value per month'),
                   formatBaht(results[i].realValuePerMonth),
                   bold: true,
                 ),
                 if (i > 0)
                   Text(
-                    'น้อยกว่าอันดับ 1 อยู่ ${formatBaht(best.realValuePerMonth - results[i].realValuePerMonth)}/เดือน',
+                    context.tr('น้อยกว่าอันดับ 1 อยู่ ${formatBaht(best.realValuePerMonth - results[i].realValuePerMonth)}/เดือน', '${formatBaht(best.realValuePerMonth - results[i].realValuePerMonth)}/month less than #1'),
                     style: TextStyle(
                       fontSize: 12,
                       color: Colors.grey.shade700,
@@ -254,10 +254,10 @@ class _OfferComparePageState extends State<OfferComparePage> {
             ),
           ),
         ),
-      const InfoBox(
-        '💡 ตัวเลขยังไม่รวมสิ่งที่วัดเป็นเงินยาก เช่น ประกันสุขภาพกลุ่ม '
+      InfoBox(
+        context.tr('💡 ตัวเลขยังไม่รวมสิ่งที่วัดเป็นเงินยาก เช่น ประกันสุขภาพกลุ่ม '
         'วันลาพักร้อน การทำงานแบบ hybrid โอกาสเติบโต และวัฒนธรรมองค์กร '
-        'ลองชั่งน้ำหนักเรื่องเหล่านี้ประกอบด้วย',
+        'ลองชั่งน้ำหนักเรื่องเหล่านี้ประกอบด้วย', '💡 This leaves out things that are hard to price, such as group health insurance, annual leave, hybrid work, growth and company culture. Weigh those too.'),
       ),
     ];
   }

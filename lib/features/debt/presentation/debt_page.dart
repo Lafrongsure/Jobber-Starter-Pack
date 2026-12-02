@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
@@ -34,7 +35,7 @@ class _DebtPageState extends State<DebtPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'กรุณากรอกรายได้ต่อเดือนก่อนค่ะ',
+            'กรุณากรอกรายได้ต่อเดือนก่อน',
           ),
         ),
       );
@@ -45,7 +46,7 @@ class _DebtPageState extends State<DebtPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'กรุณาตรวจสอบข้อมูลหนี้อีกครั้งค่ะ',
+            'กรุณาตรวจสอบข้อมูลหนี้อีกครั้ง',
           ),
         ),
       );
@@ -107,7 +108,8 @@ class _DebtPageState extends State<DebtPage> {
         title: Text(context.tr('เครดิตและหนี้', 'Credit & debt')),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
+      body: ThaiContentNotice(
+        child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment:
@@ -180,6 +182,7 @@ class _DebtPageState extends State<DebtPage> {
             _buildGuide(),
           ],
         ),
+      ),
       ),
     );
   }

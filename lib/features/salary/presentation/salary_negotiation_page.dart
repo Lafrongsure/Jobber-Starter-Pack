@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
@@ -40,7 +41,7 @@ class _SalaryNegotiationPageState
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'กรุณากรอกเงินเดือนให้ครบก่อนค่ะ',
+            'กรุณากรอกเงินเดือนให้ครบก่อน',
           ),
         ),
       );
@@ -51,7 +52,7 @@ class _SalaryNegotiationPageState
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
-            'เงินเดือนที่ต้องการควรมากกว่าเงินเดือนปัจจุบันค่ะ',
+            'เงินเดือนที่ต้องการควรมากกว่าเงินเดือนปัจจุบัน',
           ),
         ),
       );
@@ -100,7 +101,8 @@ class _SalaryNegotiationPageState
         title: Text(context.tr('ต่อรองเงินเดือน', 'Salary negotiation')),
         centerTitle: true,
       ),
-      body: SingleChildScrollView(
+      body: ThaiContentNotice(
+        child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment:
@@ -172,6 +174,7 @@ class _SalaryNegotiationPageState
             _buildGuide(),
           ],
         ),
+      ),
       ),
     );
   }

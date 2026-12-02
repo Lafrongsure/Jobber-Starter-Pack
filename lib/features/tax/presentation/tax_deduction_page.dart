@@ -92,8 +92,8 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
 
     if (income <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('กรุณากรอกรายได้ทั้งปีก่อนค่ะ'),
+        SnackBar(
+          content: Text(context.tr('กรุณากรอกรายได้ทั้งปีก่อน', 'Please enter your annual income first')),
         ),
       );
       return;
@@ -133,22 +133,22 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
       }
     }
 
-    return '${buffer.toString()} บาท';
+    return context.tr('${buffer.toString()} บาท', '${buffer.toString()} baht');
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('วางแผนลดหย่อนภาษี', 'Tax deduction planner')),
+        title: Text(context.tr('วางแผนลดหย่อน', 'Tax deductions')),
         centerTitle: true,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           const SourceNote(sources: [DataSources.revenueDepartment]),
-          const Text(
-            'ลดหย่อนแล้วประหยัดเท่าไร? 🧮',
+          Text(
+            context.tr('ลดหย่อนแล้วประหยัดเท่าไร? 🧮', 'How much do deductions save? 🧮'),
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -156,30 +156,30 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
           ),
           const SizedBox(height: 8),
           Text(
-            'กรอกเฉพาะรายการที่มี ช่องไหนไม่มีปล่อยว่างได้',
+            context.tr('กรอกเฉพาะรายการที่มี ช่องไหนไม่มีปล่อยว่างได้', 'Fill in only what you have. Leave the rest blank.'),
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 20),
           _input(
             incomeController,
-            'รายได้ทั้งปี (เงินเดือน × 12 + โบนัส)',
-            'เช่น 420000',
+            context.tr('รายได้ทั้งปี (เงินเดือน × 12 + โบนัส)', 'Annual income (salary × 12 + bonus)'),
+            context.tr('เช่น 420000', 'e.g. 420000'),
             Icons.payments,
           ),
           const SizedBox(height: 4),
           Text(
-            'ลดหย่อนส่วนตัว 60,000 และประกันสังคมคิดให้อัตโนมัติ',
+            context.tr('ลดหย่อนส่วนตัว 60,000 และประกันสังคมคิดให้อัตโนมัติ', 'The 60,000 personal allowance and social security are included automatically'),
             style: TextStyle(
               fontSize: 12,
               color: Colors.grey.shade600,
             ),
           ),
-          _section('👨‍👩‍👧 ครอบครัว'),
+          _section(context.tr('👨‍👩‍👧 ครอบครัว', '👨‍👩‍👧 Family')),
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'เลี้ยงดูพ่อแม่ (อายุ 60+ รายได้ไม่เกิน 30,000/ปี)',
+                  context.tr('เลี้ยงดูพ่อแม่ (อายุ 60+ รายได้ไม่เกิน 30,000/ปี)', 'Parents you support (60+, income up to 30,000/yr)'),
                 ),
               ),
               IconButton(
@@ -203,27 +203,27 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
               ),
             ],
           ),
-          _section('🛡️ ประกัน'),
-          _input(lifeController, 'เบี้ยประกันชีวิต', 'ไม่เกิน 100,000',
+          _section(context.tr('🛡️ ประกัน', '🛡️ Insurance')),
+          _input(lifeController, context.tr('เบี้ยประกันชีวิต', 'Life insurance premium'), context.tr('ไม่เกิน 100,000', 'Up to 100,000'),
               Icons.favorite_outline),
           const SizedBox(height: 12),
-          _input(healthController, 'เบี้ยประกันสุขภาพตัวเอง',
-              'ไม่เกิน 25,000', Icons.local_hospital_outlined),
+          _input(healthController, context.tr('เบี้ยประกันสุขภาพตัวเอง', 'Your health insurance premium'),
+              context.tr('ไม่เกิน 25,000', 'Up to 25,000'), Icons.local_hospital_outlined),
           const SizedBox(height: 12),
-          _input(parentsHealthController, 'เบี้ยประกันสุขภาพพ่อแม่',
-              'ไม่เกิน 15,000', Icons.elderly),
-          _section('📈 กองทุน'),
-          _input(pvdController, 'เงินสะสมกองทุนสำรองเลี้ยงชีพ (ส่วนของเรา)',
-              'ดูในสลิปเงินเดือน', Icons.savings_outlined),
+          _input(parentsHealthController, context.tr('เบี้ยประกันสุขภาพพ่อแม่', 'Parents\' health insurance premium'),
+              context.tr('ไม่เกิน 15,000', 'Up to 15,000'), Icons.elderly),
+          _section(context.tr('📈 กองทุน', '📈 Funds')),
+          _input(pvdController, context.tr('เงินสะสมกองทุนสำรองเลี้ยงชีพ (ส่วนของเรา)', 'Your provident fund contributions'),
+              context.tr('ดูในสลิปเงินเดือน', 'See your payslip'), Icons.savings_outlined),
           const SizedBox(height: 12),
-          _input(rmfController, 'RMF', 'ไม่เกิน 30% ของรายได้',
+          _input(rmfController, 'RMF', context.tr('ไม่เกิน 30% ของรายได้', 'Up to 30% of income'),
               Icons.trending_up),
           const SizedBox(height: 12),
-          _input(thaiEsgController, 'Thai ESG', 'ไม่เกิน 30% ของรายได้',
+          _input(thaiEsgController, 'Thai ESG', context.tr('ไม่เกิน 30% ของรายได้', 'Up to 30% of income'),
               Icons.eco_outlined),
-          _section('🏠 อื่น ๆ'),
-          _input(homeLoanController, 'ดอกเบี้ยเงินกู้ซื้อบ้าน',
-              'ไม่เกิน 100,000', Icons.home_outlined),
+          _section(context.tr('🏠 อื่น ๆ', '🏠 Other')),
+          _input(homeLoanController, context.tr('ดอกเบี้ยเงินกู้ซื้อบ้าน', 'Home loan interest'),
+              context.tr('ไม่เกิน 100,000', 'Up to 100,000'), Icons.home_outlined),
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
@@ -249,7 +249,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
           padding: const EdgeInsets.all(20),
           child: Column(
             children: [
-              const Text('ประหยัดภาษีได้'),
+              Text(context.tr('ประหยัดภาษีได้', 'Tax saved')),
               const SizedBox(height: 4),
               Text(
                 _baht(r.saved),
@@ -260,15 +260,15 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
                 ),
               ),
               const SizedBox(height: 12),
-              _row('ภาษีก่อนลดหย่อนเพิ่ม', _baht(r.taxBefore)),
-              _row('ภาษีหลังลดหย่อน', _baht(r.taxAfter), bold: true),
+              _row(context.tr('ภาษีก่อนลดหย่อนเพิ่ม', 'Tax before extra deductions'), _baht(r.taxBefore)),
+              _row(context.tr('ภาษีหลังลดหย่อน', 'Tax after deductions'), _baht(r.taxAfter), bold: true),
             ],
           ),
         ),
       ),
       const SizedBox(height: 16),
-      const Text(
-        'รายการลดหย่อนที่ใช้ได้',
+      Text(
+        context.tr('รายการลดหย่อนที่ใช้ได้', 'Deductions you can claim'),
         style: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.bold,
@@ -289,11 +289,11 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _row(line.label, _baht(line.allowed)),
+                      _row(context.tr(line.label, line.labelEn), _baht(line.allowed)),
                       if (line.isCapped)
                         Text(
-                          '⚠️ กรอก ${_baht(line.claimed)} '
-                          'แต่ใช้สิทธิได้แค่นี้ (${line.rule})',
+                          context.tr('⚠️ กรอก ${_baht(line.claimed)} '
+                          'แต่ใช้สิทธิได้แค่นี้ (${line.rule})', '⚠️ You entered ${_baht(line.claimed)} but can only claim this much (${line.ruleEn})'),
                           style: const TextStyle(
                             fontSize: 12,
                             color: Colors.deepOrange,
@@ -303,8 +303,8 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
                   ),
                 ),
               const Divider(),
-              _row('รวมลดหย่อน', _baht(r.totalDeductions), bold: true),
-              _row('เงินได้สุทธิ', _baht(r.taxableAfter)),
+              _row(context.tr('รวมลดหย่อน', 'Total deductions'), _baht(r.totalDeductions), bold: true),
+              _row(context.tr('เงินได้สุทธิ', 'Taxable income'), _baht(r.taxableAfter)),
             ],
           ),
         ),
@@ -313,10 +313,10 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
       _insight(r),
       const SizedBox(height: 16),
       Text(
-        'ตัวเลขเป็นการประมาณจากสิทธิลดหย่อนหลัก ปีภาษี 2569 '
+        context.tr('ตัวเลขเป็นการประมาณจากสิทธิลดหย่อนหลัก ปีภาษี 2569 '
         'บางปีมีมาตรการพิเศษเพิ่ม (เช่น Easy E-Receipt) '
         'ตรวจสอบสิทธิล่าสุดที่กรมสรรพากร (rd.go.th) '
-        'ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุน',
+        'ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุน', 'Estimates use the main deductions for tax year 2026. Some years add special schemes (such as Easy E-Receipt). Check the latest rules at rd.go.th. This is not investment advice.'),
         style: TextStyle(
           fontSize: 12,
           color: Colors.grey.shade700,
@@ -330,9 +330,9 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
 
     if (r.taxBefore <= 0) {
       points = [
-        'รายได้ระดับนี้ยังไม่ต้องเสียภาษี จึงไม่จำเป็นต้องซื้อประกันหรือกองทุนเพื่อลดหย่อน',
-        'ช่วงนี้เน้นเก็บเงินสำรองฉุกเฉิน 3–6 เดือนของค่าใช้จ่ายก่อน',
-        'แต่ยังต้องยื่นแบบภาษี (ภ.ง.ด.90/91) ถ้ารายได้ทั้งปีถึงเกณฑ์ เพื่อขอคืนภาษีที่ถูกหักไว้',
+        context.tr('รายได้ระดับนี้ยังไม่ต้องเสียภาษี จึงไม่จำเป็นต้องซื้อประกันหรือกองทุนเพื่อลดหย่อน', 'At this income you pay no tax, so there is no need to buy insurance or funds for deductions.'),
+        context.tr('ช่วงนี้เน้นเก็บเงินสำรองฉุกเฉิน 3–6 เดือนของค่าใช้จ่ายก่อน', 'Focus on building an emergency fund of 3–6 months of expenses first.'),
+        context.tr('แต่ยังต้องยื่นแบบภาษี (ภ.ง.ด.90/91) ถ้ารายได้ทั้งปีถึงเกณฑ์ เพื่อขอคืนภาษีที่ถูกหักไว้', 'You still need to file (PND 90/91) if your income is over the threshold, to get back any tax withheld.'),
       ];
     } else {
       final per1000 = (r.marginalRate * 1000).round();
@@ -340,14 +340,14 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
 
       points = [
         if (r.taxAfter > 0)
-          'ตอนนี้อยู่ขั้นภาษี $rate% ทุก 1,000 บาทที่ลดหย่อนเพิ่ม ประหยัดภาษีได้ประมาณ $per1000 บาท',
+          context.tr('ตอนนี้อยู่ขั้นภาษี $rate% ทุก 1,000 บาทที่ลดหย่อนเพิ่ม ประหยัดภาษีได้ประมาณ $per1000 บาท', 'You are in the $rate% bracket. Every extra 1,000 baht of deductions saves about $per1000 baht in tax.'),
         if (r.taxAfter <= 0)
-          'ลดหย่อนจนไม่ต้องเสียภาษีแล้ว ลดหย่อนเพิ่มอีกจะไม่ช่วยประหยัดภาษี',
+          context.tr('ลดหย่อนจนไม่ต้องเสียภาษีแล้ว ลดหย่อนเพิ่มอีกจะไม่ช่วยประหยัดภาษี', 'Your deductions already bring your tax to zero. More deductions will not save anything.'),
         if (r.taxAfter > 0 && r.rmfRoom > 0)
-          'ยังซื้อ RMF เพื่อลดหย่อนได้อีก ${_baht(r.rmfRoom)} (ต้องถือ 5 ปีขึ้นไปและจนอายุ 55)',
+          context.tr('ยังซื้อ RMF เพื่อลดหย่อนได้อีก ${_baht(r.rmfRoom)} (ต้องถือ 5 ปีขึ้นไปและจนอายุ 55)', 'You can still buy up to ${_baht(r.rmfRoom)} of RMF (hold 5+ years and until age 55)'),
         if (r.taxAfter > 0 && r.thaiEsgRoom > 0)
-          'ยังซื้อ Thai ESG ได้อีก ${_baht(r.thaiEsgRoom)} (ต้องถือ 5 ปี)',
-        'ซื้อประกันหรือกองทุนเพราะเหมาะกับเป้าหมายและรับความเสี่ยงได้ ไม่ใช่เพื่อลดภาษีอย่างเดียว',
+          context.tr('ยังซื้อ Thai ESG ได้อีก ${_baht(r.thaiEsgRoom)} (ต้องถือ 5 ปี)', 'You can still buy up to ${_baht(r.thaiEsgRoom)} of Thai ESG (hold 5 years)'),
+        context.tr('ซื้อประกันหรือกองทุนเพราะเหมาะกับเป้าหมายและรับความเสี่ยงได้ ไม่ใช่เพื่อลดภาษีอย่างเดียว', 'Buy insurance or funds because they fit your goals and risk, not only to cut tax.'),
       ];
     }
 
@@ -361,8 +361,8 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            '💡 สรุปสำหรับคุณ',
+          Text(
+            context.tr('💡 สรุปสำหรับคุณ', '💡 Summary for you'),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,

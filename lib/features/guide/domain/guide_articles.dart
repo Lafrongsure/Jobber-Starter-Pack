@@ -526,7 +526,107 @@ const scamGuide = GuideArticle(
   ],
 );
 
+/// เช่าหอ/คอนโดครั้งแรก
+const rentingGuide = GuideArticle(
+  id: 'renting',
+  title: 'เช่าห้องครั้งแรก',
+  titleEn: 'First-time renting',
+  heading: 'เช่าหอ / อพาร์ตเมนต์ / คอนโดครั้งแรก 🏠',
+  headingEn: 'Renting your first room or condo 🏠',
+  sourceLabel: 'ประกาศ สคบ. เรื่องสัญญาเช่าอาคารเพื่ออยู่อาศัย พ.ศ. 2568',
+  sourceLabelEn: 'OCPB notice on residential lease contracts, 2025',
+  sources: [DataSources.consumerProtection],
+  sections: [
+    GuideSection(
+      title: '⚖️ สิทธิของผู้เช่าที่ควรรู้',
+      titleEn: '⚖️ Your rights as a tenant',
+      intro: 'ใช้กับผู้ให้เช่าที่มีห้อง/บ้าน/คอนโดให้เช่าตั้งแต่ 3 หน่วยขึ้นไป '
+          '(มีผลตั้งแต่ 4 ก.ย. 2568) ยกเว้นหอพักตาม พ.ร.บ.หอพักและโรงแรม ซึ่งมีกฎหมายของตัวเอง',
+      introEn: 'Applies to landlords renting out 3 or more units (from 4 Sep 2025). '
+          'Dormitories under the Dormitory and Hotel Acts have their own rules.',
+      points: [
+        'ค่าน้ำค่าไฟต้องคิดตามอัตราที่การประปาและการไฟฟ้าเรียกเก็บจริง เก็บแพงกว่านั้นผิดกฎหมาย',
+        'ใบแจ้งหนี้ต้องแสดงจำนวนหน่วยและราคาต่อหน่วย ให้ผู้เช่าตรวจสอบได้',
+        'ระหว่างสัญญา ห้ามขึ้นค่าเช่าหรือค่าบริการ ถ้าสัญญาไม่ได้เขียนไว้ก่อน',
+        'เจ้าของห้ามเข้าห้องโดยไม่ได้รับอนุญาตหรือไม่แจ้งล่วงหน้า ยกเว้นเหตุฉุกเฉิน เช่น ไฟไหม้ น้ำรั่ว',
+        'ความเสื่อมจากการใช้งานปกติเป็นหน้าที่เจ้าของซ่อม หักเงินประกันไม่ได้',
+        'สิ้นสุดสัญญาแล้วถ้าไม่มีค้างค่าเช่าหรือความเสียหาย ต้องคืนเงินประกันภายใน 7 วัน',
+        'ถ้าผู้เช่าทำผิดสัญญา เจ้าของต้องแจ้งเป็นหนังสือให้แก้ไขก่อน จะไล่ออกด้วยปากเปล่าทันทีไม่ได้',
+      ],
+      pointsEn: [
+        'Water and electricity must be charged at the rates the utilities actually charge. Charging more is illegal.',
+        'Bills must show the units used and the price per unit so you can check them.',
+        'Rent and service fees cannot be raised during the contract unless the contract already says so.',
+        'The landlord may not enter your room without permission or notice, except in emergencies such as fire or leaks.',
+        'Normal wear and tear is the landlord\'s to repair and cannot be taken from your deposit.',
+        'When the contract ends with no unpaid rent or damage, the deposit must be returned within 7 days.',
+        'If you break the contract, the landlord must first ask you in writing to fix it. They cannot evict you on the spot verbally.',
+      ],
+    ),
+    GuideSection(
+      title: '🔍 ก่อนเซ็นสัญญา',
+      titleEn: '🔍 Before you sign',
+      points: [
+        'ไปดูห้องจริง เปิดน้ำ เปิดไฟ ลองแอร์ ดูความชื้น เสียงรบกวน และสัญญาณมือถือ',
+        'ถามค่าใช้จ่ายทั้งหมด: ค่าเช่า ค่าน้ำ ค่าไฟ ค่าส่วนกลาง อินเทอร์เน็ต ที่จอดรถ ค่าทำความสะอาดตอนย้ายออก',
+        'อ่านสัญญาให้ครบ: ระยะเวลาเช่า เงินประกัน วันจ่ายค่าเช่า ค่าปรับ การบอกเลิกก่อนครบสัญญา กฎเลี้ยงสัตว์/สูบบุหรี่',
+        'ขอสำเนาสัญญาที่เซ็นแล้วเก็บไว้ 1 ชุด',
+        'ระวังมิจฉาชีพ: อย่าโอนมัดจำก่อนเห็นห้องจริงและเจอเจ้าของหรือผู้ดูแล',
+      ],
+      pointsEn: [
+        'Visit in person: run the taps, switch on the lights, try the air-con, and check for damp, noise and phone signal.',
+        'Ask about every cost: rent, water, electricity, common fees, internet, parking and move-out cleaning.',
+        'Read the whole contract: length, deposit, rent due date, penalties, early termination, pet and smoking rules.',
+        'Keep a copy of the signed contract.',
+        'Watch for scams: never transfer a deposit before seeing the room and meeting the owner or manager.',
+      ],
+    ),
+    GuideSection(
+      title: '📦 วันย้ายเข้า',
+      titleEn: '📦 Moving in',
+      points: [
+        'ถ่ายรูป/วิดีโอทุกมุมของห้องและเฟอร์นิเจอร์ พร้อมวันที่ ไว้เป็นหลักฐานตอนย้ายออก',
+        'จดเลขมิเตอร์น้ำไฟวันแรก',
+        'ทำรายการของในห้อง (inventory) ให้เจ้าของเซ็นรับทราบ',
+      ],
+      pointsEn: [
+        'Take dated photos or video of every corner and all furniture, as evidence for move-out.',
+        'Note the water and electricity meter readings on day one.',
+        'Make an inventory of items in the room and have the landlord sign it.',
+      ],
+    ),
+    GuideSection(
+      title: '🚪 ตอนย้ายออก',
+      titleEn: '🚪 Moving out',
+      points: [
+        'แจ้งย้ายออกล่วงหน้าตามที่สัญญากำหนด เป็นลายลักษณ์อักษร (แชตหรืออีเมลก็ได้ เก็บหลักฐานไว้)',
+        'ตรวจห้องพร้อมเจ้าของ เทียบกับรูปวันย้ายเข้า',
+        'ถ้าถูกหักเงินประกัน ขอให้แสดงหลักฐานค่าซ่อมที่ชัดเจน',
+        'ถ้าไม่ได้เงินประกันคืนตามกำหนด ร้องเรียน สคบ. สายด่วน 1166',
+      ],
+      pointsEn: [
+        'Give notice in writing as the contract requires (chat or email is fine, keep a record).',
+        'Inspect the room with the landlord and compare it with your move-in photos.',
+        'If money is taken from your deposit, ask for clear proof of repair costs.',
+        'If your deposit is not returned on time, complain to the OCPB hotline 1166.',
+      ],
+    ),
+  ],
+  tip: '💰 เตรียมเงินก้อนแรก\n'
+      'ตอนทำสัญญามักต้องจ่ายเงินประกันและค่าเช่าล่วงหน้ารวมกันหลายเดือน '
+      'บวกค่าย้ายของ เตรียมเงินก้อนไว้ก่อนได้เงินเดือนแรก '
+      'แล้วลองใส่ค่าห้องในหน้า "ค่าครองชีพในเมือง" ว่าไม่เกิน 30% ของรายได้',
+  tipEn: '💰 Have cash ready\n'
+      'Signing usually means paying a deposit plus rent in advance, often several months together, '
+      'plus moving costs. Save this before your first salary, then check in "Cost of living" '
+      'that rent is no more than 30% of your income.',
+  actions: [
+    GuideAction('/tools/living', 'เปิดค่าครองชีพในเมือง', 'Open cost of living'),
+  ],
+);
+
 const guideArticles = [
+  rentingGuide,
   taxFilingGuide,
   socialSecurityBenefitsGuide,
   probationGuide,

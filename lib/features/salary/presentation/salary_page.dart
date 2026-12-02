@@ -52,9 +52,9 @@ class _SalaryPageState extends State<SalaryPage> {
 
     if (monthlySalary <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณากรอกเงินเดือนก่อนค่ะ',
+            context.tr('กรุณากรอกเงินเดือนก่อน', 'Please enter your salary first'),
           ),
         ),
       );
@@ -141,7 +141,7 @@ class _SalaryPageState extends State<SalaryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('เงินเดือน', 'Salary')),
+        title: Text(context.tr('เงินเดือนสุทธิ', 'Net salary')),
         centerTitle: true,
       ),
 
@@ -154,8 +154,8 @@ class _SalaryPageState extends State<SalaryPage> {
 
           children: [
             const SourceNote(sources: [DataSources.revenueDepartment, DataSources.socialSecurityOffice]),
-            const Text(
-              'คำนวณเงินเดือน 💰',
+            Text(
+              context.tr('เงินเดือนสุทธิ 💰', 'Net salary 💰'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -165,7 +165,7 @@ class _SalaryPageState extends State<SalaryPage> {
             const SizedBox(height: 8),
 
             Text(
-              'ดูว่าเงินเดือนที่ได้รับจริงเหลือเท่าไร',
+              context.tr('ดูว่าเงินเดือนที่ได้รับจริงเหลือเท่าไร', 'See how much of your salary you actually take home'),
               style: TextStyle(
                 color: Colors.grey.shade600,
               ),
@@ -177,9 +177,9 @@ class _SalaryPageState extends State<SalaryPage> {
               controller:
                   salaryController,
               label:
-                  'เงินเดือนต่อเดือน',
+                  context.tr('เงินเดือนต่อเดือน', 'Monthly salary'),
               hint:
-                  'เช่น 30000',
+                  context.tr('เช่น 30000', 'e.g. 30000'),
               icon:
                   Icons.payments,
             ),
@@ -190,9 +190,9 @@ class _SalaryPageState extends State<SalaryPage> {
               controller:
                   bonusController,
               label:
-                  'โบนัสต่อปี',
+                  context.tr('โบนัสต่อปี', 'Yearly bonus'),
               hint:
-                  'ถ้าไม่มีให้ใส่ 0',
+                  context.tr('ถ้าไม่มีให้ใส่ 0', 'Enter 0 if none'),
               icon:
                   Icons.card_giftcard,
             ),
@@ -254,8 +254,8 @@ class _SalaryPageState extends State<SalaryPage> {
           CrossAxisAlignment.start,
 
       children: [
-        const Text(
-          'ผลการคำนวณ',
+        Text(
+          context.tr('ผลการคำนวณ', 'Result'),
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -272,17 +272,17 @@ class _SalaryPageState extends State<SalaryPage> {
             child: Column(
               children: [
                 _buildRow(
-                  'เงินเดือน',
+                  context.tr('เงินเดือน', 'Salary'),
                   salary,
                 ),
 
                 _buildRow(
-                  'ประกันสังคม',
+                  context.tr('ประกันสังคม', 'Social security'),
                   socialSecurity,
                 ),
 
                 _buildRow(
-                  'ภาษีต่อเดือน',
+                  context.tr('ภาษีต่อเดือน', 'Tax per month'),
                   monthlyTax,
                 ),
 
@@ -291,7 +291,7 @@ class _SalaryPageState extends State<SalaryPage> {
                 ),
 
                 _buildRow(
-                  'เงินเดือนสุทธิ',
+                  context.tr('เงินเดือนสุทธิ', 'Take-home pay'),
                   netSalary,
                   highlight: true,
                 ),
@@ -309,11 +309,11 @@ class _SalaryPageState extends State<SalaryPage> {
 
             child: Column(
               children: [
-                const Align(
+                Align(
                   alignment:
                       Alignment.centerLeft,
                   child: Text(
-                    'สรุปรายปี',
+                    context.tr('สรุปรายปี', 'Yearly summary'),
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight:
@@ -325,17 +325,17 @@ class _SalaryPageState extends State<SalaryPage> {
                 const SizedBox(height: 16),
 
                 _buildRow(
-                  'รายได้ทั้งปี',
+                  context.tr('รายได้ทั้งปี', 'Annual income'),
                   annualIncome,
                 ),
 
                 _buildRow(
-                  'ภาษีทั้งปี',
+                  context.tr('ภาษีทั้งปี', 'Tax for the year'),
                   annualTax,
                 ),
 
                 _buildRow(
-                  'โบนัส',
+                  context.tr('โบนัส', 'Bonus'),
                   bonus,
                 ),
               ],
@@ -399,11 +399,11 @@ SizedBox(
                 BorderRadius.circular(16),
           ),
 
-          child: const Text(
-            '💡 เงินเดือนสุทธิเป็นค่าประมาณ '
+          child: Text(
+            context.tr('💡 เงินเดือนสุทธิเป็นค่าประมาณ '
             'จากข้อมูลที่กรอก '
             'ภาษีจริงอาจแตกต่างตามค่าลดหย่อน '
-            'และเงื่อนไขส่วนบุคคล',
+            'และเงื่อนไขส่วนบุคคล', '💡 Take-home pay is an estimate from what you entered. Your actual tax may differ depending on deductions and personal circumstances.'),
             textAlign:
                 TextAlign.center,
           ),

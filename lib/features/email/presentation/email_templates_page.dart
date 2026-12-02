@@ -46,8 +46,8 @@ class _EmailTemplatesPageState
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'เขียนอีเมลงานให้เป็น ✉️',
+          Text(
+            context.tr('เขียนอีเมลงานให้เป็น ✉️', 'Write work emails with confidence ✉️'),
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,
@@ -55,8 +55,8 @@ class _EmailTemplatesPageState
           ),
           const SizedBox(height: 8),
           Text(
-            'เลือก template กรอกข้อมูล แล้วคัดลอกไปใช้ได้ทันที '
-            'มีทั้งภาษาไทยและอังกฤษ',
+            context.tr('เลือก template กรอกข้อมูล แล้วคัดลอกไปใช้ได้ทันที '
+            'มีทั้งภาษาไทยและอังกฤษ', 'Pick a template, fill it in and copy it. Thai and English versions available.'),
             style: TextStyle(
               color: Colors.grey.shade600,
             ),
@@ -68,8 +68,8 @@ class _EmailTemplatesPageState
                 query = value;
               });
             },
-            decoration: const InputDecoration(
-              hintText: 'ค้นหา เช่น ลาป่วย, follow up',
+            decoration: InputDecoration(
+              hintText: context.tr('ค้นหา เช่น ลาป่วย, follow up', 'Search e.g. sick leave, follow up'),
               prefixIcon: Icon(Icons.search),
               border: OutlineInputBorder(),
             ),
@@ -79,7 +79,7 @@ class _EmailTemplatesPageState
             scrollDirection: Axis.horizontal,
             child: Row(
               children: [
-                _buildChip(null, 'ทั้งหมด'),
+                _buildChip(null, context.tr('ทั้งหมด', 'All')),
                 for (final category in EmailCategory.values)
                   _buildChip(category, category.label),
               ],
@@ -91,7 +91,7 @@ class _EmailTemplatesPageState
               padding: const EdgeInsets.only(top: 32),
               child: Center(
                 child: Text(
-                  'ไม่พบ template ที่ค้นหา',
+                  context.tr('ไม่พบ template ที่ค้นหา', 'No templates found'),
                   style: TextStyle(
                     color: Colors.grey.shade600,
                   ),

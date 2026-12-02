@@ -49,7 +49,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
   void calculate() {
     if (parseNumber(freelance.text) <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('กรุณากรอกรายได้ฟรีแลนซ์ทั้งปีก่อนค่ะ')),
+        SnackBar(content: Text(context.tr('กรุณากรอกรายได้ฟรีแลนซ์ทั้งปีก่อน', 'Please enter your yearly freelance income first'))),
       );
       return;
     }
@@ -86,41 +86,41 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
         children: [
           const SourceNote(sources: [DataSources.revenueDepartment]),
           Text(
-            'ผู้ว่าจ้างมักหักภาษี ณ ที่จ่าย 3% ไว้ก่อน '
-            'ตอนยื่นภาษีจะรู้ว่าต้องจ่ายเพิ่มหรือได้เงินคืน',
+            context.tr('ผู้ว่าจ้างมักหักภาษี ณ ที่จ่าย 3% ไว้ก่อน '
+            'ตอนยื่นภาษีจะรู้ว่าต้องจ่ายเพิ่มหรือได้เงินคืน', 'Clients usually withhold 3% tax. When you file, you find out whether you pay more or get a refund.'),
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 20),
           NumberField(
             controller: freelance,
-            label: 'รายได้ฟรีแลนซ์ทั้งปี',
-            hint: 'รวมทุกงานก่อนถูกหัก',
+            label: context.tr('รายได้ฟรีแลนซ์ทั้งปี', 'Yearly freelance income'),
+            hint: context.tr('รวมทุกงานก่อนถูกหัก', 'All jobs, before withholding'),
             icon: Icons.work_outline,
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: withheld,
-            label: 'ภาษีที่ถูกหัก ณ ที่จ่ายรวม',
-            hint: 'ไม่กรอก = คิด 3% ให้อัตโนมัติ',
+            label: context.tr('ภาษีที่ถูกหัก ณ ที่จ่ายรวม', 'Total tax withheld'),
+            hint: context.tr('ไม่กรอก = คิด 3% ให้อัตโนมัติ', 'Leave blank to assume 3%'),
             icon: Icons.receipt,
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: salary,
-            label: 'เงินเดือนทั้งปี (ถ้ามีงานประจำด้วย)',
+            label: context.tr('เงินเดือนทั้งปี (ถ้ามีงานประจำด้วย)', 'Yearly salary (if you also have a job)'),
             icon: Icons.payments,
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: socialSecurity,
-            label: 'ประกันสังคมที่จ่ายทั้งปี',
+            label: context.tr('ประกันสังคมที่จ่ายทั้งปี', 'Social security paid this year'),
             icon: Icons.health_and_safety,
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: deductions,
-            label: 'ค่าลดหย่อนอื่น ๆ',
-            hint: 'ไม่ต้องรวมลดหย่อนส่วนตัว 60,000',
+            label: context.tr('ค่าลดหย่อนอื่น ๆ', 'Other deductions'),
+            hint: context.tr('ไม่ต้องรวมลดหย่อนส่วนตัว 60,000', 'Do not include the 60,000 personal allowance'),
             icon: Icons.savings_outlined,
           ),
           const SizedBox(height: 20),
@@ -140,10 +140,10 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
                   children: [
                     Text(
                       r.isRefund
-                          ? 'ได้เงินคืน 🎉'
+                          ? context.tr('ได้เงินคืน 🎉', 'Refund due 🎉')
                           : (r.balance == 0
-                              ? 'พอดี ไม่ต้องจ่ายเพิ่ม'
-                              : 'ต้องจ่ายเพิ่ม'),
+                              ? context.tr('พอดี ไม่ต้องจ่ายเพิ่ม', 'Exactly right, nothing more to pay')
+                              : context.tr('ต้องจ่ายเพิ่ม', 'Tax to pay')),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -164,24 +164,24 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
-                    ResultRow('รายได้รวม', formatBaht(r.totalIncome)),
-                    ResultRow('หักค่าใช้จ่าย 50%', formatBaht(r.expenses)),
-                    ResultRow('เงินได้สุทธิ', formatBaht(r.taxableIncome)),
+                    ResultRow(context.tr('รายได้รวม', 'Total income'), formatBaht(r.totalIncome)),
+                    ResultRow(context.tr('หักค่าใช้จ่าย 50%', '50% expense deduction'), formatBaht(r.expenses)),
+                    ResultRow(context.tr('เงินได้สุทธิ', 'Taxable income'), formatBaht(r.taxableIncome)),
                     const Divider(),
-                    ResultRow('ภาษีที่ต้องเสียจริง', formatBaht(r.tax)),
-                    ResultRow('ถูกหัก ณ ที่จ่ายไปแล้ว', formatBaht(r.withheld)),
+                    ResultRow(context.tr('ภาษีที่ต้องเสียจริง', 'Actual tax due'), formatBaht(r.tax)),
+                    ResultRow(context.tr('ถูกหัก ณ ที่จ่ายไปแล้ว', 'Already withheld'), formatBaht(r.withheld)),
                   ],
                 ),
               ),
             ),
           ],
           const SizedBox(height: 16),
-          const InfoBox(
-            '💡 คิดเป็นเงินได้ประเภท 40(2) (ค่าจ้างทำงาน ค่าบริการ) ซึ่งหักค่าใช้จ่ายได้ 50% '
+          InfoBox(
+            context.tr('💡 คิดเป็นเงินได้ประเภท 40(2) (ค่าจ้างทำงาน ค่าบริการ) ซึ่งหักค่าใช้จ่ายได้ 50% '
             'รวมกับเงินเดือนไม่เกิน 100,000 บาท\n'
             'งานบางประเภทอาจเป็นเงินได้ 40(8) ที่หักค่าใช้จ่ายต่างออกไป\n'
             'ฟรีแลนซ์ยื่นแบบ ภ.ง.ด.90 และต้องเก็บหนังสือ 50 ทวิ จากผู้ว่าจ้างทุกงาน '
-            'ถ้าได้คืน สรรพากรจะโอนเข้าบัญชีพร้อมเพย์ที่ผูกเลขบัตรประชาชน',
+            'ถ้าได้คืน สรรพากรจะโอนเข้าบัญชีพร้อมเพย์ที่ผูกเลขบัตรประชาชน', '💡 Treated as 40(2) income (fees for work or services), which allows a 50% expense deduction, capped at 100,000 baht together with salary.\nSome work may count as 40(8) income with different expense rules.\nFreelancers file PND 90 and need a 50 Tawi from every client. Refunds go to the PromptPay account linked to your ID number.'),
           ),
         ],
       ),

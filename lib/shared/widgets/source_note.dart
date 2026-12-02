@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/i18n/app_language.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/data_sources.dart';
@@ -25,7 +26,7 @@ class SourceNote extends StatelessWidget {
 
     if (!opened && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('เปิดลิงก์ไม่ได้: ${source.url}')),
+        SnackBar(content: Text(context.tr('เปิดลิงก์ไม่ได้: ${source.url}', 'Could not open link: ${source.url}'))),
       );
     }
   }
@@ -49,8 +50,11 @@ class SourceNote extends StatelessWidget {
         children: [
           Icon(Icons.verified_outlined, size: 16, color: muted),
           Text(
-            '${label ?? 'ข้อมูลปีภาษี ${ThaiRates.taxYearBE}'}'
-            ' · ตรวจล่าสุด ${ThaiRates.lastReviewed} · ที่มา:',
+            context.isEnglish
+                ? '${label ?? 'Tax year ${ThaiRates.taxYearBE - 543} data'}'
+                    ' · Last checked ${ThaiRates.lastReviewedEn} · Source:'
+                : '${label ?? 'ข้อมูลปีภาษี ${ThaiRates.taxYearBE}'}'
+                    ' · ตรวจล่าสุด ${ThaiRates.lastReviewed} · ที่มา:',
             style: TextStyle(fontSize: 12, color: muted),
           ),
           for (final source in sources)
@@ -64,7 +68,11 @@ class SourceNote extends StatelessWidget {
                 ),
               ),
               onPressed: () => _open(context, source),
-              child: Text(source.name),
+              child: Text(
+                context.isEnglish && source.nameEn.isNotEmpty
+                    ? source.nameEn
+                    : source.name,
+              ),
             ),
         ],
       ),

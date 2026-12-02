@@ -16,9 +16,11 @@ Most new graduates in Thailand start their first job without knowing how income 
 
 ## 📸 Screenshots
 
-<!-- เพิ่มรูปไว้ในโฟลเดอร์ docs/screenshots แล้วแก้ชื่อไฟล์ด้านล่าง -->
-| Dashboard | Salary | Tax | Checklist |
+| Home | Checklist | Resume builder | Net salary |
 |---|---|---|---|
+| <img src="docs/screenshots/home.png" width="200"> | <img src="docs/screenshots/checklist.png" width="200"> | <img src="docs/screenshots/resume.png" width="200"> | <img src="docs/screenshots/salary.png" width="200"> |
+
+---|---|---|---|
 | ![](docs/screenshots/dashboard.png) | ![](docs/screenshots/salary.png) | ![](docs/screenshots/tax.png) | ![](docs/screenshots/checklist.png) |
 
 ---

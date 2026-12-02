@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
+import '../../../core/i18n/app_language.dart';
 
 import '../domain/labor_law_data.dart';
 import 'labor_law_page.dart';
@@ -18,7 +20,8 @@ class LaborSituationPage extends StatelessWidget {
         title: Text(situation.title),
         centerTitle: true,
       ),
-      body: ListView(
+      body: ThaiContentNotice(
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
@@ -34,8 +37,8 @@ class LaborSituationPage extends StatelessWidget {
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 24),
-          const Text(
-            '⚖️ กฎหมายว่ายังไง',
+          Text(
+            context.tr('⚖️ กฎหมายว่ายังไง', '⚖️ What the law says'),
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -67,8 +70,8 @@ class LaborSituationPage extends StatelessWidget {
               ),
             ),
           const SizedBox(height: 16),
-          const Text(
-            '✅ ควรทำอะไรต่อ',
+          Text(
+            context.tr('✅ ควรทำอะไรต่อ', '✅ What to do next'),
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -106,6 +109,7 @@ class LaborSituationPage extends StatelessWidget {
             ),
           const LaborDisclaimer(),
         ],
+      ),
       ),
     );
   }

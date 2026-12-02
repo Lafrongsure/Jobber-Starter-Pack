@@ -1,31 +1,124 @@
-00:00 +0: loading /Users/cream/Desktop/My app/firstpay/test/widget_flows_test.dart
-00:00 +0: กดปุ่ม EN บนหน้าหลัก เมนูเปลี่ยนเป็นภาษาอังกฤษ และจำไว้
-══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
-The following TestFailure was thrown running a test:
-Expected: at least one matching candidate
-  Actual: _TextWidgetFinder:<Found 0 widgets with text "Job hunting": []>
-   Which: means none were found but some were expected
-
-When the exception was thrown, this was the stack:
-#4      main.<anonymous closure> (file:///Users/cream/Desktop/My%20app/firstpay/test/widget_flows_test.dart:145:5)
-<asynchronous suspension>
-#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
-<asynchronous suspension>
-#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
-<asynchronous suspension>
-<asynchronous suspension>
-(elided one frame from package:stack_trace)
-
-This was caught by the test expectation on the following line:
-  file:///Users/cream/Desktop/My%20app/firstpay/test/widget_flows_test.dart line 145
-The test description was:
-  กดปุ่ม EN บนหน้าหลัก เมนูเปลี่ยนเป็นภาษาอังกฤษ และจำไว้
-════════════════════════════════════════════════════════════════════════════════════════════════════
-00:00 +0 -1: กดปุ่ม EN บนหน้าหลัก เมนูเปลี่ยนเป็นภาษาอังกฤษ และจำไว้ [E]
-  Test failed. See exception logs above.
-  The test description was: กดปุ่ม EN บนหน้าหลัก เมนูเปลี่ยนเป็นภาษาอังกฤษ และจำไว้
-  
-00:00 +0 -1: Some tests failed.
-
-Failing tests:
-  /Users/cream/Desktop/My app/firstpay/test/widget_flows_test.dart: กดปุ่ม EN บนหน้าหลัก เมนูเปลี่ยนเป็นภาษาอังกฤษ และจำไว้
+00:00 +0: loading /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart
+00:00 +0: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: SocialSecurityCalculator ใช้เพดาน 15,000 ก่อนปี 2026
+00:00 +1: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: SocialSecurityCalculator ใช้เพดาน 17,500 ในปี 2026–2028
+00:00 +2: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: SocialSecurityCalculator ใช้เพดาน 23,000 ตั้งแต่ปี 2032
+00:00 +3: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: SocialSecurityCalculator ค่าจ้างต่ำกว่า 1,650 ใช้ฐานขั้นต่ำ
+00:00 +4: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: TaxCalculator เงินเดือน 30,000 หักค่าใช้จ่าย ลดหย่อนส่วนตัว และประกันสังคม
+00:00 +5: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: TaxCalculator เงินได้สุทธิไม่เกิน 150,000 ไม่เสียภาษี
+00:00 +6: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: SeveranceCalculator อายุงานไม่ถึง 120 วัน ไม่ได้ค่าชดเชย
+00:00 +7: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: SeveranceCalculator อายุงาน 2 ปี ได้ 90 วัน
+00:00 +8: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: SeveranceCalculator อายุงาน 20 ปีขึ้นไป ได้ 400 วัน
+00:00 +9: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: TaxDeductionPlanner ซื้อ RMF 20,000 ที่รายได้ 360,000 ประหยัดภาษี 1,000
+00:00 +10: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: TaxDeductionPlanner ประกันสุขภาพรวมกับประกันชีวิตไม่เกิน 100,000
+00:00 +11: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: TaxDeductionPlanner PVD + RMF รวมกันไม่เกิน 500,000
+00:00 +12: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: TaxDeductionPlanner รายได้ไม่ถึงเกณฑ์ ไม่ต้องเสียภาษี
+00:00 +13: /Users/cream/Desktop/My app/firstpay/test/calculators_test.dart: TaxCalculator.marginalRate ขั้นภาษีตามเงินได้สุทธิ
+00:00 +14: /Users/cream/Desktop/My app/firstpay/test/tools_test.dart: OT: เงินเดือน 30,000 → ชั่วโมงละ 125 บาท
+00:00 +15: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: แยก skills, contact และ bullet ได้ถูกต้อง
+00:00 +16: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: แยก skills, contact และ bullet ได้ถูกต้อง
+00:00 +17: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: แยก skills, contact และ bullet ได้ถูกต้อง
+00:00 +18: /Users/cream/Desktop/My app/firstpay/test/tools_test.dart: ค่าครองชีพ: ค่าห้องเกิน 30% และเงินเก็บน้อยเกินไป
+00:00 +19: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: ตรวจเจอภาษาไทยในเรซูเม่
+00:00 +20: /Users/cream/Desktop/My app/firstpay/test/tools_test.dart: formatNumber ใส่คอมมา
+00:00 +21: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: แปลงเป็น JSON แล้วกลับมาได้ค่าเดิม
+00:00 +22: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: สร้าง PDF ได้ทั้ง 2 แบบ
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:00 +23: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: สร้าง PDF ได้ทั้ง 2 แบบ
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:00 +24: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: สร้าง PDF ได้ทั้ง 2 แบบ
+00:00 +25: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: สร้าง PDF ได้ทั้ง 2 แบบ
+00:00 +26: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: สร้าง PDF ได้ทั้ง 2 แบบ
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:00 +27: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:00 +27: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: เรซูเม่ตัวอย่างครบทุกส่วน เป็นภาษาอังกฤษ และสร้าง PDF ได้
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:00 +28: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:00 +28: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: ทุกแบบและทุกสีสร้าง PDF ได้ และจำสีที่เลือกไว้
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:00 +29: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:00 +30: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:00 +30: /Users/cream/Desktop/My app/firstpay/test/resume_test.dart: ใส่รูปแล้วสร้าง PDF ได้ทุกแบบ และจำรูปไว้
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica-Bold has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+Helvetica has no Unicode support see https://github.com/DavBfr/dart_pdf/wiki/Fonts-Management
+00:00 +31: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:01 +32: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:01 +33: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:01 +34: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:01 +35: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:01 +36: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:01 +37: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +38: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +39: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +40: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +41: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +42: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +43: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +44: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +45: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +46: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +47: /Users/cream/Desktop/My app/firstpay/test/calendar_onboarding_test.dart: หน้าแนะนำครั้งแรก กรอกข้อมูลแล้วบันทึกโปรไฟล์ และจำว่าดูแล้ว
+00:02 +48: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +49: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +50: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +51: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +52: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +53: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +54: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +55: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +56: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +57: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:02 +58: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:03 +59: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:03 +60: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:03 +61: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:03 +62: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:03 +63: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:03 +64: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:03 +65: /Users/cream/Desktop/My app/firstpay/test/widget_test.dart: Jobber Starter Pack app loads
+00:03 +66: /Users/cream/Desktop/My app/firstpay/test/widget_flows_test.dart: จอคอมกว้าง เนื้อหาไม่ยืดเกิน 720 และอยู่ตรงกลาง
+00:03 +67: /Users/cream/Desktop/My app/firstpay/test/widget_flows_test.dart: จอมือถือ ใช้ความกว้างเต็มจอเหมือนเดิม
+00:03 +68: /Users/cream/Desktop/My app/firstpay/test/widget_flows_test.dart: กดปุ่ม EN บนหน้าหลัก เมนูเปลี่ยนเป็นภาษาอังกฤษ และจำไว้
+00:03 +69: All tests passed!

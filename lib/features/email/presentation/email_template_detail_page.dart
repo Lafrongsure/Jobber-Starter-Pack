@@ -51,7 +51,7 @@ class _EmailTemplateDetailPageState
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('คัดลอก$labelแล้ว ✅'),
+        content: Text(context.tr('คัดลอก$labelแล้ว ✅', 'Copied $label ✅')),
       ),
     );
   }
@@ -78,10 +78,10 @@ class _EmailTemplateDetailPageState
         padding: const EdgeInsets.all(16),
         children: [
           SegmentedButton<bool>(
-            segments: const [
+            segments: [
               ButtonSegment(
                 value: false,
-                label: Text('ภาษาไทย'),
+                label: Text(context.tr('ภาษาไทย', 'Thai')),
               ),
               ButtonSegment(
                 value: true,
@@ -96,8 +96,8 @@ class _EmailTemplateDetailPageState
             },
           ),
           const SizedBox(height: 24),
-          const Text(
-            'กรอกข้อมูล',
+          Text(
+            context.tr('กรอกข้อมูล', 'Fill in the details'),
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -105,7 +105,7 @@ class _EmailTemplateDetailPageState
           ),
           const SizedBox(height: 4),
           Text(
-            'ช่องที่ไม่กรอกจะแสดงเป็น [ชื่อช่อง] ในอีเมล',
+            context.tr('ช่องที่ไม่กรอกจะแสดงเป็น [ชื่อช่อง] ในอีเมล', 'Blank fields show as [field name] in the email'),
             style: TextStyle(
               color: Colors.grey.shade600,
             ),
@@ -127,9 +127,9 @@ class _EmailTemplateDetailPageState
           const SizedBox(height: 12),
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'ตัวอย่างอีเมล',
+                  context.tr('ตัวอย่างอีเมล', 'Email preview'),
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -137,9 +137,9 @@ class _EmailTemplateDetailPageState
                 ),
               ),
               TextButton.icon(
-                onPressed: () => _copy(filled.subject, 'หัวเรื่อง'),
+                onPressed: () => _copy(filled.subject, context.tr('หัวเรื่อง', 'Subject')),
                 icon: const Icon(Icons.copy, size: 18),
-                label: const Text('หัวเรื่อง'),
+                label: Text(context.tr('หัวเรื่อง', 'Subject')),
               ),
             ],
           ),
@@ -151,7 +151,7 @@ class _EmailTemplateDetailPageState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    isEnglish ? 'Subject:' : 'หัวเรื่อง:',
+                    isEnglish ? 'Subject:' : context.tr('หัวเรื่อง:', 'Subject:'),
                     style: TextStyle(
                       color: Colors.grey.shade600,
                       fontSize: 13,
@@ -177,7 +177,7 @@ class _EmailTemplateDetailPageState
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
-              onPressed: () => _copy(filled.body, 'เนื้อหาอีเมล'),
+              onPressed: () => _copy(filled.body, context.tr('เนื้อหาอีเมล', 'Email body')),
               icon: const Icon(Icons.copy),
               label: Text(context.tr('คัดลอกเนื้อหาอีเมล', 'Copy email body')),
             ),
@@ -194,8 +194,8 @@ class _EmailTemplateDetailPageState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    '💡 เคล็ดลับ',
+                  Text(
+                    context.tr('💡 เคล็ดลับ', '💡 Tips'),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

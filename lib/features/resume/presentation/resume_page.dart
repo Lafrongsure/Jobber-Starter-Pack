@@ -441,17 +441,17 @@ class _ResumePageState extends State<ResumePage> {
     if (!mounted || !showMessage) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('บันทึกเรซูเม่แล้ว ✅')),
+      SnackBar(content: Text(context.tr('บันทึกเรซูเม่แล้ว ✅', 'Resume saved ✅'))),
     );
   }
 
   /// ตรวจก่อนสร้าง PDF คืนค่า null ถ้าพร้อม
   String? _validate(ResumeData resume) {
     if (resume.fullName.isEmpty) {
-      return 'กรุณากรอกชื่อ-นามสกุล (ภาษาอังกฤษ) ก่อนค่ะ';
+      return context.tr('กรุณากรอกชื่อ-นามสกุล (ภาษาอังกฤษ) ก่อน', 'Please enter your full name (in English) first');
     }
     if (resume.hasNonLatinText) {
-      return 'เรซูเม่นี้รองรับเฉพาะภาษาอังกฤษ กรุณาแก้ช่องที่มีภาษาไทยก่อนค่ะ';
+      return context.tr('เรซูเม่นี้รองรับเฉพาะภาษาอังกฤษ กรุณาแก้ช่องที่มีภาษาไทยก่อน', 'This resume supports English only. Please remove Thai text first.');
     }
     return null;
   }
@@ -495,7 +495,7 @@ class _ResumePageState extends State<ResumePage> {
       debugPrint('Resume PDF error: $error');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('สร้าง PDF ไม่สำเร็จ ลองใหม่อีกครั้งค่ะ')),
+          SnackBar(content: Text(context.tr('สร้าง PDF ไม่สำเร็จ ลองใหม่อีกครั้ง', 'Could not create the PDF. Please try again.'))),
         );
       }
     } finally {
@@ -516,7 +516,7 @@ class _ResumePageState extends State<ResumePage> {
             label: Text(context.tr('ตัวอย่าง', 'Samples')),
           ),
           IconButton(
-            tooltip: 'บันทึก',
+            tooltip: context.tr('บันทึก', 'Save'),
             onPressed: () => save(),
             icon: const Icon(Icons.save_outlined),
           ),
@@ -526,8 +526,8 @@ class _ResumePageState extends State<ResumePage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'กรอกเป็นภาษาอังกฤษ บริษัทส่วนใหญ่รับเรซูเม่ภาษาอังกฤษ '
-            'ข้อมูลบันทึกไว้ในเครื่อง กลับมาแก้ได้ตลอด',
+            context.tr('กรอกเป็นภาษาอังกฤษ บริษัทส่วนใหญ่รับเรซูเม่ภาษาอังกฤษ '
+            'ข้อมูลบันทึกไว้ในเครื่อง กลับมาแก้ได้ตลอด', 'Write in English, as most companies expect an English resume. It is saved on this device, so you can come back and edit it anytime.'),
             style: TextStyle(color: Colors.grey.shade600),
           ),
           const SizedBox(height: 8),
@@ -572,8 +572,8 @@ class _ResumePageState extends State<ResumePage> {
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'เลือกแบบ',
+          Text(
+            context.tr('เลือกแบบ', 'Choose a layout'),
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
@@ -773,7 +773,7 @@ class _ResumePageState extends State<ResumePage> {
                         setState(() => forms.removeAt(i).dispose());
                       },
                       icon: const Icon(Icons.delete_outline),
-                      label: const Text('ลบ'),
+                      label: Text(context.tr('ลบ', 'Remove')),
                     ),
                   ),
               ],
@@ -783,7 +783,7 @@ class _ResumePageState extends State<ResumePage> {
       TextButton.icon(
         onPressed: () => setState(() => forms.add(_EntryForm())),
         icon: const Icon(Icons.add),
-        label: const Text('เพิ่ม'),
+        label: Text(context.tr('เพิ่ม', 'Add')),
       ),
     ];
   }

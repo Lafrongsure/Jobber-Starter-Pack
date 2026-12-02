@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 
@@ -21,7 +22,7 @@ class _InterviewPageState extends State<InterviewPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.tr('คำถามสัมภาษณ์งาน', 'Interview questions')),
+        title: Text(context.tr('คำถามสัมภาษณ์', 'Interview questions')),
         centerTitle: true,
         actions: [
           TextButton(
@@ -30,11 +31,12 @@ class _InterviewPageState extends State<InterviewPage> {
           ),
         ],
       ),
-      body: ListView(
+      body: ThaiContentNotice(
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'เลือกสายงาน 🎤',
+          Text(
+            context.tr('เลือกสายงาน 🎤', 'Choose your field 🎤'),
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -89,6 +91,7 @@ class _InterviewPageState extends State<InterviewPage> {
               ),
             ),
         ],
+      ),
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
@@ -28,13 +29,15 @@ class LaborLawPage extends StatelessWidget {
             ],
           ),
         ),
-        body: const TabBarView(
+        body: ThaiContentNotice(
+        child: const TabBarView(
           children: [
             _SituationsTab(),
             _RightsTab(),
             _SeveranceTab(),
           ],
         ),
+      ),
       ),
     );
   }
@@ -243,7 +246,7 @@ class _SeveranceTabState extends State<_SeveranceTab> {
     if (salary <= 0 || (years <= 0 && months <= 0)) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('กรุณากรอกเงินเดือนและอายุงานก่อนค่ะ'),
+          content: Text('กรุณากรอกเงินเดือนและอายุงานก่อน'),
         ),
       );
       return;

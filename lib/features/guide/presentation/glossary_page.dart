@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../domain/guide_data.dart';
@@ -22,13 +23,14 @@ class _GlossaryPageState extends State<GlossaryPage> {
         title: Text(context.tr('ศัพท์ที่ทำงาน', 'Workplace glossary')),
         centerTitle: true,
       ),
-      body: ListView(
+      body: ThaiContentNotice(
+        child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
             onChanged: (value) => setState(() => query = value),
-            decoration: const InputDecoration(
-              hintText: 'ค้นหา เช่น KPI, 50 ทวิ, ทดลองงาน',
+            decoration: InputDecoration(
+              hintText: context.tr('ค้นหา เช่น KPI, 50 ทวิ, ทดลองงาน', 'Search e.g. KPI, 50 Tawi, probation'),
               prefixIcon: Icon(Icons.search),
               border: OutlineInputBorder(),
             ),
@@ -39,7 +41,7 @@ class _GlossaryPageState extends State<GlossaryPage> {
               padding: const EdgeInsets.only(top: 24),
               child: Center(
                 child: Text(
-                  'ไม่พบคำนี้',
+                  context.tr('ไม่พบคำนี้', 'No matching term'),
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
               ),
@@ -66,6 +68,7 @@ class _GlossaryPageState extends State<GlossaryPage> {
               ),
             ),
         ],
+      ),
       ),
     );
   }
