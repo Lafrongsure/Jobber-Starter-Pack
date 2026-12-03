@@ -25,16 +25,36 @@ enum AppPalette {
       );
 }
 
+/// สีพื้นหลังอ่อนๆ อมสีที่เลือกเอง (ใช้กับสีจากวงล้อ)
+Color backgroundFor(Color seed) =>
+    Color.alphaBlend(seed.withValues(alpha: 0.06), Colors.white);
+
+/// สีจากวงล้อ: เลือกได้ทุกเฉด ความสดและความสว่างคงที่ ให้อ่านง่ายเสมอ
+Color colorFromHue(double hue) =>
+    HSVColor.fromAHSV(1, hue % 360, 0.62, 0.82).toColor();
+
+/// ธีมจากชุดสีที่ตั้งไว้
+ThemeData buildAppTheme(AppPalette palette, Brightness brightness) =>
+    buildAppThemeFromSeed(
+      Color(palette.seed),
+      Color(palette.background),
+      brightness,
+    );
+
 /// ธีมทั้งแอป: ฟอนต์ไทยมีหัวสำหรับเนื้อหา Mitr สำหรับหัวข้อ การ์ดมุมมน
-ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
+ThemeData buildAppThemeFromSeed(
+  Color seed,
+  Color background,
+  Brightness brightness,
+) {
   final isLight = brightness == Brightness.light;
 
   var scheme = ColorScheme.fromSeed(
-    seedColor: Color(palette.seed),
+    seedColor: seed,
     brightness: brightness,
   );
   if (isLight) {
-    scheme = scheme.copyWith(surface: Color(palette.background));
+    scheme = scheme.copyWith(surface: background);
   }
 
   final base = ThemeData(

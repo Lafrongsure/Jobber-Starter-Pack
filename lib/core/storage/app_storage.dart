@@ -20,6 +20,10 @@ class AppStorage {
   static const _languageKey = 'language';
   static const _onboardingKey = 'onboarding_done';
   static const _paletteKey = 'color_palette';
+  static const _customColorKey = 'custom_color';
+
+  /// สีที่หมุนเลือกเองจากวงล้อ (ARGB) null = ใช้ชุดสี [palette]
+  static final ValueNotifier<int?> customColor = ValueNotifier<int?>(null);
 
   /// ชุดสีของแอปที่ผู้ใช้เลือก
   static final ValueNotifier<AppPalette> palette =
@@ -78,6 +82,7 @@ class AppStorage {
       installTipDismissed.value = prefs.getBool(_installTipKey) ?? false;
 
       palette.value = AppPalette.fromName(prefs.getString(_paletteKey));
+      customColor.value = prefs.getInt(_customColorKey);
 
       // คนที่เคยกรอกโปรไฟล์แล้ว (ใช้แอปก่อนมีหน้าแนะนำ) ไม่ต้องเห็นอีก
       onboardingDone.value =
@@ -153,11 +158,22 @@ class AppStorage {
     await prefs.setBool(_onboardingKey, true);
   }
 
+  /// เลือกชุดสีแนะนำ (ยกเลิกสีที่หมุนเลือกเอง)
   static Future<void> savePalette(AppPalette value) async {
     palette.value = value;
+    customColor.value = null;
 
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_paletteKey, value.name);
+    await prefs.remove(_customColorKey);
+  }
+
+  /// บันทึกสีจากวงล้อ (ระหว่างลากให้ตั้ง [customColor].value ตรงๆ แล้วเรียกนี้ตอนปล่อยนิ้ว)
+  static Future<void> saveCustomColor(int argb) async {
+    customColor.value = argb;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_customColorKey, argb);
   }
 
   static Future<void> saveThemeMode(ThemeMode mode) async {
@@ -207,6 +223,7 @@ class AppStorage {
       'resume': resume?.toJson(),
       'theme': themeMode.value.name,
       'palette': palette.value.name,
+      'customColor': customColor.value,
       'language': language.value.name,
       'inputs': savedInputs,
     });
@@ -242,7 +259,8 @@ class AppStorage {
       (mode) => mode.name == data['theme'],
       orElse: () => ThemeMode.system,
     );
-    final newPalette = AppPalette.fromName(data['palette'] as String?);
+    final newPalette = AppPalette.fromName(
+        data['palette'] is String ? data['palette'] as String : null);
     final newLanguage = AppLanguage.values.firstWhere(
       (lang) => lang.name == data['language'],
       orElse: () => AppLanguage.th,
@@ -280,6 +298,9 @@ class AppStorage {
 
     await saveThemeMode(newTheme);
     await savePalette(newPalette);
+    if (data['customColor'] is int) {
+      await saveCustomColor(data['customColor'] as int);
+    }
     await saveLanguage(newLanguage);
 
     savedInputs = newInputs;

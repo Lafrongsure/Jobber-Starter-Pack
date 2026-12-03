@@ -44,20 +44,31 @@ class JobberStarterPackApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: Listenable.merge([AppStorage.themeMode, AppStorage.palette]),
-      builder: (context, _) =>
-          _buildApp(AppStorage.themeMode.value, AppStorage.palette.value),
+      listenable: Listenable.merge([
+        AppStorage.themeMode,
+        AppStorage.palette,
+        AppStorage.customColor,
+      ]),
+      builder: (context, _) => _buildApp(AppStorage.themeMode.value),
     );
   }
 
-  Widget _buildApp(ThemeMode themeMode, AppPalette palette) {
+  static ThemeData _theme(Brightness brightness) {
+    final custom = AppStorage.customColor.value;
+    if (custom == null) return buildAppTheme(AppStorage.palette.value, brightness);
+
+    final seed = Color(custom);
+    return buildAppThemeFromSeed(seed, backgroundFor(seed), brightness);
+  }
+
+  Widget _buildApp(ThemeMode themeMode) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
       title: 'Jobber Starter Pack',
 
-      theme: buildAppTheme(palette, Brightness.light),
-      darkTheme: buildAppTheme(palette, Brightness.dark),
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
       themeMode: themeMode,
 
       // จอกว้าง (คอม/แท็บเล็ต): จำกัดความกว้างเนื้อหาไว้ตรงกลาง อ่านง่ายขึ้น
