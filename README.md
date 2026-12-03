@@ -77,7 +77,7 @@ Calculators are connected (salary → tax → deductions), remember your last in
 - **Storage:** shared_preferences (on-device)
 - **PDF:** pdf, printing
 - **Fonts:** [IBM Plex Sans Thai Looped](https://fonts.google.com/specimen/IBM+Plex+Sans+Thai+Looped) for body text and [Mitr](https://fonts.google.com/specimen/Mitr) for headings (SIL Open Font License)
-- **Themes:** a color wheel to pick any hue, plus 5 suggested palettes (peach, mint, lavender, sky, classic indigo), chosen on first launch or in Profile, with light/dark mode
+- **Themes:** a full color wheel with a brightness slider (any color, including white, grey and black), plus 7 suggested palettes (peach, mint, lavender, sky, classic indigo, grey, black), chosen on first launch or in Profile, with light/dark mode
 - **Theme:** Material 3 with light / dark mode
 - **Platforms:** Android, iOS, Web, macOS, Windows, Linux
 

@@ -6,7 +6,9 @@ enum AppPalette {
   mint('มิ้นต์', 'Mint', 0xFF3E9C74, 0xFFF3FAF6),
   lavender('ลาเวนเดอร์', 'Lavender', 0xFF7B68C8, 0xFFF8F6FD),
   sky('ฟ้า', 'Sky', 0xFF3B8BD9, 0xFFF3F8FD),
-  indigo('น้ำเงินคลาสสิก', 'Classic indigo', 0xFF3F51B5, 0xFFF7F7FC);
+  indigo('น้ำเงินคลาสสิก', 'Classic indigo', 0xFF3F51B5, 0xFFF7F7FC),
+  grey('เทา', 'Grey', 0xFF6E6E6E, 0xFFF6F6F6),
+  black('ดำ', 'Black', 0xFF1C1C1C, 0xFFF7F7F7);
 
   final String label;
   final String labelEn;

@@ -35,7 +35,7 @@ class PalettePicker extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              context.tr('ลากนิ้วหมุนรอบวงเพื่อเลือกสี', 'Drag around the wheel to pick a color'),
+              context.tr('แตะหรือลากบนจานสี กลางวงคือสีขาว เลื่อนแถบไปซ้ายจนสุดได้สีดำ', 'Tap or drag on the wheel. The center is white; slide left for black.'),
               style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -113,7 +113,8 @@ class _PresetDot extends StatelessWidget {
   }
 }
 
-/// วงล้อสี: ลากหรือแตะรอบวงเพื่อเลือกเฉดสี
+/// จานสีเต็มวง: มุม = เฉดสี, ระยะจากกลาง = ความสด (กลางวงคือสีขาว)
+/// แถบเลื่อนด้านล่าง = ความสว่าง (ซ้ายสุดคือสีดำ) เลือกได้ครบทุกสีรวมขาว เทา ดำ
 class ColorWheel extends StatelessWidget {
   final Color color;
   final ValueChanged<Color> onChanged;
@@ -125,97 +126,142 @@ class ColorWheel extends StatelessWidget {
     required this.color,
     required this.onChanged,
     required this.onChangeEnd,
-    this.size = 200,
+    this.size = 220,
   });
 
-  static const double _ring = 30;
+  HSVColor get _hsv => HSVColor.fromColor(color);
 
   Color _colorAt(Offset local) {
-    final center = Offset(size / 2, size / 2);
-    final delta = local - center;
+    final radius = size / 2;
+    final delta = local - Offset(radius, radius);
     final degrees = math.atan2(delta.dy, delta.dx) * 180 / math.pi;
-    return colorFromHue((degrees + 360) % 360);
+    final saturation = (delta.distance / radius).clamp(0.0, 1.0);
+    // ถ้าเดิมมืดสนิท ยกความสว่างขึ้นให้เห็นสีที่ลากไปเลือก
+    final value = _hsv.value < 0.2 ? 0.85 : _hsv.value;
+    return HSVColor.fromAHSV(1, (degrees + 360) % 360, saturation, value).toColor();
   }
 
   @override
   Widget build(BuildContext context) {
-    final hue = HSVColor.fromColor(color).hue;
+    final hsv = _hsv;
 
-    return Semantics(
-      label: context.tr('วงล้อเลือกสี', 'Color wheel'),
-      child: GestureDetector(
-        onTapDown: (d) => onChanged(_colorAt(d.localPosition)),
-        onTapUp: (d) => onChangeEnd(_colorAt(d.localPosition)),
-        onPanStart: (d) => onChanged(_colorAt(d.localPosition)),
-        onPanUpdate: (d) => onChanged(_colorAt(d.localPosition)),
-        onPanEnd: (_) => onChangeEnd(color),
-        child: SizedBox(
-          width: size,
-          height: size,
-          child: CustomPaint(
-            painter: _WheelPainter(hue: hue, color: color, ring: _ring),
-            child: Center(
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 120),
-                width: size - _ring * 2 - 36,
-                height: size - _ring * 2 - 36,
-                decoration: BoxDecoration(
-                  color: color,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: color.withValues(alpha: 0.35),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: const Icon(Icons.palette_outlined, color: Colors.white, size: 32),
-              ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          label: context.tr('จานสี', 'Color wheel'),
+          child: GestureDetector(
+            onTapDown: (d) => onChanged(_colorAt(d.localPosition)),
+            onTapUp: (d) => onChangeEnd(_colorAt(d.localPosition)),
+            onPanStart: (d) => onChanged(_colorAt(d.localPosition)),
+            onPanUpdate: (d) => onChanged(_colorAt(d.localPosition)),
+            onPanEnd: (_) => onChangeEnd(color),
+            child: SizedBox(
+              width: size,
+              height: size,
+              child: CustomPaint(painter: _WheelPainter(hsv: hsv)),
             ),
           ),
         ),
-      ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: size + 40,
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: color,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+                ),
+              ),
+              Expanded(
+                child: Slider(
+                  value: hsv.value,
+                  label: context.tr('ความสว่าง', 'Brightness'),
+                  semanticFormatterCallback: (v) =>
+                      '${context.tr('ความสว่าง', 'Brightness')} ${(v * 100).round()}%',
+                  onChanged: (v) => onChanged(hsv.withValue(v).toColor()),
+                  onChangeEnd: (v) => onChangeEnd(hsv.withValue(v).toColor()),
+                ),
+              ),
+              const Icon(Icons.light_mode_outlined, size: 20),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
 
 class _WheelPainter extends CustomPainter {
-  final double hue;
-  final Color color;
-  final double ring;
+  final HSVColor hsv;
 
-  _WheelPainter({required this.hue, required this.color, required this.ring});
+  _WheelPainter({required this.hsv});
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    final radius = size.width / 2 - ring / 2;
+    final radius = size.width / 2;
     final rect = Rect.fromCircle(center: center, radius: radius);
 
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = ring
-      ..shader = SweepGradient(
-        colors: [for (var h = 0; h <= 360; h += 30) colorFromHue(h.toDouble())],
-      ).createShader(rect);
-    canvas.drawCircle(center, radius, paint);
+    // เฉดสีรอบวง
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..shader = SweepGradient(
+          colors: [
+            for (var h = 0; h <= 360; h += 30)
+              HSVColor.fromAHSV(1, h.toDouble(), 1, 1).toColor(),
+          ],
+        ).createShader(rect),
+    );
+    // กลางวงเป็นสีขาว ค่อยๆ จางออกไปที่ขอบ
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [Colors.white, Colors.white.withValues(alpha: 0)],
+        ).createShader(rect),
+    );
+    // ความสว่าง: ยิ่งต่ำยิ่งมืด
+    if (hsv.value < 1) {
+      canvas.drawCircle(
+        center,
+        radius,
+        Paint()..color = Colors.black.withValues(alpha: 1 - hsv.value),
+      );
+    }
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = Colors.black12,
+    );
 
-    // ปุ่มจับบนวง ตรงเฉดสีที่เลือก
-    final angle = hue * math.pi / 180;
-    final knob = center + Offset(math.cos(angle), math.sin(angle)) * radius;
-    canvas.drawCircle(knob, ring / 2 + 3, Paint()..color = Colors.white);
-    canvas.drawCircle(knob, ring / 2 - 2, Paint()..color = color);
+    // จุดที่เลือก
+    final angle = hsv.hue * math.pi / 180;
+    final knob = center +
+        Offset(math.cos(angle), math.sin(angle)) * (hsv.saturation * radius);
+    final color = hsv.toColor();
+    canvas.drawCircle(knob, 15, Paint()..color = Colors.white);
+    canvas.drawCircle(knob, 11, Paint()..color = color);
     canvas.drawCircle(
       knob,
-      ring / 2 + 3,
+      15,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.5
-        ..color = Colors.black26,
+        ..color = Colors.black38,
     );
   }
 
   @override
-  bool shouldRepaint(_WheelPainter old) => old.hue != hue || old.color != color;
+  bool shouldRepaint(_WheelPainter old) => old.hsv != hsv;
 }

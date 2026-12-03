@@ -73,8 +73,11 @@ void main() {
       const MaterialApp(home: Scaffold(body: Center(child: PalettePicker()))),
     );
 
-    final wheel = find.byType(ColorWheel);
-    final center = tester.getCenter(wheel);
+    // ตัวจานสี (GestureDetector อันแรกใน ColorWheel) ไม่ใช่แถบความสว่าง
+    final disk = find
+        .descendant(of: find.byType(ColorWheel), matching: find.byType(GestureDetector))
+        .first;
+    final center = tester.getCenter(disk);
     // แตะขอบขวาของวง (เฉดแดง) แล้วลากลงไปขอบล่าง (เฉดเขียวเหลือง)
     final gesture = await tester.startGesture(center + const Offset(85, 0));
     await gesture.moveTo(center + const Offset(0, 85));
@@ -83,11 +86,31 @@ void main() {
 
     final picked = AppStorage.customColor.value;
     expect(picked, isNotNull);
-    expect(HSVColor.fromColor(Color(picked!)).hue, closeTo(90, 2));
+    final hsv = HSVColor.fromColor(Color(picked!));
+    expect(hsv.hue, closeTo(90, 2));
+    expect(hsv.saturation, closeTo(85 / 110, 0.05));
 
     await tester.tap(find.text('มิ้นต์'));
     await tester.pumpAndSettle();
     expect(AppStorage.customColor.value, isNull);
     expect(AppStorage.palette.value, AppPalette.mint);
+  });
+
+  testWidgets('เลื่อนแถบความสว่างไปซ้ายสุดได้สีดำ', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    AppStorage.customColor.value = null;
+    AppStorage.palette.value = AppPalette.peach;
+
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: Center(child: PalettePicker()))),
+    );
+
+    final slider = find.byType(Slider);
+    await tester.drag(slider, const Offset(-600, 0));
+    await tester.pumpAndSettle();
+
+    final picked = AppStorage.customColor.value;
+    expect(picked, isNotNull);
+    expect(HSVColor.fromColor(Color(picked!)).value, lessThan(0.02));
   });
 }
