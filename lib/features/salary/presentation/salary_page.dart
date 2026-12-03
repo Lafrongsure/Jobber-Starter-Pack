@@ -392,7 +392,7 @@ SizedBox(
               const EdgeInsets.all(16),
 
           decoration: BoxDecoration(
-            color: Colors.indigo
+            color: Theme.of(context).colorScheme.primary
                 .withValues(alpha: 0.08),
 
             borderRadius:

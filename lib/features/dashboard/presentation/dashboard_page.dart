@@ -172,13 +172,13 @@ class _CategoryCard extends StatelessWidget {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  color: category.color.withValues(alpha: 0.12),
+                  color: Theme.of(context).colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Icon(
                   category.icon,
                   size: 28,
-                  color: category.color,
+                  color: Theme.of(context).colorScheme.primary,
                 ),
               ),
               const SizedBox(height: 10),
@@ -267,7 +267,7 @@ class _WelcomeCard extends StatelessWidget {
         if (profile != null) return const SizedBox.shrink();
 
         return Card(
-          color: Color.alphaBlend(Colors.indigo.withValues(alpha: 0.08), Theme.of(context).colorScheme.surface),
+          color: Theme.of(context).colorScheme.primaryContainer,
           margin: const EdgeInsets.only(bottom: 12),
           child: Padding(
             padding: const EdgeInsets.all(20),

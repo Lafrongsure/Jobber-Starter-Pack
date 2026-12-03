@@ -154,7 +154,7 @@ class _OtPageState extends State<OtPage> {
                       context.tr('ควรได้เพิ่มรวม', 'Extra pay due'),
                       formatBaht(r.total),
                       bold: true,
-                      color: Colors.indigo,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ],
                 ),

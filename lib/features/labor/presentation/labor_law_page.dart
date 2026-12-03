@@ -54,7 +54,7 @@ class LaborDisclaimer extends StatelessWidget {
       margin: const EdgeInsets.only(top: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.indigo.withValues(alpha: 0.08),
+        color: Theme.of(context).colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
@@ -206,7 +206,7 @@ class _RightsTab extends StatelessWidget {
                           right.section,
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.indigo.shade400,
+                            color: Theme.of(context).colorScheme.primary,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -356,10 +356,10 @@ class _SeveranceTabState extends State<_SeveranceTab> {
                   const SizedBox(height: 8),
                   Text(
                     formatBaht(amount!),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
-                      color: Colors.indigo,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
                   ),
                   if (days == 0) ...[

@@ -108,10 +108,10 @@ class _EmailTemplatesPageState
                 ),
                 leading: CircleAvatar(
                   backgroundColor:
-                      Colors.indigo.withValues(alpha: 0.1),
+                      Theme.of(context).colorScheme.primaryContainer,
                   child: Icon(
                     _iconFor(template.category),
-                    color: Colors.indigo,
+                    color: Theme.of(context).colorScheme.primary,
                   ),
                 ),
                 title: Text(

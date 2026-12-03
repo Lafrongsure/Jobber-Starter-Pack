@@ -29,7 +29,7 @@ enum AppPalette {
 
 /// สีพื้นหลังอ่อนๆ อมสีที่เลือกเอง (ใช้กับสีจากวงล้อ)
 Color backgroundFor(Color seed) =>
-    Color.alphaBlend(seed.withValues(alpha: 0.06), Colors.white);
+    Color.alphaBlend(seed.withValues(alpha: 0.08), Colors.white);
 
 /// สีจากวงล้อ: เลือกได้ทุกเฉด ความสดและความสว่างคงที่ ให้อ่านง่ายเสมอ
 Color colorFromHue(double hue) =>
@@ -51,9 +51,11 @@ ThemeData buildAppThemeFromSeed(
 ) {
   final isLight = brightness == Brightness.light;
 
+  // fidelity: สีหลักใกล้สีที่เลือกจริงๆ (ค่าเริ่มต้นของ Flutter จะลดความสดลงจนสีต่างๆ ดูคล้ายกัน)
   var scheme = ColorScheme.fromSeed(
     seedColor: seed,
     brightness: brightness,
+    dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
   );
   if (isLight) {
     scheme = scheme.copyWith(surface: background);
@@ -80,10 +82,14 @@ ThemeData buildAppThemeFromSeed(
       headlineSmall: heading(text.headlineSmall),
       titleLarge: heading(text.titleLarge),
     ),
+    // แถบหัวข้อใช้สีตามที่ผู้ใช้เลือก ให้เห็นชัดว่าเปลี่ยนสีแล้ว
     appBarTheme: AppBarTheme(
-      backgroundColor: scheme.surface,
+      backgroundColor: isLight ? scheme.primaryContainer : scheme.surfaceContainer,
+      foregroundColor: isLight ? scheme.onPrimaryContainer : scheme.onSurface,
       surfaceTintColor: Colors.transparent,
-      titleTextStyle: heading(text.titleLarge)?.copyWith(color: scheme.onSurface),
+      titleTextStyle: heading(text.titleLarge)?.copyWith(
+        color: isLight ? scheme.onPrimaryContainer : scheme.onSurface,
+      ),
     ),
     cardTheme: CardThemeData(
       elevation: 0,

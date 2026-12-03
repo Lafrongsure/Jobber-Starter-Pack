@@ -396,7 +396,7 @@ class _TaxPageState
 
           decoration:
               BoxDecoration(
-            color: Colors.indigo
+            color: Theme.of(context).colorScheme.primary
                 .withValues(
               alpha: 0.08,
             ),

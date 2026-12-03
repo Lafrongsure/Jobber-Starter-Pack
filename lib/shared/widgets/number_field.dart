@@ -73,12 +73,13 @@ class ResultRow extends StatelessWidget {
 /// กล่องข้อความหมายเหตุ/เคล็ดลับ
 class InfoBox extends StatelessWidget {
   final String text;
-  final Color color;
+  /// สีพื้น (ไม่ใส่ = สีอ่อนของธีมที่ผู้ใช้เลือก)
+  final Color? color;
 
   const InfoBox(
     this.text, {
     super.key,
-    this.color = Colors.indigo,
+    this.color,
   });
 
   @override
@@ -87,7 +88,8 @@ class InfoBox extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
+        color: color?.withValues(alpha: 0.08) ??
+            Theme.of(context).colorScheme.secondaryContainer.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Text(text, style: const TextStyle(height: 1.5)),

@@ -81,7 +81,7 @@ class ChecklistPage extends StatelessWidget {
           if (profile == null) ...[
             const SizedBox(height: 12),
             Card(
-              color: Color.alphaBlend(Colors.amber.withValues(alpha: 0.15), Theme.of(context).colorScheme.surface),
+              color: Theme.of(context).colorScheme.secondaryContainer,
               child: ListTile(
                 leading: const Icon(Icons.tune),
                 title: Text(context.tr('ตั้งค่าโปรไฟล์ก่อน', 'Set up your profile first')),
@@ -186,7 +186,7 @@ class _ProgressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Color.alphaBlend(Colors.indigo.withValues(alpha: 0.08), Theme.of(context).colorScheme.surface),
+      color: Theme.of(context).colorScheme.primaryContainer,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(

@@ -57,7 +57,7 @@ class LaborSituationPage extends StatelessWidget {
                       law.section,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: Colors.indigo.shade400,
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -87,13 +87,13 @@ class LaborSituationPage extends StatelessWidget {
                   CircleAvatar(
                     radius: 13,
                     backgroundColor:
-                        Colors.indigo.withValues(alpha: 0.12),
+                        Theme.of(context).colorScheme.primaryContainer,
                     child: Text(
                       '${i + 1}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
-                        color: Colors.indigo,
+                        color: Theme.of(context).colorScheme.primary,
                       ),
                     ),
                   ),
