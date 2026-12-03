@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/profile/domain/user_profile.dart';
 import '../i18n/app_language.dart';
+import '../theme/app_palette.dart';
 import '../../features/resume/domain/resume_data.dart';
 
 /// เก็บข้อมูลผู้ใช้ไว้ในเครื่อง (shared_preferences)
@@ -18,6 +19,11 @@ class AppStorage {
   static const _installTipKey = 'install_tip_dismissed';
   static const _languageKey = 'language';
   static const _onboardingKey = 'onboarding_done';
+  static const _paletteKey = 'color_palette';
+
+  /// ชุดสีของแอปที่ผู้ใช้เลือก
+  static final ValueNotifier<AppPalette> palette =
+      ValueNotifier<AppPalette>(AppPalette.peach);
 
   /// ดูหน้าแนะนำตอนเปิดครั้งแรกแล้ว
   /// ค่าเริ่มต้นเป็น true เพื่อไม่ให้หน้าแนะนำโผล่ในเทสต์ ค่าจริงตั้งตอน [load]
@@ -70,6 +76,8 @@ class AppStorage {
       );
 
       installTipDismissed.value = prefs.getBool(_installTipKey) ?? false;
+
+      palette.value = AppPalette.fromName(prefs.getString(_paletteKey));
 
       // คนที่เคยกรอกโปรไฟล์แล้ว (ใช้แอปก่อนมีหน้าแนะนำ) ไม่ต้องเห็นอีก
       onboardingDone.value =
@@ -145,6 +153,13 @@ class AppStorage {
     await prefs.setBool(_onboardingKey, true);
   }
 
+  static Future<void> savePalette(AppPalette value) async {
+    palette.value = value;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_paletteKey, value.name);
+  }
+
   static Future<void> saveThemeMode(ThemeMode mode) async {
     themeMode.value = mode;
 
@@ -191,6 +206,7 @@ class AppStorage {
       'checklist': completedTasks.value.toList(),
       'resume': resume?.toJson(),
       'theme': themeMode.value.name,
+      'palette': palette.value.name,
       'language': language.value.name,
       'inputs': savedInputs,
     });
@@ -226,6 +242,7 @@ class AppStorage {
       (mode) => mode.name == data['theme'],
       orElse: () => ThemeMode.system,
     );
+    final newPalette = AppPalette.fromName(data['palette'] as String?);
     final newLanguage = AppLanguage.values.firstWhere(
       (lang) => lang.name == data['language'],
       orElse: () => AppLanguage.th,
@@ -262,6 +279,7 @@ class AppStorage {
     }
 
     await saveThemeMode(newTheme);
+    await savePalette(newPalette);
     await saveLanguage(newLanguage);
 
     savedInputs = newInputs;

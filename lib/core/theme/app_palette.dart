@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+
+/// ชุดสีให้ผู้ใช้เลือก (ค่าเริ่มต้น: พีช โทนอบอุ่น)
+enum AppPalette {
+  peach('พีช', 'Peach', 0xFFE07A4F, 0xFFFFF8F1),
+  mint('มิ้นต์', 'Mint', 0xFF3E9C74, 0xFFF3FAF6),
+  lavender('ลาเวนเดอร์', 'Lavender', 0xFF7B68C8, 0xFFF8F6FD),
+  sky('ฟ้า', 'Sky', 0xFF3B8BD9, 0xFFF3F8FD),
+  indigo('น้ำเงินคลาสสิก', 'Classic indigo', 0xFF3F51B5, 0xFFF7F7FC);
+
+  final String label;
+  final String labelEn;
+
+  /// สีหลักที่ใช้สร้างทั้งชุดสี
+  final int seed;
+
+  /// สีพื้นหลังโหมดสว่าง (อ่อนๆ อมสีหลัก)
+  final int background;
+
+  const AppPalette(this.label, this.labelEn, this.seed, this.background);
+
+  static AppPalette fromName(String? name) => AppPalette.values.firstWhere(
+        (p) => p.name == name,
+        orElse: () => AppPalette.peach,
+      );
+}
+
+/// ธีมทั้งแอป: ฟอนต์ไทยมีหัวสำหรับเนื้อหา Mitr สำหรับหัวข้อ การ์ดมุมมน
+ThemeData buildAppTheme(AppPalette palette, Brightness brightness) {
+  final isLight = brightness == Brightness.light;
+
+  var scheme = ColorScheme.fromSeed(
+    seedColor: Color(palette.seed),
+    brightness: brightness,
+  );
+  if (isLight) {
+    scheme = scheme.copyWith(surface: Color(palette.background));
+  }
+
+  final base = ThemeData(
+    useMaterial3: true,
+    colorScheme: scheme,
+    fontFamily: 'IBMPlexSansThaiLooped',
+  );
+
+  TextStyle? heading(TextStyle? style) =>
+      style?.copyWith(fontFamily: 'Mitr', fontWeight: FontWeight.w500);
+
+  final text = base.textTheme;
+
+  return base.copyWith(
+    textTheme: text.copyWith(
+      displayLarge: heading(text.displayLarge),
+      displayMedium: heading(text.displayMedium),
+      displaySmall: heading(text.displaySmall),
+      headlineLarge: heading(text.headlineLarge),
+      headlineMedium: heading(text.headlineMedium),
+      headlineSmall: heading(text.headlineSmall),
+      titleLarge: heading(text.titleLarge),
+    ),
+    appBarTheme: AppBarTheme(
+      backgroundColor: scheme.surface,
+      surfaceTintColor: Colors.transparent,
+      titleTextStyle: heading(text.titleLarge)?.copyWith(color: scheme.onSurface),
+    ),
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: isLight ? Colors.white : scheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: isLight ? Colors.white : scheme.surfaceContainer,
+    ),
+  );
+}

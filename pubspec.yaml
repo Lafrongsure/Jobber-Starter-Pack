@@ -64,17 +64,24 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # ฟอนต์ไทย IBM Plex Sans Thai (SIL Open Font License) — assets/fonts/OFL-IBMPlexSansThai.txt
+  # ฟอนต์ไทย (SIL Open Font License) — assets/fonts/OFL-*.txt
+  # เนื้อหา: IBM Plex Sans Thai Looped (ไทยมีหัว อ่านง่าย ดูเป็นมิตร)
+  # หัวข้อ: Mitr (ทรงมน ดูอบอุ่น)
   fonts:
-    - family: IBMPlexSansThai
+    - family: IBMPlexSansThaiLooped
       fonts:
-        - asset: assets/fonts/IBMPlexSansThai-Regular.ttf
-        - asset: assets/fonts/IBMPlexSansThai-Medium.ttf
+        - asset: assets/fonts/IBMPlexSansThaiLooped-Regular.ttf
+        - asset: assets/fonts/IBMPlexSansThaiLooped-Medium.ttf
           weight: 500
-        - asset: assets/fonts/IBMPlexSansThai-SemiBold.ttf
+        - asset: assets/fonts/IBMPlexSansThaiLooped-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/IBMPlexSansThai-Bold.ttf
+        - asset: assets/fonts/IBMPlexSansThaiLooped-Bold.ttf
           weight: 700
+    - family: Mitr
+      fonts:
+        - asset: assets/fonts/Mitr-Regular.ttf
+        - asset: assets/fonts/Mitr-Medium.ttf
+          weight: 500
 
   # To add assets to your application, add an assets section, like this:
   # assets:

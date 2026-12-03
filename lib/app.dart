@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'core/i18n/app_language.dart';
 import 'core/storage/app_storage.dart';
+import 'core/theme/app_palette.dart';
 
 import 'features/navigation/presentation/main_navigation.dart';
 import 'features/onboarding/presentation/onboarding_page.dart';
@@ -42,29 +43,21 @@ class JobberStarterPackApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
-      valueListenable: AppStorage.themeMode,
-      builder: (context, themeMode, _) => _buildApp(themeMode),
+    return ListenableBuilder(
+      listenable: Listenable.merge([AppStorage.themeMode, AppStorage.palette]),
+      builder: (context, _) =>
+          _buildApp(AppStorage.themeMode.value, AppStorage.palette.value),
     );
   }
 
-  static ThemeData _buildTheme(Brightness brightness) {
-    return ThemeData(
-      useMaterial3: true,
-      colorSchemeSeed: Colors.indigo,
-      brightness: brightness,
-      fontFamily: 'IBMPlexSansThai',
-    );
-  }
-
-  Widget _buildApp(ThemeMode themeMode) {
+  Widget _buildApp(ThemeMode themeMode, AppPalette palette) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
 
       title: 'Jobber Starter Pack',
 
-      theme: _buildTheme(Brightness.light),
-      darkTheme: _buildTheme(Brightness.dark),
+      theme: buildAppTheme(palette, Brightness.light),
+      darkTheme: buildAppTheme(palette, Brightness.dark),
       themeMode: themeMode,
 
       // จอกว้าง (คอม/แท็บเล็ต): จำกัดความกว้างเนื้อหาไว้ตรงกลาง อ่านง่ายขึ้น

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/palette_picker.dart';
 import '../../../core/i18n/app_language.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -298,6 +299,13 @@ class _ProfilePageState extends State<ProfilePage> {
               );
             },
           ),
+          const SizedBox(height: 16),
+          Text(
+            context.tr('สีของแอป', 'App color'),
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 10),
+          const PalettePicker(),
           const SizedBox(height: 24),
           const Text(
             '🌐 ภาษา / Language',

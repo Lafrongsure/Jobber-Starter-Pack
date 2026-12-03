@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../core/storage/app_storage.dart';
 import '../../profile/domain/user_profile.dart';
+import '../../../shared/widgets/palette_picker.dart';
 
 /// หน้าแนะนำตอนเปิดแอปครั้งแรก 3 ขั้น
 /// pop(true) = ผู้ใช้กด "ไปที่เช็กลิสต์"
@@ -171,6 +172,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
             padding: const EdgeInsets.only(bottom: 10),
             child: Text(point, style: const TextStyle(fontSize: 16)),
           ),
+        const SizedBox(height: 12),
+        Text(
+          context.tr('🎨 เลือกสีที่ชอบ', '🎨 Pick a color you like'),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 10),
+        const PalettePicker(),
+        const SizedBox(height: 4),
+        Text(
+          context.tr('เปลี่ยนทีหลังได้ในหน้าโปรไฟล์', 'You can change it later in Profile'),
+          style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        ),
         const SizedBox(height: 8),
         Text(
           context.tr(

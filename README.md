@@ -76,7 +76,8 @@ Calculators are connected (salary → tax → deductions), remember your last in
 - **Mobile app:** Flutter (Material 3), Dart
 - **Storage:** shared_preferences (on-device)
 - **PDF:** pdf, printing
-- **Font:** [IBM Plex Sans Thai](https://fonts.google.com/specimen/IBM+Plex+Sans+Thai) (SIL Open Font License)
+- **Fonts:** [IBM Plex Sans Thai Looped](https://fonts.google.com/specimen/IBM+Plex+Sans+Thai+Looped) for body text and [Mitr](https://fonts.google.com/specimen/Mitr) for headings (SIL Open Font License)
+- **Themes:** 5 color palettes (peach, mint, lavender, sky, classic indigo), chosen on first launch or in Profile, with light/dark mode
 - **Theme:** Material 3 with light / dark mode
 - **Platforms:** Android, iOS, Web, macOS, Windows, Linux
 
