@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 
@@ -108,12 +109,14 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
           NumberField(
             controller: salary,
             label: context.tr('เงินเดือนล่าสุด', 'Last salary'),
+            check: InputChecks.monthlySalary(context),
             icon: Icons.payments,
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: months,
             label: context.tr('ส่งประกันสังคมมาแล้ว (ใน 15 เดือนก่อนออก)', 'Months contributed (in the 15 months before leaving)'),
+            check: InputChecks.contributionMonths(context),
             help: FieldHelp.contributionMonths,
             suffix: context.tr('เดือน', 'months'),
             icon: Icons.calendar_month,

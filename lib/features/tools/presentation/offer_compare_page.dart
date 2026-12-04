@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/widgets/source_note.dart';
@@ -153,7 +154,11 @@ class _OfferComparePageState extends State<OfferComparePage> {
               ],
             ),
             const SizedBox(height: 12),
-            NumberField(controller: form.salary, label: context.tr('เงินเดือน', 'Salary')),
+            NumberField(
+              controller: form.salary,
+              label: context.tr('เงินเดือน', 'Salary'),
+              check: InputChecks.monthlySalary(context),
+            ),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -161,6 +166,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
                   child: NumberField(
                     controller: form.bonus,
                     label: context.tr('โบนัส', 'Bonus'),
+                    check: InputChecks.bonusMonths(context),
                     help: FieldHelp.bonusMonths,
                     suffix: context.tr('เดือน', 'months'),
                   ),
@@ -170,6 +176,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
                   child: NumberField(
                     controller: form.pvd,
                     label: context.tr('PVD บริษัทสมทบ', 'Employer PVD'),
+                    check: InputChecks.employerPvdPercent(context),
                     help: FieldHelp.employerPvd,
                     suffix: '%',
                   ),

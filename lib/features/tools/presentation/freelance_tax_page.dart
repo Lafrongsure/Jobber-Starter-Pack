@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
@@ -102,6 +103,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
           NumberField(
             controller: withheld,
             label: context.tr('ภาษีที่ถูกหัก ณ ที่จ่ายรวม', 'Total tax withheld'),
+            check: InputChecks.withholding(context, () => parseNumber(freelance.text)),
             help: FieldHelp.withholdingTax,
             hint: context.tr('ไม่กรอก = คิด 3% ให้อัตโนมัติ', 'Leave blank to assume 3%'),
             icon: Icons.receipt,
@@ -116,6 +118,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
           NumberField(
             controller: socialSecurity,
             label: context.tr('ประกันสังคมที่จ่ายทั้งปี', 'Social security paid this year'),
+            check: InputChecks.socialSecurityYear(context),
             help: FieldHelp.socialSecurityYear,
             icon: Icons.health_and_safety,
           ),

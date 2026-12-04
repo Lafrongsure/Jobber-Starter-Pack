@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_checks.dart';
+import '../../../shared/widgets/number_field.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
@@ -111,20 +113,12 @@ class _SocialSecurityPageState
 
             const SizedBox(height: 24),
 
-            TextField(
+            NumberField(
               controller: salaryController,
-              keyboardType:
-                  const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              decoration: InputDecoration(
-                labelText: context.tr('เงินเดือนต่อเดือน', 'Monthly salary'),
-                hintText: context.tr('เช่น 30000', 'e.g. 30000'),
-                prefixIcon:
-                    Icon(Icons.payments),
-                border:
-                    OutlineInputBorder(),
-              ),
+              label: context.tr('เงินเดือนต่อเดือน', 'Monthly salary'),
+              hint: context.tr('เช่น 30000', 'e.g. 30000'),
+              icon: Icons.payments,
+              check: InputChecks.monthlySalary(context),
             ),
 
             const SizedBox(height: 24),

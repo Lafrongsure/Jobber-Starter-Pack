@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
@@ -96,6 +97,7 @@ class _OtPageState extends State<OtPage> {
           NumberField(
             controller: salary,
             label: context.tr('เงินเดือน', 'Salary'),
+            check: InputChecks.monthlySalary(context),
             hint: context.tr('เช่น 25000', 'e.g. 25000'),
             icon: Icons.payments,
           ),
@@ -103,6 +105,7 @@ class _OtPageState extends State<OtPage> {
           NumberField(
             controller: hoursPerDay,
             label: context.tr('ชั่วโมงทำงานปกติต่อวัน', 'Normal working hours per day'),
+            check: InputChecks.workHoursPerDay(context),
             help: FieldHelp.workHours,
             icon: Icons.schedule,
             suffix: context.tr('ชม.', 'hrs'),
@@ -116,18 +119,21 @@ class _OtPageState extends State<OtPage> {
           NumberField(
             controller: weekdayOt,
             label: context.tr('OT หลังเลิกงาน (วันทำงาน) × 1.5', 'OT on a workday × 1.5'),
+            check: InputChecks.otHoursPerMonth(context),
             suffix: context.tr('ชม.', 'hrs'),
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: holidayWork,
             label: context.tr('ทำงานในวันหยุด (เวลาปกติ) +1 เท่า', 'Holiday work (normal hours) +1×'),
+            check: InputChecks.otHoursPerMonth(context),
             suffix: context.tr('ชม.', 'hrs'),
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: holidayOt,
             label: context.tr('OT ในวันหยุด (เกินเวลาปกติ) × 3', 'OT on a holiday × 3'),
+            check: InputChecks.otHoursPerMonth(context),
             suffix: context.tr('ชม.', 'hrs'),
           ),
           const SizedBox(height: 20),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_checks.dart';
+import '../../../shared/widgets/number_field.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
@@ -182,6 +184,7 @@ class _SalaryPageState extends State<SalaryPage> {
                   context.tr('เช่น 30000', 'e.g. 30000'),
               icon:
                   Icons.payments,
+              check: InputChecks.monthlySalary(context),
             ),
 
             const SizedBox(height: 16),
@@ -228,23 +231,14 @@ class _SalaryPageState extends State<SalaryPage> {
     required String label,
     required String hint,
     required IconData icon,
+    InputCheck? check,
   }) {
-    return TextField(
+    return NumberField(
       controller: controller,
-
-      keyboardType:
-          const TextInputType.numberWithOptions(
-        decimal: true,
-      ),
-
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
-        prefixIcon: Icon(icon),
-
-        border:
-            const OutlineInputBorder(),
-      ),
+      label: label,
+      hint: hint,
+      icon: icon,
+      check: check,
     );
   }
 

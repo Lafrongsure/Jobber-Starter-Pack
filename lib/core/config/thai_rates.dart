@@ -47,6 +47,12 @@ class ThaiRates {
   static const double thaiEsgCap = 300000;
   static const double homeLoanInterestCap = 100000;
 
+  // ───────────── ค่าแรงขั้นต่ำ (ใช้เตือนตอนกรอกเงินเดือน) ─────────────
+
+  /// ค่าจ้างขั้นต่ำต่อวัน ต่ำสุด/สูงสุดตามจังหวัด (ประกาศคณะกรรมการค่าจ้าง ใช้ตั้งแต่ปี 2568)
+  static const double minimumDailyWageLow = 337;
+  static const double minimumDailyWageHigh = 400;
+
   // ───────────── ประกันสังคม มาตรา 33 ─────────────
 
   static const double socialSecurityRate = 0.05;

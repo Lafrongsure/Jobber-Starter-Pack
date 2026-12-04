@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_checks.dart';
+import '../../../shared/widgets/number_field.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
@@ -203,6 +205,7 @@ class _TaxPageState
               icon:
                   Icons.payments,
               help: FieldHelp.annualIncome,
+              check: InputChecks.annualIncome(context),
             ),
 
             const SizedBox(height: 16),
@@ -217,6 +220,7 @@ class _TaxPageState
               icon:
                   Icons.health_and_safety,
               help: FieldHelp.socialSecurityYear,
+              check: InputChecks.socialSecurityYear(context),
             ),
 
             const SizedBox(height: 16),
@@ -292,32 +296,20 @@ class _TaxPageState
   }
 
   Widget _buildInput({
-    required TextEditingController
-        controller,
+    required TextEditingController controller,
     required String label,
     required String hint,
     required IconData icon,
     FieldHelp? help,
+    InputCheck? check,
   }) {
-    return TextField(
+    return NumberField(
       controller: controller,
-
-      keyboardType:
-          const TextInputType
-              .numberWithOptions(
-        decimal: true,
-      ),
-
-      decoration:
-          InputDecoration(
-        labelText: label,
-        hintText: hint,
-        prefixIcon:
-            Icon(icon),
-        suffixIcon: help == null ? null : FieldHelpButton(help),
-        border:
-            const OutlineInputBorder(),
-      ),
+      label: label,
+      hint: hint,
+      icon: icon,
+      help: help,
+      check: check,
     );
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
@@ -104,6 +105,7 @@ class _LivingCostPageState extends State<LivingCostPage> {
           NumberField(
             controller: income,
             label: context.tr('เงินที่ได้รับจริงต่อเดือน (หลังหัก)', 'Monthly take-home pay (after deductions)'),
+            check: InputChecks.takeHome(context),
             help: FieldHelp.takeHome,
             icon: Icons.payments,
           ),

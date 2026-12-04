@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../utils/input_checks.dart';
 import 'field_help.dart';
 
 /// ช่องกรอกตัวเลขหน้าตาเดียวกันทั้งแอป
@@ -13,6 +14,9 @@ class NumberField extends StatelessWidget {
   /// มีค่า = แสดงปุ่ม ⓘ อธิบายว่าช่องนี้คืออะไร
   final FieldHelp? help;
 
+  /// ตรวจค่าที่กรอก: ผิดปกติแค่ขึ้นข้อความเตือนสีส้มใต้ช่อง ไม่บล็อกการคำนวณ
+  final InputCheck? check;
+
   const NumberField({
     super.key,
     required this.controller,
@@ -21,23 +25,53 @@ class NumberField extends StatelessWidget {
     this.icon,
     this.suffix,
     this.help,
+    this.check,
   });
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      keyboardType: const TextInputType.numberWithOptions(
-        decimal: true,
-      ),
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
-        prefixIcon: icon == null ? null : Icon(icon),
-        suffixText: suffix,
-        suffixIcon: help == null ? null : FieldHelpButton(help!),
-        border: const OutlineInputBorder(),
-      ),
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) {
+        final text = value.text.replaceAll(',', '').trim();
+        final number = double.tryParse(text);
+        final warning =
+            (check == null || number == null) ? null : check!(number);
+        final warnColor = Colors.orange.shade900;
+
+        return TextField(
+          controller: controller,
+          keyboardType: const TextInputType.numberWithOptions(
+            decimal: true,
+          ),
+          decoration: InputDecoration(
+            labelText: label,
+            hintText: hint,
+            prefixIcon: icon == null ? null : Icon(icon),
+            suffixText: suffix,
+            suffixIcon: help == null ? null : FieldHelpButton(help!),
+            helper: warning == null
+                ? null
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.warning_amber_rounded, size: 16, color: warnColor),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          warning,
+                          style: TextStyle(fontSize: 12.5, color: warnColor, height: 1.4),
+                        ),
+                      ),
+                    ],
+                  ),
+            enabledBorder: warning == null
+                ? null
+                : OutlineInputBorder(borderSide: BorderSide(color: Colors.orange.shade700)),
+            border: const OutlineInputBorder(),
+          ),
+        );
+      },
     );
   }
 }
