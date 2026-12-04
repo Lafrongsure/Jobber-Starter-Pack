@@ -58,7 +58,17 @@ ThemeData buildAppThemeFromSeed(
     dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
   );
   if (isLight) {
-    scheme = scheme.copyWith(surface: background);
+    // พื้นการ์ด/แถบหัวข้อ: สีอ่อนของสีที่เลือก (โทนพาสเทล) ไม่ใช่สีเข้มเต็มๆ
+    Color tint(Color c, double amount) =>
+        Color.alphaBlend(c.withValues(alpha: amount), Colors.white);
+
+    scheme = scheme.copyWith(
+      surface: background,
+      primaryContainer: tint(seed, 0.22),
+      secondaryContainer: tint(seed, 0.14),
+      // การ์ดเตือนใช้เฉดเดียวกับสีที่เลือก ไม่ให้เด้งเป็นสีตรงข้าม
+      tertiaryContainer: tint(seed, 0.30),
+    );
   }
 
   final base = ThemeData(
