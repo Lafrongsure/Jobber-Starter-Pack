@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
@@ -102,6 +103,7 @@ class _OtPageState extends State<OtPage> {
           NumberField(
             controller: hoursPerDay,
             label: context.tr('ชั่วโมงทำงานปกติต่อวัน', 'Normal working hours per day'),
+            help: FieldHelp.workHours,
             icon: Icons.schedule,
             suffix: context.tr('ชม.', 'hrs'),
           ),

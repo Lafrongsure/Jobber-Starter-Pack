@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
@@ -101,6 +102,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
           NumberField(
             controller: withheld,
             label: context.tr('ภาษีที่ถูกหัก ณ ที่จ่ายรวม', 'Total tax withheld'),
+            help: FieldHelp.withholdingTax,
             hint: context.tr('ไม่กรอก = คิด 3% ให้อัตโนมัติ', 'Leave blank to assume 3%'),
             icon: Icons.receipt,
           ),
@@ -114,12 +116,14 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
           NumberField(
             controller: socialSecurity,
             label: context.tr('ประกันสังคมที่จ่ายทั้งปี', 'Social security paid this year'),
+            help: FieldHelp.socialSecurityYear,
             icon: Icons.health_and_safety,
           ),
           const SizedBox(height: 12),
           NumberField(
             controller: deductions,
             label: context.tr('ค่าลดหย่อนอื่น ๆ', 'Other deductions'),
+            help: FieldHelp.otherDeductions,
             hint: context.tr('ไม่ต้องรวมลดหย่อนส่วนตัว 60,000', 'Do not include the 60,000 personal allowance'),
             icon: Icons.savings_outlined,
           ),

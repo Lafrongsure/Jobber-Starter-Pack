@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
@@ -205,25 +206,25 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
           ),
           _section(context.tr('🛡️ ประกัน', '🛡️ Insurance')),
           _input(lifeController, context.tr('เบี้ยประกันชีวิต', 'Life insurance premium'), context.tr('ไม่เกิน 100,000', 'Up to 100,000'),
-              Icons.favorite_outline),
+              Icons.favorite_outline, FieldHelp.insurance),
           const SizedBox(height: 12),
           _input(healthController, context.tr('เบี้ยประกันสุขภาพตัวเอง', 'Your health insurance premium'),
-              context.tr('ไม่เกิน 25,000', 'Up to 25,000'), Icons.local_hospital_outlined),
+              context.tr('ไม่เกิน 25,000', 'Up to 25,000'), Icons.local_hospital_outlined, FieldHelp.insurance),
           const SizedBox(height: 12),
           _input(parentsHealthController, context.tr('เบี้ยประกันสุขภาพพ่อแม่', 'Parents\' health insurance premium'),
-              context.tr('ไม่เกิน 15,000', 'Up to 15,000'), Icons.elderly),
+              context.tr('ไม่เกิน 15,000', 'Up to 15,000'), Icons.elderly, FieldHelp.insurance),
           _section(context.tr('📈 กองทุน', '📈 Funds')),
           _input(pvdController, context.tr('เงินสะสมกองทุนสำรองเลี้ยงชีพ (ส่วนของเรา)', 'Your provident fund contributions'),
-              context.tr('ดูในสลิปเงินเดือน', 'See your payslip'), Icons.savings_outlined),
+              context.tr('ดูในสลิปเงินเดือน', 'See your payslip'), Icons.savings_outlined, FieldHelp.providentFund),
           const SizedBox(height: 12),
           _input(rmfController, 'RMF', context.tr('ไม่เกิน 30% ของรายได้', 'Up to 30% of income'),
-              Icons.trending_up),
+              Icons.trending_up, FieldHelp.rmf),
           const SizedBox(height: 12),
           _input(thaiEsgController, 'Thai ESG', context.tr('ไม่เกิน 30% ของรายได้', 'Up to 30% of income'),
-              Icons.eco_outlined),
+              Icons.eco_outlined, FieldHelp.thaiEsg),
           _section(context.tr('🏠 อื่น ๆ', '🏠 Other')),
           _input(homeLoanController, context.tr('ดอกเบี้ยเงินกู้ซื้อบ้าน', 'Home loan interest'),
-              context.tr('ไม่เกิน 100,000', 'Up to 100,000'), Icons.home_outlined),
+              context.tr('ไม่เกิน 100,000', 'Up to 100,000'), Icons.home_outlined, FieldHelp.homeLoan),
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
@@ -396,8 +397,9 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
     TextEditingController controller,
     String label,
     String hint,
-    IconData icon,
-  ) {
+    IconData icon, [
+    FieldHelp? help,
+  ]) {
     return TextField(
       controller: controller,
       keyboardType: const TextInputType.numberWithOptions(
@@ -407,6 +409,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
         labelText: label,
         hintText: hint,
         prefixIcon: Icon(icon),
+        suffixIcon: help == null ? null : FieldHelpButton(help),
         border: const OutlineInputBorder(),
       ),
     );

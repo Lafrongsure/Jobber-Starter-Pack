@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/source_note.dart';
@@ -201,6 +202,7 @@ class _TaxPageState
                   context.tr('เช่น 360000', 'e.g. 360000'),
               icon:
                   Icons.payments,
+              help: FieldHelp.annualIncome,
             ),
 
             const SizedBox(height: 16),
@@ -214,6 +216,7 @@ class _TaxPageState
                   context.tr('เช่น 9000', 'e.g. 9000'),
               icon:
                   Icons.health_and_safety,
+              help: FieldHelp.socialSecurityYear,
             ),
 
             const SizedBox(height: 16),
@@ -227,6 +230,7 @@ class _TaxPageState
                   context.tr('เช่น 50000', 'e.g. 50000'),
               icon:
                   Icons.receipt_long,
+              help: FieldHelp.otherDeductions,
             ),
 
             const SizedBox(height: 24),
@@ -293,6 +297,7 @@ class _TaxPageState
     required String label,
     required String hint,
     required IconData icon,
+    FieldHelp? help,
   }) {
     return TextField(
       controller: controller,
@@ -309,6 +314,7 @@ class _TaxPageState
         hintText: hint,
         prefixIcon:
             Icon(icon),
+        suffixIcon: help == null ? null : FieldHelpButton(help),
         border:
             const OutlineInputBorder(),
       ),

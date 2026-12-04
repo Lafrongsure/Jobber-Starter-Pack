@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'field_help.dart';
+
 /// ช่องกรอกตัวเลขหน้าตาเดียวกันทั้งแอป
 class NumberField extends StatelessWidget {
   final TextEditingController controller;
@@ -8,6 +10,9 @@ class NumberField extends StatelessWidget {
   final IconData? icon;
   final String? suffix;
 
+  /// มีค่า = แสดงปุ่ม ⓘ อธิบายว่าช่องนี้คืออะไร
+  final FieldHelp? help;
+
   const NumberField({
     super.key,
     required this.controller,
@@ -15,6 +20,7 @@ class NumberField extends StatelessWidget {
     this.hint,
     this.icon,
     this.suffix,
+    this.help,
   });
 
   @override
@@ -29,6 +35,7 @@ class NumberField extends StatelessWidget {
         hintText: hint,
         prefixIcon: icon == null ? null : Icon(icon),
         suffixText: suffix,
+        suffixIcon: help == null ? null : FieldHelpButton(help!),
         border: const OutlineInputBorder(),
       ),
     );

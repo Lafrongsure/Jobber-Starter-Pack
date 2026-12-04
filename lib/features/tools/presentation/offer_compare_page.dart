@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../../../core/config/data_sources.dart';
@@ -160,6 +161,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
                   child: NumberField(
                     controller: form.bonus,
                     label: context.tr('โบนัส', 'Bonus'),
+                    help: FieldHelp.bonusMonths,
                     suffix: context.tr('เดือน', 'months'),
                   ),
                 ),
@@ -168,6 +170,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
                   child: NumberField(
                     controller: form.pvd,
                     label: context.tr('PVD บริษัทสมทบ', 'Employer PVD'),
+                    help: FieldHelp.employerPvd,
                     suffix: '%',
                   ),
                 ),
@@ -180,6 +183,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
                   child: NumberField(
                     controller: form.allowance,
                     label: context.tr('เบี้ยเลี้ยง/เดือน', 'Allowance/month'),
+                    help: FieldHelp.allowance,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -187,6 +191,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
                   child: NumberField(
                     controller: form.commute,
                     label: context.tr('ค่าเดินทาง/เดือน', 'Commute/month'),
+                    help: FieldHelp.commute,
                   ),
                 ),
               ],
