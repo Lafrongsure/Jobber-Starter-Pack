@@ -36,7 +36,7 @@ class _InterviewPageState extends State<InterviewPage> {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            context.tr('เลือกสายงาน 🎤', 'Choose your field 🎤'),
+            context.tr('เลือกสายงาน', 'Choose your field'),
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
@@ -47,7 +47,7 @@ class _InterviewPageState extends State<InterviewPage> {
               for (var i = 0; i < careerFields.length; i++)
                 ChoiceChip(
                   label: Text(
-                    '${careerFields[i].emoji} ${careerFields[i].name}',
+                    careerFields[i].name,
                   ),
                   selected: selected == i,
                   onSelected: (_) => setState(() => selected = i),
@@ -83,7 +83,7 @@ class _InterviewPageState extends State<InterviewPage> {
                   expandedCrossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '💡 ${field.questions[i].tip}',
+                      field.questions[i].tip,
                       style: const TextStyle(height: 1.5),
                     ),
                   ],

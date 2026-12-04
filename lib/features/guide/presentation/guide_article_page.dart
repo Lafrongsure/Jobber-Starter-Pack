@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/feedback.dart';
 
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/widgets/number_field.dart';
@@ -48,6 +49,8 @@ class GuideArticlePage extends StatelessWidget {
                 label: Text(english ? action.labelEn : action.label),
               ),
             ),
+          const SizedBox(height: 8),
+          const Align(alignment: Alignment.centerLeft, child: FeedbackButton()),
         ],
       ),
     );

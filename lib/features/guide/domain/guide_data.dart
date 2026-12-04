@@ -86,37 +86,37 @@ class LinkGroup {
 }
 
 const List<LinkGroup> linkGroups = [
-  LinkGroup('🧾 ภาษี', [
+  LinkGroup('ภาษี', [
     UsefulLink('💻', 'ยื่นภาษีออนไลน์ (e-Filing)',
         'กรมสรรพากร ยื่น ภ.ง.ด.90/91 และติดตามเงินคืน', 'https://efiling.rd.go.th'),
     UsefulLink('🏛️', 'กรมสรรพากร', 'ข่าวสิทธิลดหย่อนและกำหนดยื่นภาษีล่าสุด · โทร 1161',
         'https://www.rd.go.th'),
   ]),
-  LinkGroup('🏥 ประกันสังคมและว่างงาน', [
+  LinkGroup('ประกันสังคมและว่างงาน', [
     UsefulLink('🏥', 'สำนักงานประกันสังคม',
         'เช็กสิทธิ เงินสมทบ เลือกโรงพยาบาล (แอป SSO Connect) · โทร 1506', 'https://www.sso.go.th'),
     UsefulLink('📝', 'ขึ้นทะเบียนว่างงาน',
         'กรมการจัดหางาน ต้องขึ้นทะเบียนภายใน 30 วันหลังออกจากงาน', 'https://e-service.doe.go.th'),
   ]),
-  LinkGroup('⚖️ สิทธิแรงงาน', [
+  LinkGroup('สิทธิแรงงาน', [
     UsefulLink('⚖️', 'กรมสวัสดิการและคุ้มครองแรงงาน',
         'ปรึกษาและร้องเรียนเรื่องค่าจ้าง เลิกจ้าง OT · โทร 1546', 'https://www.labour.go.th'),
   ]),
-  LinkGroup('🎓 กยศ.', [
+  LinkGroup('กยศ.', [
     UsefulLink('🎓', 'กองทุนเงินให้กู้ยืมเพื่อการศึกษา',
         'เช็กยอดหนี้และตารางผ่อนในแอป กยศ. Connect', 'https://www.studentloan.or.th'),
   ]),
-  LinkGroup('🏠 เช่าที่พัก', [
+  LinkGroup('เช่าที่พัก', [
     UsefulLink('🛡️', 'สคบ. (คุ้มครองผู้บริโภค)',
         'ร้องเรียนเรื่องสัญญาเช่า ค่าน้ำไฟ เงินประกัน · โทร 1166', 'https://www.ocpb.go.th'),
   ]),
-  LinkGroup('💼 หางาน', [
+  LinkGroup('หางาน', [
     UsefulLink('💼', 'JobThai', 'เว็บหางานในไทย', 'https://www.jobthai.com'),
     UsefulLink('💼', 'JobsDB', 'เว็บหางานในไทย', 'https://th.jobsdb.com'),
     UsefulLink('🔗', 'LinkedIn Jobs', 'งานบริษัทข้ามชาติและสายเทค', 'https://www.linkedin.com/jobs'),
     UsefulLink('🏛️', 'กรมการจัดหางาน', 'ตำแหน่งงานและบริการหางานของรัฐ', 'https://www.doe.go.th'),
   ]),
-  LinkGroup('🧠 สุขภาพใจ', [
+  LinkGroup('สุขภาพใจ', [
     UsefulLink('📞', 'สายด่วนสุขภาพจิต 1323',
         'ปรึกษาฟรี 24 ชั่วโมง เมื่อเครียดหรือหมดไฟ', 'tel:1323'),
   ]),

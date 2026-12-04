@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/emoji_icon.dart';
 import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/widgets/source_note.dart';
@@ -65,7 +66,7 @@ class LaborDisclaimer extends StatelessWidget {
             sources: [DataSources.laborProtection, DataSources.socialSecurityOffice],
           ),
           const Text(
-            '📞 ขอความช่วยเหลือ',
+            'ขอความช่วยเหลือ',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -104,7 +105,7 @@ class _SituationsTab extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         const Text(
-          'เจอปัญหาแบบไหน? ⚖️',
+          'เจอปัญหาแบบไหน?',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -124,10 +125,7 @@ class _SituationsTab extends StatelessWidget {
                 horizontal: 16,
                 vertical: 8,
               ),
-              leading: Text(
-                situation.emoji,
-                style: const TextStyle(fontSize: 28),
-              ),
+              leading: EmojiIcon(situation.emoji),
               title: Text(
                 situation.title,
                 style: const TextStyle(
@@ -163,7 +161,7 @@ class _RightsTab extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       children: [
         const Text(
-          'สิทธิที่ลูกจ้างทุกคนมี 🛡️',
+          'สิทธิที่ลูกจ้างทุกคนมี',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -183,10 +181,7 @@ class _RightsTab extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    right.emoji,
-                    style: const TextStyle(fontSize: 26),
-                  ),
+                  EmojiIcon(right.emoji, size: 22),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
@@ -281,7 +276,7 @@ class _SeveranceTabState extends State<_SeveranceTab> {
       padding: const EdgeInsets.all(16),
       children: [
         const Text(
-          'คำนวณค่าชดเชย 📦',
+          'คำนวณค่าชดเชย',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,

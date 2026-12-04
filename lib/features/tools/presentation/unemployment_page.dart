@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
@@ -127,7 +128,9 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
             icon: const Icon(Icons.calculate),
             label: Text(context.tr('คำนวณ', 'Calculate')),
           ),
-          if (r != null) ...[
+          if (r != null) ResultShare(
+            title: context.tr('เงินทดแทนกรณีว่างงาน', 'Unemployment benefit'),
+            children: [
             const SizedBox(height: 24),
             if (!r.eligible)
               InfoBox(
@@ -175,7 +178,7 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
                   ),
                 ),
               ),
-          ],
+          ]),
           const SizedBox(height: 16),
           InfoBox(
             context.tr('✅ สิ่งที่ต้องทำ\n'
@@ -184,7 +187,7 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
             '(ช้ากว่านั้นจะไม่ได้เงินย้อนหลังส่วนที่เกิน)\n'
             '2. รายงานตัวออนไลน์ทุกเดือนตามนัด\n'
             '3. ต้องว่างงานติดต่อกันตั้งแต่ 8 วันขึ้นไป และพร้อมทำงานใหม่\n'
-            '4. ถ้ายังไม่ได้งานใหม่ สมัครประกันสังคมมาตรา 39 ภายใน 6 เดือน เพื่อรักษาสิทธิ', '✅ What to do\n1. Register as unemployed at e-service.doe.go.th within ${ThaiRates.unemploymentRegisterWithinDays} days of leaving (register later and you lose the days in between).\n2. Report online every month as scheduled.\n3. You must be out of work for 8+ days in a row and ready to work.\n4. No new job yet? Apply for Section 39 within 6 months to keep your cover.'),
+            '4. ถ้ายังไม่ได้งานใหม่ สมัครประกันสังคมมาตรา 39 ภายใน 6 เดือน เพื่อรักษาสิทธิ', 'What to do\n1. Register as unemployed at e-service.doe.go.th within ${ThaiRates.unemploymentRegisterWithinDays} days of leaving (register later and you lose the days in between).\n2. Report online every month as scheduled.\n3. You must be out of work for 8+ days in a row and ready to work.\n4. No new job yet? Apply for Section 39 within 6 months to keep your cover.'),
           ),
         ],
       ),

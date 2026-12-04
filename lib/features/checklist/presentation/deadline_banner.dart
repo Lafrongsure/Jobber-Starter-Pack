@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/emoji_icon.dart';
 
 import '../../../core/i18n/app_language.dart';
 
@@ -48,10 +49,7 @@ class DeadlineBanner extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          reminder.emoji,
-                          style: const TextStyle(fontSize: 24),
-                        ),
+                        EmojiIcon(reminder.emoji, size: 22),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -67,7 +65,7 @@ class DeadlineBanner extends StatelessWidget {
                               Text(context.tr(reminder.detail, reminder.detailEn)),
                               const SizedBox(height: 2),
                               Text(
-                                '⏰ ${_daysLeftText(context, reminder.daysLeft(today))}',
+                                _daysLeftText(context, reminder.daysLeft(today)),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                 ),

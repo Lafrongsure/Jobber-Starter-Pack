@@ -21,7 +21,7 @@ class InstallGuidePage extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           _Platform(
-            title: '🍎 iPhone / iPad (Safari)',
+            title: 'iPhone / iPad (Safari)',
             steps: [
               context.tr('เปิดลิงก์แอปใน Safari (ต้องเป็น Safari)', 'Open the app link in Safari (it must be Safari)'),
               context.tr('กดปุ่มแชร์ (สี่เหลี่ยมมีลูกศรชี้ขึ้น) ด้านล่างจอ', 'Tap the Share button (square with an up arrow) at the bottom'),
@@ -30,7 +30,7 @@ class InstallGuidePage extends StatelessWidget {
             ],
           ),
           _Platform(
-            title: '🤖 Android (Chrome)',
+            title: 'Android (Chrome)',
             steps: [
               context.tr('เปิดลิงก์แอปใน Chrome', 'Open the app link in Chrome'),
               context.tr('กดเมนู ⋮ มุมขวาบน', 'Tap the ⋮ menu in the top right'),
@@ -39,7 +39,7 @@ class InstallGuidePage extends StatelessWidget {
             ],
           ),
           _Platform(
-            title: context.tr('💻 คอมพิวเตอร์ (Chrome / Edge)', '💻 Computer (Chrome / Edge)'),
+            title: context.tr('คอมพิวเตอร์ (Chrome / Edge)', 'Computer (Chrome / Edge)'),
             steps: [
               context.tr('เปิดลิงก์แอป', 'Open the app link'),
               context.tr('กดไอคอนติดตั้ง (จอมีลูกศร) ทางขวาของช่องที่อยู่เว็บ', 'Click the install icon (screen with an arrow) at the right of the address bar'),
@@ -54,9 +54,9 @@ class InstallGuidePage extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
             ),
             child: Text(
-              context.tr('💡 ข้อมูลที่กรอก (โปรไฟล์ เช็กลิสต์ เรซูเม่) เก็บแยกตามเบราว์เซอร์ '
+              context.tr('ข้อมูลที่กรอก (โปรไฟล์ เช็กลิสต์ เรซูเม่) เก็บแยกตามเบราว์เซอร์ '
               'ถ้าเคยใช้ในเบราว์เซอร์อื่นมาก่อน ใช้เมนู "สำรอง / ย้ายข้อมูล" '
-              'ในหน้าโปรไฟล์ เพื่อย้ายข้อมูลมาได้', '💡 Your data (profile, checklist, resume) is stored per browser. If you used another browser before, move it with "Backup & restore" in Profile.'),
+              'ในหน้าโปรไฟล์ เพื่อย้ายข้อมูลมาได้', 'Your data (profile, checklist, resume) is stored per browser. If you used another browser before, move it with "Backup & restore" in Profile.'),
               style: TextStyle(height: 1.5),
             ),
           ),

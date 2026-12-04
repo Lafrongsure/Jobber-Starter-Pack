@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
@@ -113,7 +114,7 @@ class _LivingCostPageState extends State<LivingCostPage> {
           for (final item in livingExpenses) ...[
             NumberField(
               controller: expenseControllers[item.id]!,
-              label: '${item.emoji} ${item.label}',
+              label: item.label,
               hint: item.hint.isEmpty ? null : item.hint,
             ),
             const SizedBox(height: 12),
@@ -124,7 +125,9 @@ class _LivingCostPageState extends State<LivingCostPage> {
             icon: const Icon(Icons.calculate),
             label: Text(context.tr('คำนวณ', 'Calculate')),
           ),
-          if (r != null) ...[
+          if (r != null) ResultShare(
+            title: context.tr('ค่าครองชีพต่อเดือน', 'Monthly living costs'),
+            children: [
             const SizedBox(height: 24),
             Card(
               child: Padding(
@@ -154,7 +157,7 @@ class _LivingCostPageState extends State<LivingCostPage> {
             ),
             const SizedBox(height: 12),
             InfoBox(_advice(r)),
-          ],
+          ]),
           const SizedBox(height: 24),
         ],
       ),
@@ -165,16 +168,16 @@ class _LivingCostPageState extends State<LivingCostPage> {
     final tips = <String>[];
 
     if (r.leftover < 0) {
-      tips.add(context.tr('⚠️ ใช้จ่ายเกินรายได้ ลองลดค่าห้องหรือค่าใช้จ่ายที่ไม่จำเป็นก่อน', '⚠️ You are spending more than you earn. Try cutting rent or non-essential spending first.'));
+      tips.add(context.tr('ใช้จ่ายเกินรายได้ ลองลดค่าห้องหรือค่าใช้จ่ายที่ไม่จำเป็นก่อน', 'You are spending more than you earn. Try cutting rent or non-essential spending first.'));
     } else if (r.savingTooLow) {
-      tips.add(context.tr('⚠️ เหลือเก็บไม่ถึง 10% ลองตั้งเป้าเก็บก่อนใช้อย่างน้อย 10–20%', '⚠️ You save less than 10%. Aim to set aside at least 10–20% before spending.'));
+      tips.add(context.tr('เหลือเก็บไม่ถึง 10% ลองตั้งเป้าเก็บก่อนใช้อย่างน้อย 10–20%', 'You save less than 10%. Aim to set aside at least 10–20% before spending.'));
     } else {
-      tips.add(context.tr('✅ เหลือเก็บ ${(r.savingRate * 100).round()}% ดีมาก! '
-          'เริ่มจากเงินสำรองฉุกเฉิน 3–6 เดือน', '✅ You save ${(r.savingRate * 100).round()}%. Great! Start with an emergency fund of 3–6 months.'));
+      tips.add(context.tr('เหลือเก็บ ${(r.savingRate * 100).round()}% ดีมาก! '
+          'เริ่มจากเงินสำรองฉุกเฉิน 3–6 เดือน', 'You save ${(r.savingRate * 100).round()}%. Great! Start with an emergency fund of 3–6 months.'));
     }
 
     if (r.rentTooHigh) {
-      tips.add(context.tr('🏠 ค่าห้องเกิน 30% ของรายได้ ลองหาห้องไกลขึ้นแต่ใกล้รถไฟฟ้า หรือหารูมเมท', '🏠 Rent is over 30% of your income. Try a place further out near a train line, or find a roommate.'));
+      tips.add(context.tr('ค่าห้องเกิน 30% ของรายได้ ลองหาห้องไกลขึ้นแต่ใกล้รถไฟฟ้า หรือหารูมเมท', 'Rent is over 30% of your income. Try a place further out near a train line, or find a roommate.'));
     }
 
     return tips.join('\n');

@@ -51,7 +51,7 @@ class CalendarPage extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             children: [
               Text(
-                context.tr('วันสำคัญที่ไม่ควรพลาด 📅', "Dates you shouldn't miss 📅"),
+                context.tr('วันสำคัญที่ไม่ควรพลาด', "Dates you shouldn't miss 📅"),
                 style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
@@ -74,7 +74,7 @@ class CalendarPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${reminder.emoji} ${english ? reminder.titleEn : reminder.title}',
+                          english ? reminder.titleEn : reminder.title,
                           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 4),

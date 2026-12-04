@@ -19,7 +19,7 @@ class ShareAppPage extends StatelessWidget {
         padding: const EdgeInsets.all(24),
         children: [
           Text(
-            context.tr('ให้เพื่อนสแกน QR หรือส่งลิงก์ไปได้เลย 🎓', 'Let friends scan the QR code or send them the link 🎓'),
+            context.tr('ให้เพื่อนสแกน QR หรือส่งลิงก์ไปได้เลย', 'Let friends scan the QR code or send them the link'),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
@@ -53,7 +53,7 @@ class ShareAppPage extends StatelessWidget {
               );
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(context.tr('คัดลอกลิงก์แล้ว ✅', 'Link copied ✅'))),
+                  SnackBar(content: Text(context.tr('คัดลอกลิงก์แล้ว', 'Link copied'))),
                 );
               }
             },

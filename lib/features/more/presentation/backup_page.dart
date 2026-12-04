@@ -70,7 +70,7 @@ class _BackupPageState extends State<BackupPage> {
       await AppStorage.importBackup(text);
       importController.clear();
       if (!mounted) return;
-      _toast(context.tr('นำข้อมูลกลับมาแล้ว ✅', 'Backup restored ✅'));
+      _toast(context.tr('นำข้อมูลกลับมาแล้ว', 'Backup restored'));
     } on FormatException catch (error) {
       _toast(error.message);
     }

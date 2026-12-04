@@ -127,7 +127,7 @@ class _PayslipPageState extends State<PayslipPage> {
               CrossAxisAlignment.start,
           children: [
             const Text(
-              'อ่านสลิปเงินเดือน 📄',
+              'อ่านสลิปเงินเดือน',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -146,7 +146,7 @@ class _PayslipPageState extends State<PayslipPage> {
             const SizedBox(height: 24),
 
             const Text(
-              '💰 รายรับ',
+              'รายรับ',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -183,7 +183,7 @@ class _PayslipPageState extends State<PayslipPage> {
             const SizedBox(height: 28),
 
             const Text(
-              '📉 รายการหัก',
+              'รายการหัก',
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -273,7 +273,7 @@ class _PayslipPageState extends State<PayslipPage> {
           CrossAxisAlignment.start,
       children: [
         const Text(
-          '📊 สรุปจากสลิปเงินเดือน',
+          'สรุปจากสลิปเงินเดือน',
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -439,7 +439,7 @@ class _PayslipPageState extends State<PayslipPage> {
               CrossAxisAlignment.start,
           children: [
             const Text(
-              '💡 สลิปเงินเดือนควรดูอะไรบ้าง?',
+              'สลิปเงินเดือนควรดูอะไรบ้าง?',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

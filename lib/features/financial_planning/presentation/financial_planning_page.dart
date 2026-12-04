@@ -94,7 +94,7 @@ void didChangeDependencies() {
 
           children: [
             Text(
-              context.tr('วางแผนแบ่งเงิน 💰', 'Budget your salary 💰'),
+              context.tr('วางแผนแบ่งเงิน', 'Budget your salary'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -216,7 +216,7 @@ void didChangeDependencies() {
 
               children: [
                 Text(
-                  context.tr('💡 สิ่งที่ควรทำหลังเริ่มทำงาน', '💡 What to do once you start work'),
+                  context.tr('สิ่งที่ควรทำหลังเริ่มทำงาน', 'What to do once you start work'),
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight:

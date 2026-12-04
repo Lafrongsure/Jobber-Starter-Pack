@@ -51,7 +51,7 @@ class _EmailTemplateDetailPageState
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(context.tr('คัดลอก$labelแล้ว ✅', 'Copied $label ✅')),
+        content: Text(context.tr('คัดลอก$labelแล้ว', 'Copied $label')),
       ),
     );
   }
@@ -195,7 +195,7 @@ class _EmailTemplateDetailPageState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.tr('💡 เคล็ดลับ', '💡 Tips'),
+                    context.tr('เคล็ดลับ', 'Tips'),
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

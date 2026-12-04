@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/emoji_icon.dart';
 
 import '../../../core/i18n/app_language.dart';
 import '../../../core/storage/app_storage.dart';
@@ -96,7 +97,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
             onPressed: () => AppStorage.saveLanguage(
               context.isEnglish ? AppLanguage.th : AppLanguage.en,
             ),
-            child: Text(context.isEnglish ? '🌐 ไทย' : '🌐 EN'),
+            child: Text(context.isEnglish ? 'ไทย' : 'EN'),
           ),
           TextButton(
             onPressed: () => _finish(false),
@@ -153,10 +154,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   Widget _welcomePage(BuildContext context) {
     final points = [
-      context.tr('💰 เงินเดือนจริง ภาษี ประกันสังคม', '💰 Take-home pay, tax, social security'),
-      context.tr('⚖️ สิทธิพนักงานและกฎหมายแรงงาน', '⚖️ Your rights and labor law'),
-      context.tr('✉️ อีเมลงาน เรซูเม่ เตรียมสัมภาษณ์', '✉️ Work emails, resume, interviews'),
-      context.tr('✅ เช็กลิสต์และเตือนวันสำคัญ', '✅ A checklist and deadline reminders'),
+      context.tr('เงินเดือนจริง ภาษี ประกันสังคม', 'Take-home pay, tax, social security'),
+      context.tr('สิทธิพนักงานและกฎหมายแรงงาน', 'Your rights and labor law'),
+      context.tr('อีเมลงาน เรซูเม่ เตรียมสัมภาษณ์', 'Work emails, resume, interviews'),
+      context.tr('เช็กลิสต์และเตือนวันสำคัญ', 'A checklist and deadline reminders'),
     ];
 
     return _OnboardingStep(
@@ -170,11 +171,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
         for (final point in points)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Text(point, style: const TextStyle(fontSize: 16)),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.check_circle_outline, size: 20, color: Theme.of(context).colorScheme.primary),
+                const SizedBox(width: 10),
+                Expanded(child: Text(point, style: const TextStyle(fontSize: 16))),
+              ],
+            ),
           ),
         const SizedBox(height: 12),
         Text(
-          context.tr('🎨 เลือกสีที่ชอบ', '🎨 Pick a color you like'),
+          context.tr('เลือกสีที่ชอบ', 'Pick a color you like'),
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 10),
@@ -187,8 +195,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
         const SizedBox(height: 8),
         Text(
           context.tr(
-            '🔒 ข้อมูลทั้งหมดเก็บในเครื่องนี้เท่านั้น',
-            '🔒 Everything stays on this device.',
+            'ข้อมูลทั้งหมดเก็บในเครื่องนี้เท่านั้น',
+            'Everything stays on this device.',
           ),
           style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
@@ -266,16 +274,16 @@ class _OnboardingPageState extends State<OnboardingPage> {
       children: [
         Text(
           context.tr(
-            '📅 อยากให้มือถือเตือนวันสำคัญ เช่น หมดเขตยื่นภาษี กดปุ่มปฏิทินมุมขวาบนของหน้าเช็กลิสต์',
-            '📅 Want your phone to remind you of deadlines like tax filing? Tap the calendar button at the top of the checklist.',
+            'อยากให้มือถือเตือนวันสำคัญ เช่น หมดเขตยื่นภาษี กดปุ่มปฏิทินมุมขวาบนของหน้าเช็กลิสต์',
+            'Want your phone to remind you of deadlines like tax filing? Tap the calendar button at the top of the checklist.',
           ),
           style: const TextStyle(fontSize: 15, height: 1.5),
         ),
         const SizedBox(height: 12),
         Text(
           context.tr(
-            '🔍 หาเครื่องมือเร็วๆ ใช้ช่องค้นหาที่หน้าหลัก',
-            '🔍 To find a tool fast, use the search box on Home.',
+            'หาเครื่องมือเร็วๆ ใช้ช่องค้นหาที่หน้าหลัก',
+            'To find a tool fast, use the search box on Home.',
           ),
           style: const TextStyle(fontSize: 15, height: 1.5),
         ),
@@ -302,7 +310,7 @@ class _OnboardingStep extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
       children: [
-        Text(emoji, style: const TextStyle(fontSize: 56)),
+        Align(alignment: Alignment.centerLeft, child: EmojiIcon(emoji, size: 36)),
         const SizedBox(height: 12),
         Text(
           title,

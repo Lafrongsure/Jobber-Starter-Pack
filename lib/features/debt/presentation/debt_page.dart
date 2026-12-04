@@ -116,7 +116,7 @@ class _DebtPageState extends State<DebtPage> {
               CrossAxisAlignment.start,
           children: [
             const Text(
-              'จัดการเครดิตและหนี้ 💳',
+              'จัดการเครดิตและหนี้',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -313,7 +313,7 @@ class _DebtPageState extends State<DebtPage> {
               CrossAxisAlignment.start,
           children: [
             const Text(
-              '💡 สิ่งที่ควรรู้เรื่องหนี้',
+              'สิ่งที่ควรรู้เรื่องหนี้',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

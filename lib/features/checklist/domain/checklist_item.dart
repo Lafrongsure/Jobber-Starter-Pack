@@ -72,10 +72,10 @@ class ChecklistItem {
 /// ระดับตามความคืบหน้า
 String checklistLevel(double progress, {bool english = false}) {
   if (progress >= 1) return english ? 'Pro employee 🏆' : 'พนักงานมือโปร 🏆';
-  if (progress >= 0.7) return english ? 'Getting seasoned 😎' : 'เริ่มเก๋า 😎';
-  if (progress >= 0.4) return english ? 'On a roll 🚀' : 'กำลังไปได้สวย 🚀';
-  if (progress > 0) return english ? 'Journey started 🌱' : 'เริ่มออกเดินทาง 🌱';
-  return english ? 'Fresh graduate 🎓' : 'จบใหม่ป้ายแดง 🎓';
+  if (progress >= 0.7) return english ? 'Getting seasoned' : 'เริ่มเก๋า';
+  if (progress >= 0.4) return english ? 'On a roll' : 'กำลังไปได้สวย';
+  if (progress > 0) return english ? 'Journey started' : 'เริ่มออกเดินทาง';
+  return english ? 'Fresh graduate' : 'จบใหม่ป้ายแดง';
 }
 
 List<ChecklistItem> itemsFor(

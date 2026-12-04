@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/number_field.dart';
 import '../../../shared/widgets/field_help.dart';
@@ -175,7 +176,7 @@ class _TaxPageState
           children: [
             const SourceNote(sources: [DataSources.revenueDepartment, DataSources.socialSecurityOffice]),
             Text(
-              context.tr('คำนวณภาษี 🧾', 'Income tax 🧾'),
+              context.tr('คำนวณภาษี', 'Income tax'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight:
@@ -288,7 +289,10 @@ class _TaxPageState
             const SizedBox(height: 32),
 
             if (annualIncome > 0)
-              _buildResult(),
+              ResultShare(
+                title: context.tr('ภาษีเงินได้', 'Income tax'),
+                children: [_buildResult()],
+              ),
           ],
         ),
       ),
@@ -406,9 +410,9 @@ class _TaxPageState
           ),
 
           child: Text(
-            context.tr('💡 ผลลัพธ์นี้เป็นการประมาณการ '
+            context.tr('ผลลัพธ์นี้เป็นการประมาณการ '
             'ภาษีจริงอาจแตกต่างตามสิทธิ '
-            'ค่าลดหย่อน และเงื่อนไขของแต่ละบุคคล', '💡 This is an estimate. Your actual tax may differ depending on your rights, deductions and personal circumstances.'),
+            'ค่าลดหย่อน และเงื่อนไขของแต่ละบุคคล', 'This is an estimate. Your actual tax may differ depending on your rights, deductions and personal circumstances.'),
             textAlign:
                 TextAlign.center,
           ),
@@ -428,13 +432,15 @@ class _TaxPageState
         vertical: 8,
       ),
 
-      child: Row(
-        mainAxisAlignment:
-            MainAxisAlignment.spaceBetween,
-
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 2,
         children: [
-          Expanded(
-            child: Text(
+          Text(
             title,
 
             style: TextStyle(
@@ -449,8 +455,6 @@ class _TaxPageState
                       : FontWeight.normal,
             ),
           ),
-          ),
-          const SizedBox(width: 12),
 
           Text(
             formatBaht(amount),
@@ -466,6 +470,7 @@ class _TaxPageState
             ),
           ),
         ],
+      ),
       ),
     );
   }

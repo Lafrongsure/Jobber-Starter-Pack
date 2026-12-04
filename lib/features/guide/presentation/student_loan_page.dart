@@ -29,7 +29,7 @@ class StudentLoanPage extends StatelessWidget {
             sources: [_studentLoanFund],
           ),
           Text(
-            context.tr('จบแล้วต้องทำอะไรกับ กยศ. 🎓', 'Your student loan after graduation 🎓'),
+            context.tr('จบแล้วต้องทำอะไรกับ กยศ.', 'Your student loan after graduation'),
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),

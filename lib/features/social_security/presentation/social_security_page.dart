@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/number_field.dart';
 import '../../../core/i18n/app_language.dart';
@@ -95,7 +96,7 @@ class _SocialSecurityPageState
               sources: [DataSources.socialSecurityOffice],
             ),
             Text(
-              context.tr('ประกันสังคม 🏥', 'Social security 🏥'),
+              context.tr('ประกันสังคม', 'Social security'),
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -152,7 +153,8 @@ class _SocialSecurityPageState
             const SizedBox(height: 32),
 
             if (employeeContribution > 0)
-              Column(
+              ResultShare(
+                title: context.tr('ประกันสังคม', 'Social security'),
                 children: [
                   _ResultCard(
                     title: context.tr('เงินสมทบของคุณ', 'Your contribution'),
@@ -176,7 +178,7 @@ class _SocialSecurityPageState
 
                   const SizedBox(height: 24),
 
-                  const _BenefitsCard(),
+                  const ExcludeFromShare(child: _BenefitsCard()),
                 ],
               ),
           ],
@@ -327,14 +329,15 @@ class _AnnualRow
           const EdgeInsets.symmetric(
         vertical: 6,
       ),
-      child: Row(
-        mainAxisAlignment:
-            MainAxisAlignment.spaceBetween,
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 2,
         children: [
-          Expanded(
-            child: Text(title),
-          ),
-          const SizedBox(width: 12),
+          Text(title),
           Text(
             formatBaht(amount),
             style: const TextStyle(
@@ -343,6 +346,7 @@ class _AnnualRow
             ),
           ),
         ],
+      ),
       ),
     );
   }
@@ -426,7 +430,7 @@ class _BenefitItem
         children: [
           Icon(icon),
           const SizedBox(width: 12),
-          Text(title),
+          Expanded(child: Text(title)),
         ],
       ),
     );

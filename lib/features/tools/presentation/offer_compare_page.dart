@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
@@ -114,7 +115,11 @@ class _OfferComparePageState extends State<OfferComparePage> {
             icon: const Icon(Icons.compare_arrows),
             label: Text(context.tr('เปรียบเทียบ', 'Compare')),
           ),
-          if (results.isNotEmpty) ..._buildResults(),
+          if (results.isNotEmpty)
+            ResultShare(
+              title: context.tr('เทียบข้อเสนองาน', 'Job offer comparison'),
+              children: _buildResults(),
+            ),
           const SizedBox(height: 24),
         ],
       ),

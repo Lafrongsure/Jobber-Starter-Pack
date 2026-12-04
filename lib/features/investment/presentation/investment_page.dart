@@ -81,7 +81,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'เริ่มต้นลงทุน 📈',
+              'เริ่มต้นลงทุน',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -261,7 +261,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
               CrossAxisAlignment.start,
           children: [
             const Text(
-              '💡 สิ่งที่มือใหม่ควรรู้',
+              'สิ่งที่มือใหม่ควรรู้',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

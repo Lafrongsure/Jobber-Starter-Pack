@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/emoji_icon.dart';
 
 import '../../../core/i18n/app_language.dart';
 
@@ -47,10 +48,7 @@ class FeatureTile extends StatelessWidget {
           horizontal: 16,
           vertical: 8,
         ),
-        leading: Text(
-          item.emoji,
-          style: const TextStyle(fontSize: 28),
-        ),
+        leading: EmojiIcon(item.emoji),
         title: Text(
           context.tr(item.title, item.titleEn),
           style: const TextStyle(fontWeight: FontWeight.bold),

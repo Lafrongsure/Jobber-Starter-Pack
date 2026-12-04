@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/format.dart';
 import '../../../core/config/thai_rates.dart';
 import '../../../shared/utils/input_checks.dart';
@@ -153,7 +154,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
         children: [
           const SourceNote(sources: [DataSources.revenueDepartment]),
           Text(
-            context.tr('ลดหย่อนแล้วประหยัดเท่าไร? 🧮', 'How much do deductions save? 🧮'),
+            context.tr('ลดหย่อนแล้วประหยัดเท่าไร?', 'How much do deductions save?'),
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -181,7 +182,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
               color: Colors.grey.shade600,
             ),
           ),
-          _section(context.tr('👨‍👩‍👧 ครอบครัว', '👨‍👩‍👧 Family')),
+          _section(context.tr('ครอบครัว', 'Family')),
           Row(
             children: [
               Expanded(
@@ -210,7 +211,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
               ),
             ],
           ),
-          _section(context.tr('🛡️ ประกัน', '🛡️ Insurance')),
+          _section(context.tr('ประกัน', 'Insurance')),
           _input(lifeController, context.tr('เบี้ยประกันชีวิต', 'Life insurance premium'), context.tr('ไม่เกิน 100,000', 'Up to 100,000'),
               Icons.favorite_outline, FieldHelp.insurance,
               InputChecks.capped(context, ThaiRates.lifeInsuranceCap)),
@@ -222,7 +223,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
           _input(parentsHealthController, context.tr('เบี้ยประกันสุขภาพพ่อแม่', 'Parents\' health insurance premium'),
               context.tr('ไม่เกิน 15,000', 'Up to 15,000'), Icons.elderly, FieldHelp.insurance,
               InputChecks.capped(context, ThaiRates.parentsHealthInsuranceCap)),
-          _section(context.tr('📈 กองทุน', '📈 Funds')),
+          _section(context.tr('กองทุน', 'Funds')),
           _input(pvdController, context.tr('เงินสะสมกองทุนสำรองเลี้ยงชีพ (ส่วนของเรา)', 'Your provident fund contributions'),
               context.tr('ดูในสลิปเงินเดือน', 'See your payslip'), Icons.savings_outlined, FieldHelp.providentFund,
               InputChecks.percentOfIncome(context, ThaiRates.providentFundRate, _income)),
@@ -234,7 +235,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
           _input(thaiEsgController, 'Thai ESG', context.tr('ไม่เกิน 30% ของรายได้', 'Up to 30% of income'),
               Icons.eco_outlined, FieldHelp.thaiEsg,
               InputChecks.percentOfIncome(context, ThaiRates.thaiEsgRate, _income, cap: ThaiRates.thaiEsgCap)),
-          _section(context.tr('🏠 อื่น ๆ', '🏠 Other')),
+          _section(context.tr('อื่น ๆ', 'Other')),
           _input(homeLoanController, context.tr('ดอกเบี้ยเงินกู้ซื้อบ้าน', 'Home loan interest'),
               context.tr('ไม่เกิน 100,000', 'Up to 100,000'), Icons.home_outlined, FieldHelp.homeLoan,
               InputChecks.capped(context, ThaiRates.homeLoanInterestCap)),
@@ -247,7 +248,11 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
               label: Text(context.tr('คำนวณ', 'Calculate')),
             ),
           ),
-          if (result != null) ..._buildResult(result!),
+          if (result != null)
+            ResultShare(
+              title: context.tr('ลดหย่อนภาษี', 'Tax deductions'),
+              children: _buildResult(result!),
+            ),
           const SizedBox(height: 24),
         ],
       ),
@@ -306,8 +311,8 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
                       _row(context.tr(line.label, line.labelEn), _baht(line.allowed)),
                       if (line.isCapped)
                         Text(
-                          context.tr('⚠️ กรอก ${_baht(line.claimed)} '
-                          'แต่ใช้สิทธิได้แค่นี้ (${line.rule})', '⚠️ You entered ${_baht(line.claimed)} but can only claim this much (${line.ruleEn})'),
+                          context.tr('กรอก ${_baht(line.claimed)} '
+                          'แต่ใช้สิทธิได้แค่นี้ (${line.rule})', 'You entered ${_baht(line.claimed)} but can only claim this much (${line.ruleEn})'),
                           style: const TextStyle(
                             fontSize: 12,
                             color: Colors.deepOrange,
@@ -376,7 +381,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            context.tr('💡 สรุปสำหรับคุณ', '💡 Summary for you'),
+            context.tr('สรุปสำหรับคุณ', 'Summary for you'),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,

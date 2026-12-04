@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/feedback.dart';
 import '../../../shared/widgets/palette_picker.dart';
 import '../../../core/i18n/app_language.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import '../../../core/config/app_info.dart';
 
 import '../../../core/storage/app_storage.dart';
 import '../domain/user_profile.dart';
@@ -104,8 +103,8 @@ class _ProfilePageState extends State<ProfilePage> {
         children: [
           Text(
             isFirstTime
-                ? context.tr('มาทำความรู้จักกันก่อน 👋', "Let's get to know you 👋")
-                : context.tr('ข้อมูลของฉัน 👤', 'My info 👤'),
+                ? context.tr('มาทำความรู้จักกันก่อน', "Let's get to know you 👋")
+                : context.tr('ข้อมูลของฉัน', 'My info'),
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -216,7 +215,7 @@ class _ProfilePageState extends State<ProfilePage> {
           const Divider(),
           const SizedBox(height: 16),
           Text(
-            context.tr('✨ เพิ่มเติม', '✨ More'),
+            context.tr('เพิ่มเติม', 'More'),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -249,22 +248,19 @@ class _ProfilePageState extends State<ProfilePage> {
             context.tr('สำรอง / ย้ายข้อมูล', 'Backup & restore'),
             '/backup',
           ),
-          if (AppInfo.feedbackFormUrl.isNotEmpty)
+          if (feedbackEnabled)
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.feedback_outlined),
               title: Text(context.tr('ส่งความคิดเห็น / แจ้งปัญหา', 'Send feedback / report a problem')),
               trailing: const Icon(Icons.open_in_new, size: 20),
-              onTap: () => launchUrl(
-                Uri.parse(AppInfo.feedbackFormUrl),
-                mode: LaunchMode.externalApplication,
-              ),
+              onTap: () => openFeedback(context),
             ),
           const SizedBox(height: 16),
           const Divider(),
           const SizedBox(height: 16),
           Text(
-            context.tr('🎨 หน้าตาแอป', '🎨 Appearance'),
+            context.tr('หน้าตาแอป', 'Appearance'),
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
@@ -308,7 +304,7 @@ class _ProfilePageState extends State<ProfilePage> {
           const PalettePicker(),
           const SizedBox(height: 24),
           const Text(
-            '🌐 ภาษา / Language',
+            'ภาษา / Language',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,

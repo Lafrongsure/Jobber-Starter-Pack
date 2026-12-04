@@ -63,8 +63,8 @@ class ChecklistPage extends StatelessWidget {
         children: [
           Text(
             profile == null || profile.name.isEmpty
-                ? context.tr('จบแล้วต้องทำอะไรบ้าง? ✅', 'What to do after graduating ✅')
-                : context.tr('สู้ ๆ นะ ${profile.name}! ✅', 'You got this, ${profile.name}! ✅'),
+                ? context.tr('จบแล้วต้องทำอะไรบ้าง?', 'What to do after graduating')
+                : context.tr('สู้ ๆ นะ ${profile.name}!', 'You got this, ${profile.name}!'),
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -125,7 +125,7 @@ class ChecklistPage extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                '${phase.emoji} ${context.tr(phase.label, phase.labelEn)}',
+                context.tr(phase.label, phase.labelEn),
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,

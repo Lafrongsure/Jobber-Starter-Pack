@@ -9,4 +9,8 @@ class AppInfo {
   /// ลิงก์ Google Form สำหรับส่งความคิดเห็น
   /// ปล่อยว่าง = ซ่อนปุ่ม "ส่งความคิดเห็น"
   static const String feedbackFormUrl = '';
+
+  /// รหัสช่อง "หน้าที่เจอปัญหา" ในฟอร์ม เช่น 'entry.123456789'
+  /// ใส่แล้วฟอร์มจะกรอกชื่อหน้าให้อัตโนมัติ (ปล่อยว่างได้)
+  static const String feedbackPageEntry = '';
 }

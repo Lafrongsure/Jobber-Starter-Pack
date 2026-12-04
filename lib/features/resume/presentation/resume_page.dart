@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/emoji_icon.dart';
 import '../../../core/i18n/app_language.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:printing/printing.dart';
@@ -58,21 +59,21 @@ class _SectionInfo {
 }
 
 const _educationInfo = _SectionInfo(
-  '🎓 Education',
+  'Education',
   'B.Sc. Computer Science',
   'Thammasat University',
   '2022 – 2026',
   'GPA 3.45\nRelevant courses: Data Structures, Operating Systems',
 );
 const _experienceInfo = _SectionInfo(
-  '💼 Experience / Internship',
+  'Experience / Internship',
   'Software Engineer Intern',
   'Company name',
   'Jun – Aug 2025',
   'Built a dashboard used by 50+ staff\nReduced report time by 30%',
 );
 const _projectInfo = _SectionInfo(
-  '🛠️ Projects',
+  'Projects',
   'Jobber Starter Pack',
   'Flutter, Node.js',
   '2026',
@@ -195,7 +196,7 @@ class _ResumePageState extends State<ResumePage> {
       MaterialPageRoute(
         builder: (context) => ResumePreviewPage(
           data: sample.data,
-          title: '${sample.emoji} ${context.tr(sample.field, sample.fieldEn)}',
+          title: context.tr(sample.field, sample.fieldEn),
           fileName: 'Sample_Resume.pdf',
           useLabel: context.tr('ใช้เป็นแบบ แล้วแก้เป็นของฉัน', 'Use this as my starting point'),
         ),
@@ -369,7 +370,7 @@ class _ResumePageState extends State<ResumePage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${sample.emoji} ${context.tr(sample.field, sample.fieldEn)}',
+                        context.tr(sample.field, sample.fieldEn),
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                       Text('${sample.data.fullName} · ${sample.data.headline}'),
@@ -441,7 +442,7 @@ class _ResumePageState extends State<ResumePage> {
     if (!mounted || !showMessage) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.tr('บันทึกเรซูเม่แล้ว ✅', 'Resume saved ✅'))),
+      SnackBar(content: Text(context.tr('บันทึกเรซูเม่แล้ว', 'Resume saved'))),
     );
   }
 
@@ -539,7 +540,7 @@ class _ResumePageState extends State<ResumePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.tr('💡 ยังไม่รู้จะเขียนยังไง?', '💡 Not sure what to write?'),
+                    context.tr('ยังไม่รู้จะเขียนยังไง?', 'Not sure what to write?'),
                     style: TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
@@ -561,7 +562,7 @@ class _ResumePageState extends State<ResumePage> {
                     children: [
                       for (final sample in resumeSamples)
                         ActionChip(
-                          avatar: Text(sample.emoji),
+                          avatar: EmojiIcon(sample.emoji, size: 18, boxed: false),
                           label: Text(context.tr(sample.field, sample.fieldEn)),
                           onPressed: () => _previewSample(sample),
                         ),
@@ -597,14 +598,14 @@ class _ResumePageState extends State<ResumePage> {
           Text(
             switch (template) {
               ResumeTemplate.classic => context.tr(
-                  '📄 เรียบที่สุด ชื่ออยู่กลาง ตัวหนังสือบนพื้นขาว ระบบคัดเรซูเม่อ่านง่าย เหมาะกับบัญชี การเงิน ราชการ',
-                  '📄 Simplest: centred name, text on white. Easy for screening software. Good for finance or government.'),
+                  'เรียบที่สุด ชื่ออยู่กลาง ตัวหนังสือบนพื้นขาว ระบบคัดเรซูเม่อ่านง่าย เหมาะกับบัญชี การเงิน ราชการ',
+                  'Simplest: centred name, text on white. Easy for screening software. Good for finance or government.'),
               ResumeTemplate.modern => context.tr(
-                  '📐 แถบสีด้านซ้ายใส่ช่องทางติดต่อและทักษะ เนื้อหาหลักด้านขวา ดูทันสมัย เหมาะกับไอที ดีไซน์',
-                  '📐 Colored left sidebar for contact and skills, main content on the right. Good for tech or design.'),
+                  'แถบสีด้านซ้ายใส่ช่องทางติดต่อและทักษะ เนื้อหาหลักด้านขวา ดูทันสมัย เหมาะกับไอที ดีไซน์',
+                  'Colored left sidebar for contact and skills, main content on the right. Good for tech or design.'),
               ResumeTemplate.banner => context.tr(
-                  '🎨 แถบสีเต็มด้านบน ชื่อตัวขาวเด่น ทักษะเป็นป้ายสี เหมาะกับการตลาด ธุรกิจ วิศวกรรม',
-                  '🎨 Full-width color band at the top with your name in white, skills as tags. Good for marketing, business, engineering.'),
+                  'แถบสีเต็มด้านบน ชื่อตัวขาวเด่น ทักษะเป็นป้ายสี เหมาะกับการตลาด ธุรกิจ วิศวกรรม',
+                  'Full-width color band at the top with your name in white, skills as tags. Good for marketing, business, engineering.'),
             },
             style: TextStyle(
               fontSize: 13,
@@ -665,7 +666,7 @@ class _ResumePageState extends State<ResumePage> {
               'See ${template.label} in this color (sample content)',
             )),
           ),
-          _heading('👤 About you'),
+          _heading('About you'),
           _photoPicker(context),
           _text(fullName, 'Full name', 'Somchai Jaidee'),
           _text(headline, 'Job title / headline', 'Junior Flutter Developer'),
@@ -687,7 +688,7 @@ class _ResumePageState extends State<ResumePage> {
           ..._entrySection(_experienceInfo, experience),
           ..._entrySection(_projectInfo, projects),
           ..._entrySection(_educationInfo, education),
-          _heading('⚡ Skills'),
+          _heading('Skills'),
           _text(skills, 'Skills (comma separated)', 'Flutter, Dart, Python, SQL, Git'),
           _text(languages, 'Languages', 'Thai (Native), English (Intermediate)'),
           const SizedBox(height: 16),

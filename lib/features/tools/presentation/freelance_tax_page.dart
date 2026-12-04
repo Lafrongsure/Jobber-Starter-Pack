@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
@@ -136,7 +137,9 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
             icon: const Icon(Icons.calculate),
             label: Text(context.tr('คำนวณ', 'Calculate')),
           ),
-          if (r != null) ...[
+          if (r != null) ResultShare(
+            title: context.tr('ภาษีฟรีแลนซ์', 'Freelance tax'),
+            children: [
             const SizedBox(height: 24),
             Card(
               color: (r.isRefund ? Colors.green : Colors.orange)
@@ -147,7 +150,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
                   children: [
                     Text(
                       r.isRefund
-                          ? context.tr('ได้เงินคืน 🎉', 'Refund due 🎉')
+                          ? context.tr('ได้เงินคืน', 'Refund due')
                           : (r.balance == 0
                               ? context.tr('พอดี ไม่ต้องจ่ายเพิ่ม', 'Exactly right, nothing more to pay')
                               : context.tr('ต้องจ่ายเพิ่ม', 'Tax to pay')),
@@ -181,14 +184,14 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
                 ),
               ),
             ),
-          ],
+          ]),
           const SizedBox(height: 16),
           InfoBox(
             context.tr('💡 คิดเป็นเงินได้ประเภท 40(2) (ค่าจ้างทำงาน ค่าบริการ) ซึ่งหักค่าใช้จ่ายได้ 50% '
             'รวมกับเงินเดือนไม่เกิน 100,000 บาท\n'
             'งานบางประเภทอาจเป็นเงินได้ 40(8) ที่หักค่าใช้จ่ายต่างออกไป\n'
             'ฟรีแลนซ์ยื่นแบบ ภ.ง.ด.90 และต้องเก็บหนังสือ 50 ทวิ จากผู้ว่าจ้างทุกงาน '
-            'ถ้าได้คืน สรรพากรจะโอนเข้าบัญชีพร้อมเพย์ที่ผูกเลขบัตรประชาชน', '💡 Treated as 40(2) income (fees for work or services), which allows a 50% expense deduction, capped at 100,000 baht together with salary.\nSome work may count as 40(8) income with different expense rules.\nFreelancers file PND 90 and need a 50 Tawi from every client. Refunds go to the PromptPay account linked to your ID number.'),
+            'ถ้าได้คืน สรรพากรจะโอนเข้าบัญชีพร้อมเพย์ที่ผูกเลขบัตรประชาชน', 'Treated as 40(2) income (fees for work or services), which allows a 50% expense deduction, capped at 100,000 baht together with salary.\nSome work may count as 40(8) income with different expense rules.\nFreelancers file PND 90 and need a 50 Tawi from every client. Refunds go to the PromptPay account linked to your ID number.'),
           ),
         ],
       ),

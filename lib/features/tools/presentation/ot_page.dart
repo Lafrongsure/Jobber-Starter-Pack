@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/field_help.dart';
 import '../../../core/i18n/app_language.dart';
@@ -142,7 +143,9 @@ class _OtPageState extends State<OtPage> {
             icon: const Icon(Icons.calculate),
             label: Text(context.tr('คำนวณ', 'Calculate')),
           ),
-          if (r != null) ...[
+          if (r != null) ResultShare(
+            title: context.tr('ค่า OT', 'Overtime pay'),
+            children: [
             const SizedBox(height: 24),
             Card(
               child: Padding(
@@ -168,7 +171,7 @@ class _OtPageState extends State<OtPage> {
                 ),
               ),
             ),
-          ],
+          ]),
           const SizedBox(height: 16),
           InfoBox(
             context.tr('💡 ลูกจ้างรายเดือน ค่าจ้างต่อชั่วโมง = เงินเดือน ÷ 30 ÷ ชั่วโมงทำงานต่อวัน\n'

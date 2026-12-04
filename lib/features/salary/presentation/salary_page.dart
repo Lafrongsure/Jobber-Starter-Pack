@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/result_share.dart';
 import '../../../shared/utils/input_checks.dart';
 import '../../../shared/widgets/number_field.dart';
 import '../../../core/i18n/app_language.dart';
@@ -157,7 +158,7 @@ class _SalaryPageState extends State<SalaryPage> {
           children: [
             const SourceNote(sources: [DataSources.revenueDepartment, DataSources.socialSecurityOffice]),
             Text(
-              context.tr('เงินเดือนสุทธิ 💰', 'Net salary 💰'),
+              context.tr('เงินเดือนสุทธิ', 'Net salary'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -219,7 +220,10 @@ class _SalaryPageState extends State<SalaryPage> {
             const SizedBox(height: 32),
 
             if (salary > 0)
-              _buildResult(),
+              ResultShare(
+                title: context.tr('เงินเดือนสุทธิ', 'Take-home pay'),
+                children: [_buildResult()],
+              ),
           ],
         ),
       ),
@@ -394,10 +398,10 @@ SizedBox(
           ),
 
           child: Text(
-            context.tr('💡 เงินเดือนสุทธิเป็นค่าประมาณ '
+            context.tr('เงินเดือนสุทธิเป็นค่าประมาณ '
             'จากข้อมูลที่กรอก '
             'ภาษีจริงอาจแตกต่างตามค่าลดหย่อน '
-            'และเงื่อนไขส่วนบุคคล', '💡 Take-home pay is an estimate from what you entered. Your actual tax may differ depending on deductions and personal circumstances.'),
+            'และเงื่อนไขส่วนบุคคล', 'Take-home pay is an estimate from what you entered. Your actual tax may differ depending on deductions and personal circumstances.'),
             textAlign:
                 TextAlign.center,
           ),
@@ -417,13 +421,15 @@ SizedBox(
         vertical: 8,
       ),
 
-      child: Row(
-        mainAxisAlignment:
-            MainAxisAlignment.spaceBetween,
-
+      child: SizedBox(
+        width: double.infinity,
+        child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 2,
         children: [
-          Expanded(
-            child: Text(
+          Text(
             title,
 
             style: TextStyle(
@@ -436,8 +442,6 @@ SizedBox(
                       : FontWeight.normal,
             ),
           ),
-          ),
-          const SizedBox(width: 12),
 
           Text(
             formatBaht(amount),
@@ -451,6 +455,7 @@ SizedBox(
             ),
           ),
         ],
+      ),
       ),
     );
   }

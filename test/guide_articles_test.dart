@@ -38,6 +38,6 @@ void main() {
     );
 
     expect(find.text('ยื่นภาษีออนไลน์'), findsOneWidget);
-    expect(find.text('📅 ยื่นเมื่อไร ใครต้องยื่น'), findsOneWidget);
+    expect(find.text('ยื่นเมื่อไร ใครต้องยื่น'), findsOneWidget);
   });
 }

@@ -47,7 +47,7 @@ class _EmailTemplatesPageState
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            context.tr('เขียนอีเมลงานให้เป็น ✉️', 'Write work emails with confidence ✉️'),
+            context.tr('เขียนอีเมลงานให้เป็น', 'Write work emails with confidence'),
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,

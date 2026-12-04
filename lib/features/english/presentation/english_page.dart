@@ -103,7 +103,7 @@ class _EnglishPageState extends State<EnglishPage> {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text(
-          'คัดลอกประโยคแล้ว 📋',
+          'คัดลอกประโยคแล้ว',
         ),
       ),
     );
@@ -129,7 +129,7 @@ class _EnglishPageState extends State<EnglishPage> {
               CrossAxisAlignment.start,
           children: [
             const Text(
-              'ภาษาอังกฤษในการทำงาน 🇬🇧',
+              'ภาษาอังกฤษในการทำงาน',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -269,7 +269,7 @@ class _EnglishPageState extends State<EnglishPage> {
               CrossAxisAlignment.start,
           children: [
             const Text(
-              '💡 เทคนิคใช้ภาษาอังกฤษในการทำงาน',
+              'เทคนิคใช้ภาษาอังกฤษในการทำงาน',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

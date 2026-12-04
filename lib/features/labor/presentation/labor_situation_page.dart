@@ -25,7 +25,7 @@ class LaborSituationPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            '${situation.emoji} ${situation.title}',
+            situation.title,
             style: const TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.bold,
@@ -38,7 +38,7 @@ class LaborSituationPage extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Text(
-            context.tr('⚖️ กฎหมายว่ายังไง', '⚖️ What the law says'),
+            context.tr('กฎหมายว่ายังไง', 'What the law says'),
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -71,7 +71,7 @@ class LaborSituationPage extends StatelessWidget {
             ),
           const SizedBox(height: 16),
           Text(
-            context.tr('✅ ควรทำอะไรต่อ', '✅ What to do next'),
+            context.tr('ควรทำอะไรต่อ', 'What to do next'),
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,

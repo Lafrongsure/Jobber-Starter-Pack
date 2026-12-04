@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/emoji_icon.dart';
 import '../../../core/i18n/app_language.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -45,10 +46,7 @@ class LinksPage extends StatelessWidget {
               Card(
                 margin: const EdgeInsets.only(bottom: 10),
                 child: ListTile(
-                  leading: Text(
-                    link.emoji,
-                    style: const TextStyle(fontSize: 24),
-                  ),
+                  leading: EmojiIcon(link.emoji, size: 22),
                   title: Text(
                     link.title,
                     style: const TextStyle(fontWeight: FontWeight.bold),

@@ -9,15 +9,15 @@ const taxFilingGuide = GuideArticle(
   id: 'tax_filing',
   title: 'ยื่นภาษีออนไลน์',
   titleEn: 'Filing your tax online',
-  heading: 'ยื่นภาษีครั้งแรก ทีละขั้น 🧾',
-  headingEn: 'Your first tax return, step by step 🧾',
+  heading: 'ยื่นภาษีครั้งแรก ทีละขั้น',
+  headingEn: 'Your first tax return, step by step',
   sourceLabel: 'ขั้นตอนตามระบบ e-Filing ของกรมสรรพากร',
   sourceLabelEn: 'Based on the Revenue Department e-Filing system',
   sources: [DataSources.revenueDepartment],
   sections: [
     GuideSection(
-      title: '📅 ยื่นเมื่อไร ใครต้องยื่น',
-      titleEn: '📅 When and who',
+      title: 'ยื่นเมื่อไร ใครต้องยื่น',
+      titleEn: 'When and who',
       points: [
         'ยื่นภาษีของปีที่แล้วช่วง 1 ม.ค. – 31 มี.ค. ถ้ายื่นออนไลน์มักได้ขยายถึงประมาณ 8 เม.ย. (เช็กวันจริงที่เว็บกรมสรรพากรทุกปี)',
         'คนโสดที่มีเงินเดือนทั้งปีเกิน 120,000 บาท ต้องยื่น แม้คำนวณแล้วไม่ต้องเสียภาษีเลยก็ตาม',
@@ -30,8 +30,8 @@ const taxFilingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '📝 ภ.ง.ด.91 กับ ภ.ง.ด.90 ต่างกันยังไง',
-      titleEn: '📝 PND 91 vs PND 90',
+      title: 'ภ.ง.ด.91 กับ ภ.ง.ด.90 ต่างกันยังไง',
+      titleEn: 'PND 91 vs PND 90',
       points: [
         'ภ.ง.ด.91: มีรายได้จากเงินเดือนอย่างเดียว (เงินได้ประเภท 40(1)) พนักงานประจำส่วนใหญ่ใช้แบบนี้',
         'ภ.ง.ด.90: มีรายได้อื่นด้วย เช่น งานฟรีแลนซ์ 40(2) ค่าเช่า ขายของ หรือทำงานประจำแล้วรับฟรีแลนซ์เสริม',
@@ -44,8 +44,8 @@ const taxFilingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🗂️ เตรียมก่อนยื่น',
-      titleEn: '🗂️ What to prepare',
+      title: 'เตรียมก่อนยื่น',
+      titleEn: 'What to prepare',
       points: [
         'หนังสือรับรองการหักภาษี ณ ที่จ่าย (50 ทวิ) ขอจาก HR ได้ช่วง ม.ค. – ก.พ. ฟรีแลนซ์ต้องขอจากผู้ว่าจ้างทุกราย',
         'เอกสารลดหย่อน: เบี้ยประกันชีวิต/สุขภาพ กองทุน SSF/RMF/ThaiESG เงินบริจาค (ถ้าบริจาคผ่าน e-Donation ระบบดึงให้อัตโนมัติ)',
@@ -60,8 +60,8 @@ const taxFilingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🔐 ขั้นที่ 1: เข้าสู่ระบบ',
-      titleEn: '🔐 Step 1: Log in',
+      title: 'ขั้นที่ 1: เข้าสู่ระบบ',
+      titleEn: 'Step 1: Log in',
       points: [
         'เข้าเว็บ efiling.rd.go.th หรือแอป RD Smart Tax (เหมาะกับคนที่มีแค่เงินเดือน)',
         'ครั้งแรกให้สมัครสมาชิกด้วยเลขบัตรประชาชน 13 หลัก หรือเข้าสู่ระบบผ่านแอป ThaID',
@@ -74,8 +74,8 @@ const taxFilingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '✍️ ขั้นที่ 2: กรอกรายได้จาก 50 ทวิ',
-      titleEn: '✍️ Step 2: Enter income from your 50 Tawi',
+      title: 'ขั้นที่ 2: กรอกรายได้จาก 50 ทวิ',
+      titleEn: 'Step 2: Enter income from your 50 Tawi',
       intro: 'ระบบมักดึงข้อมูลที่บริษัทส่งไว้มาให้แล้ว หน้าที่เราคือเทียบกับ 50 ทวิ ว่าตรงกัน',
       introEn: 'The system often pre-fills what your employer reported. Your job is to check it against the 50 Tawi.',
       points: [
@@ -92,8 +92,8 @@ const taxFilingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🧮 ขั้นที่ 3: ใส่ลดหย่อนแล้วตรวจยอด',
-      titleEn: '🧮 Step 3: Add deductions and check',
+      title: 'ขั้นที่ 3: ใส่ลดหย่อนแล้วตรวจยอด',
+      titleEn: 'Step 3: Add deductions and check',
       points: [
         'ลดหย่อนส่วนตัว 60,000 บาท ระบบใส่ให้อัตโนมัติ',
         'ใส่เงินสมทบประกันสังคมที่จ่ายจริงทั้งปี',
@@ -106,8 +106,8 @@ const taxFilingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '💸 ขั้นที่ 4: ยื่น แล้วรอเงินคืนหรือจ่ายเพิ่ม',
-      titleEn: '💸 Step 4: Submit, then get a refund or pay',
+      title: 'ขั้นที่ 4: ยื่น แล้วรอเงินคืนหรือจ่ายเพิ่ม',
+      titleEn: 'Step 4: Submit, then get a refund or pay',
       points: [
         'ถ้าภาษีที่ถูกหักไว้มากกว่าที่ต้องจ่าย ให้เลือก "ขอคืนภาษี" เงินจะโอนเข้าพร้อมเพย์ที่ผูกเลขบัตรประชาชน',
         'ถ้าไม่ติดการตรวจสอบมักได้คืนภายในไม่กี่วันทำการ ถ้าถูกขอเอกสารเพิ่ม ให้อัปโหลดผ่านเมนู D-MyTax ในเว็บกรมสรรพากร',
@@ -122,8 +122,8 @@ const taxFilingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '⚠️ พลาดบ่อย',
-      titleEn: '⚠️ Common mistakes',
+      title: 'พลาดบ่อย',
+      titleEn: 'Common mistakes',
       points: [
         'คิดว่าเงินเดือนน้อยไม่ต้องยื่น ทั้งที่รายได้ทั้งปีเกินเกณฑ์',
         'ลืมกรอก 50 ทวิ จากงานพาร์ตไทม์หรือฟรีแลนซ์',
@@ -136,8 +136,8 @@ const taxFilingGuide = GuideArticle(
       ],
     ),
   ],
-  tip: '📞 สงสัยเรื่องภาษี โทรศูนย์สารนิเทศสรรพากร 1161',
-  tipEn: '📞 Questions about tax? Call the Revenue Department hotline 1161.',
+  tip: 'สงสัยเรื่องภาษี โทรศูนย์สารนิเทศสรรพากร 1161',
+  tipEn: 'Questions about tax? Call the Revenue Department hotline 1161.',
   actions: [
     GuideAction('/tax', 'คำนวณภาษีก่อนยื่น', 'Calculate your tax first'),
     GuideAction('/tax-deduction', 'วางแผนลดหย่อน', 'Plan deductions'),
@@ -150,15 +150,15 @@ const socialSecurityBenefitsGuide = GuideArticle(
   id: 'sso_benefits',
   title: 'สิทธิประกันสังคม',
   titleEn: 'Social security benefits',
-  heading: 'จ่ายประกันสังคมทุกเดือน ใช้สิทธิอะไรได้บ้าง 🏥',
-  headingEn: 'You pay every month. Here is what you get 🏥',
+  heading: 'จ่ายประกันสังคมทุกเดือน ใช้สิทธิอะไรได้บ้าง',
+  headingEn: 'You pay every month. Here is what you get',
   sourceLabel: 'สิทธิผู้ประกันตนมาตรา 33 ตรวจล่าสุด ธ.ค. 2569',
   sourceLabelEn: 'Section 33 benefits, last checked Dec 2026',
   sources: [DataSources.socialSecurityOffice],
   sections: [
     GuideSection(
-      title: '📱 เริ่มจากโหลดแอป',
-      titleEn: '📱 Start with the app',
+      title: 'เริ่มจากโหลดแอป',
+      titleEn: 'Start with the app',
       points: [
         'โหลดแอป SSO Plus (เดิมชื่อ SSO Connect) หรือ LINE @ssothai ลงทะเบียนด้วยเลขบัตรประชาชน',
         'ดูได้ว่าโรงพยาบาลของเราคือที่ไหน และบริษัทส่งเงินสมทบให้ครบทุกเดือนไหม',
@@ -171,8 +171,8 @@ const socialSecurityBenefitsGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🏥 รักษาพยาบาล',
-      titleEn: '🏥 Medical care',
+      title: 'รักษาพยาบาล',
+      titleEn: 'Medical care',
       intro: 'ใช้สิทธิได้เมื่อส่งเงินสมทบครบ 3 เดือนภายใน 15 เดือนก่อนรักษา',
       introEn: 'Available once you have paid 3 months of contributions within the 15 months before treatment.',
       points: [
@@ -187,8 +187,8 @@ const socialSecurityBenefitsGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🦷 ทำฟัน',
-      titleEn: '🦷 Dental care',
+      title: 'ทำฟัน',
+      titleEn: 'Dental care',
       points: [
         'คลินิก/โรงพยาบาลเอกชนที่ร่วมโครงการ: อุดฟัน ขูดหินปูน ถอนฟัน วงเงิน 900 บาทต่อปี ไม่ต้องสำรองจ่าย',
         'โรงพยาบาลรัฐ: ทำฟันพื้นฐานได้โดยไม่จำกัดวงเงิน 900 บาท',
@@ -203,8 +203,8 @@ const socialSecurityBenefitsGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🔄 เปลี่ยนโรงพยาบาล',
-      titleEn: '🔄 Changing hospital',
+      title: 'เปลี่ยนโรงพยาบาล',
+      titleEn: 'Changing hospital',
       points: [
         'เปลี่ยนประจำปีได้ปีละครั้ง ช่วงประมาณกลาง ธ.ค. – 31 มี.ค. ผ่านแอปหรือเว็บ sso.go.th',
         'เลือกโรงพยาบาลใกล้ที่พักหรือที่ทำงาน ในจังหวัดที่ทำงานหรือที่อยู่',
@@ -217,8 +217,8 @@ const socialSecurityBenefitsGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '💰 เงินที่ได้ในกรณีอื่น',
-      titleEn: '💰 Other cash benefits',
+      title: 'เงินที่ได้ในกรณีอื่น',
+      titleEn: 'Other cash benefits',
       points: [
         'ว่างงาน (ลาออก/ถูกเลิกจ้าง): ได้เงินทดแทนเมื่อส่งเงินสมทบครบ 6 เดือนใน 15 เดือน',
         'คลอดบุตร สงเคราะห์บุตร ทุพพลภาพ และเสียชีวิต',
@@ -231,8 +231,8 @@ const socialSecurityBenefitsGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🚪 ถ้าออกจากงาน',
-      titleEn: '🚪 If you leave your job',
+      title: 'ถ้าออกจากงาน',
+      titleEn: 'If you leave your job',
       points: [
         'ยังรักษาพยาบาลได้ต่ออีก 6 เดือนหลังออกจากงาน',
         'ขึ้นทะเบียนว่างงานภายใน 30 วัน เพื่อรับเงินทดแทน',
@@ -245,8 +245,8 @@ const socialSecurityBenefitsGuide = GuideArticle(
       ],
     ),
   ],
-  tip: '📞 สายด่วนประกันสังคม 1506',
-  tipEn: '📞 Social Security Office hotline: 1506',
+  tip: 'สายด่วนประกันสังคม 1506',
+  tipEn: 'Social Security Office hotline: 1506',
   actions: [
     GuideAction('/social-security', 'คำนวณเงินสมทบ', 'Calculate contributions'),
     GuideAction('/tools/unemployment', 'คำนวณเงินทดแทนว่างงาน', 'Unemployment benefit calculator'),
@@ -258,15 +258,15 @@ const probationGuide = GuideArticle(
   id: 'probation',
   title: 'ช่วงทดลองงาน',
   titleEn: 'Probation period',
-  heading: 'ทดลองงานยังไงให้ผ่าน และรู้สิทธิตัวเอง 💼',
-  headingEn: 'Passing probation and knowing your rights 💼',
+  heading: 'ทดลองงานยังไงให้ผ่าน และรู้สิทธิตัวเอง',
+  headingEn: 'Passing probation and knowing your rights',
   sourceLabel: 'พ.ร.บ.คุ้มครองแรงงาน พ.ศ. 2541 มาตรา 17, 17/1, 118',
   sourceLabelEn: 'Labor Protection Act B.E. 2541, sections 17, 17/1, 118',
   sources: [DataSources.laborProtection],
   sections: [
     GuideSection(
-      title: '⚖️ ทดลองงาน = ลูกจ้างเต็มตัว',
-      titleEn: '⚖️ On probation, you are still an employee',
+      title: 'ทดลองงาน = ลูกจ้างเต็มตัว',
+      titleEn: 'On probation, you are still an employee',
       points: [
         'กฎหมายไม่มีสถานะพิเศษสำหรับคนทดลองงาน ได้ค่าจ้างขั้นต่ำ ค่า OT วันหยุด และประกันสังคมเหมือนพนักงานคนอื่น',
         'ลาป่วยได้ตามจริง ได้ค่าจ้างไม่เกิน 30 วันทำงานต่อปี',
@@ -279,8 +279,8 @@ const probationGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🔢 ทำไมหลายที่ทดลองงาน 119 วัน',
-      titleEn: '🔢 Why so many companies use 119 days',
+      title: 'ทำไมหลายที่ทดลองงาน 119 วัน',
+      titleEn: 'Why so many companies use 119 days',
       points: [
         'ทำงานติดต่อกันครบ 120 วันขึ้นไปแล้วถูกเลิกจ้างโดยไม่ได้ทำผิด ต้องได้ค่าชดเชยอย่างน้อย 30 วัน (มาตรา 118)',
         'บริษัทจึงมักประเมินให้จบก่อนวันที่ 120',
@@ -293,8 +293,8 @@ const probationGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🚪 ถ้าไม่ผ่านโปร',
-      titleEn: '🚪 If you do not pass',
+      title: 'ถ้าไม่ผ่านโปร',
+      titleEn: 'If you do not pass',
       points: [
         'บริษัทต้องบอกเลิกจ้างล่วงหน้าเป็นหนังสือ ภายในหรือก่อนวันจ่ายเงินเดือนงวดหนึ่ง ให้มีผลในงวดถัดไป',
         'ถ้าให้ออกทันทีโดยไม่บอกล่วงหน้า ต้องจ่ายค่าจ้างแทนการบอกกล่าวล่วงหน้าในวันที่ให้ออก (มาตรา 17/1)',
@@ -309,8 +309,8 @@ const probationGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '✅ ทำยังไงให้ผ่านโปร',
-      titleEn: '✅ How to pass',
+      title: 'ทำยังไงให้ผ่านโปร',
+      titleEn: 'How to pass',
       points: [
         'สัปดาห์แรก ถามหัวหน้าตรงๆ ว่าวัดผลการทดลองงานจากอะไร ต้องทำอะไรให้ได้ภายใน 30/60/90 วัน',
         'ขอนัดคุยฟีดแบ็กกลางทาง (ประมาณวันที่ 45–60) จะได้แก้ทันก่อนประเมินจริง',
@@ -325,8 +325,8 @@ const probationGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '📁 เก็บหลักฐานไว้',
-      titleEn: '📁 Keep records',
+      title: 'เก็บหลักฐานไว้',
+      titleEn: 'Keep records',
       points: [
         'สำเนาสัญญาจ้าง สลิปเงินเดือน และอีเมลเรื่องผลประเมิน',
         'ถ้าถูกเลิกจ้าง ขอหนังสือเลิกจ้างและหนังสือรับรองการทำงาน',
@@ -337,8 +337,8 @@ const probationGuide = GuideArticle(
       ],
     ),
   ],
-  tip: '⚠️ ข้อมูลนี้เป็นภาพรวมของกฎหมาย ไม่ใช่คำปรึกษาทางกฎหมาย ถ้ามีข้อพิพาทจริงให้ปรึกษาสายด่วน 1546 หรือทนายความ',
-  tipEn: '⚠️ This is a general overview of the law, not legal advice. For a real dispute, call 1546 or consult a lawyer.',
+  tip: 'ข้อมูลนี้เป็นภาพรวมของกฎหมาย ไม่ใช่คำปรึกษาทางกฎหมาย ถ้ามีข้อพิพาทจริงให้ปรึกษาสายด่วน 1546 หรือทนายความ',
+  tipEn: 'This is a general overview of the law, not legal advice. For a real dispute, call 1546 or consult a lawyer.',
   actions: [
     GuideAction('/labor', 'เปิดกฎหมายแรงงาน', 'Open labor law'),
     GuideAction('/email-templates', 'อีเมลขอฟีดแบ็ก/คุยกับหัวหน้า', 'Emails to your manager'),
@@ -351,15 +351,15 @@ const resigningGuide = GuideArticle(
   id: 'resigning',
   title: 'ลาออกและเปลี่ยนงาน',
   titleEn: 'Resigning and changing jobs',
-  heading: 'ลาออกให้เรียบร้อย ไม่เสียสิทธิ 🚪',
-  headingEn: 'Leaving a job without losing out 🚪',
+  heading: 'ลาออกให้เรียบร้อย ไม่เสียสิทธิ',
+  headingEn: 'Leaving a job without losing out',
   sourceLabel: 'พ.ร.บ.คุ้มครองแรงงาน มาตรา 17, 67 และข้อมูลประกันสังคม',
   sourceLabelEn: 'Labor Protection Act sections 17 and 67, and social security rules',
   sources: [DataSources.laborProtection, DataSources.socialSecurityOffice],
   sections: [
     GuideSection(
-      title: '📅 แจ้งล่วงหน้าเท่าไร',
-      titleEn: '📅 How much notice',
+      title: 'แจ้งล่วงหน้าเท่าไร',
+      titleEn: 'How much notice',
       points: [
         'ตามกฎหมาย ลูกจ้างที่ลาออกต้องแจ้งเป็นหนังสือก่อนหรือในวันจ่ายเงินเดือนงวดหนึ่ง ให้มีผลในงวดถัดไป (ประมาณ 1 เดือน)',
         'หลายบริษัทเขียนในสัญญาว่าต้องแจ้ง 30 วัน ดูสัญญาของตัวเองแล้วทำตามนั้น',
@@ -372,8 +372,8 @@ const resigningGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '✉️ บอกยังไงให้ดูเป็นมืออาชีพ',
-      titleEn: '✉️ Doing it professionally',
+      title: 'บอกยังไงให้ดูเป็นมืออาชีพ',
+      titleEn: 'Doing it professionally',
       points: [
         'บอกหัวหน้าด้วยตัวเองก่อน แล้วค่อยส่งจดหมายหรืออีเมลลาออกเป็นหลักฐาน',
         'ระบุวันทำงานวันสุดท้ายให้ชัด',
@@ -388,8 +388,8 @@ const resigningGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '📄 ขอก่อนวันสุดท้าย',
-      titleEn: '📄 Ask for these before your last day',
+      title: 'ขอก่อนวันสุดท้าย',
+      titleEn: 'Ask for these before your last day',
       points: [
         'หนังสือรับรองการทำงาน: นายจ้างต้องออกให้เมื่อสัญญาจ้างสิ้นสุด ใช้ตอนสมัครงานใหม่',
         '50 ทวิ ของรายได้ปีนี้ เอาไว้ยื่นภาษีรวมกับที่ทำงานใหม่',
@@ -404,8 +404,8 @@ const resigningGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '💰 กองทุนสำรองเลี้ยงชีพ (PVD)',
-      titleEn: '💰 Provident fund (PVD)',
+      title: 'กองทุนสำรองเลี้ยงชีพ (PVD)',
+      titleEn: 'Provident fund (PVD)',
       intro: 'ถ้าบริษัทมี PVD เลือกได้ประมาณนี้ เงื่อนไขแต่ละกองทุนต่างกัน ถาม HR ก่อน',
       introEn: 'If your company has a provident fund, these are the usual choices. Rules differ by fund, so ask HR.',
       points: [
@@ -420,8 +420,8 @@ const resigningGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🏥 ประกันสังคมช่วงว่างงาน',
-      titleEn: '🏥 Social security between jobs',
+      title: 'ประกันสังคมช่วงว่างงาน',
+      titleEn: 'Social security between jobs',
       points: [
         'ใช้สิทธิรักษาพยาบาลต่อได้อีก 6 เดือน',
         'ยังไม่มีงานใหม่ ขึ้นทะเบียนว่างงานภายใน 30 วัน ลาออกเองได้ 30% ของค่าจ้าง สูงสุด 90 วัน',
@@ -434,8 +434,8 @@ const resigningGuide = GuideArticle(
       ],
     ),
   ],
-  tip: '💡 อย่าลาออกก่อนได้สัญญาจ้างที่ใหม่เป็นลายลักษณ์อักษร และเผื่อเงินสำรองไว้อย่างน้อย 1–2 เดือนเผื่อเงินเดือนงวดแรกที่ใหม่ออกช้า',
-  tipEn: '💡 Do not resign before you have the new contract in writing, and keep 1–2 months of savings in case your first salary at the new job arrives late.',
+  tip: 'อย่าลาออกก่อนได้สัญญาจ้างที่ใหม่เป็นลายลักษณ์อักษร และเผื่อเงินสำรองไว้อย่างน้อย 1–2 เดือนเผื่อเงินเดือนงวดแรกที่ใหม่ออกช้า',
+  tipEn: 'Do not resign before you have the new contract in writing, and keep 1–2 months of savings in case your first salary at the new job arrives late.',
   actions: [
     GuideAction('/email-templates', 'เทมเพลตจดหมายลาออก', 'Resignation letter template'),
     GuideAction('/tools/unemployment', 'คำนวณเงินทดแทนว่างงาน', 'Unemployment benefit calculator'),
@@ -448,15 +448,15 @@ const scamGuide = GuideArticle(
   id: 'scams',
   title: 'รู้ทันมิจฉาชีพ',
   titleEn: 'Avoiding scams',
-  heading: 'กลโกงที่ชอบหลอกเด็กจบใหม่ 🚨',
-  headingEn: 'Scams that target new graduates 🚨',
+  heading: 'กลโกงที่ชอบหลอกเด็กจบใหม่',
+  headingEn: 'Scams that target new graduates',
   sourceLabel: 'คำแนะนำจากศูนย์ AOC 1441 และสำนักงานตำรวจแห่งชาติ',
   sourceLabelEn: 'Advice from the AOC 1441 centre and the Royal Thai Police',
   sources: [DataSources.policeOnline],
   sections: [
     GuideSection(
-      title: '💼 งานหลอก',
-      titleEn: '💼 Fake jobs',
+      title: 'งานหลอก',
+      titleEn: 'Fake jobs',
       points: [
         '"งานง่าย รายได้สูง" ทำที่บ้าน กดไลก์ รีวิวสินค้า แล้วได้เงิน ช่วงแรกจ่ายจริง ต่อมาให้โอนเงิน "ลงทุน" เพื่อปลดล็อกงานใหญ่',
         'ให้โอนค่าอบรม ค่าชุด ค่าประกัน หรือค่าเปิดบัญชีก่อนเริ่มงาน งานจริงไม่เก็บเงินคนสมัคร',
@@ -471,8 +471,8 @@ const scamGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🐴 บัญชีม้า',
-      titleEn: '🐴 Money mule accounts',
+      title: 'บัญชีม้า',
+      titleEn: 'Money mule accounts',
       points: [
         'ห้ามเปิดบัญชี ให้ยืม หรือขายบัญชีธนาคาร/ซิมการ์ดให้คนอื่นใช้ แม้จะได้ค่าตอบแทน',
         'เจ้าของบัญชีมีความผิดตามกฎหมายเอง ทั้งโทษจำคุกและปรับ และบัญชีจะถูกอายัด',
@@ -485,8 +485,8 @@ const scamGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '📞 แอบอ้างหน่วยงาน',
-      titleEn: '📞 Impersonating officials',
+      title: 'แอบอ้างหน่วยงาน',
+      titleEn: 'Impersonating officials',
       points: [
         'โทรมาอ้างเป็นตำรวจ ไปรษณีย์ กรมสรรพากร หรือประกันสังคม บอกว่ามีพัสดุผิดกฎหมาย หรือจะได้เงินคืน',
         'หน่วยงานรัฐไม่ให้โอนเงินเพื่อ "ตรวจสอบ" และไม่ส่งลิงก์ให้ติดตั้งแอปทาง SMS หรือ LINE',
@@ -501,8 +501,8 @@ const scamGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🆘 ถ้าโดนหลอกแล้ว',
-      titleEn: '🆘 If you have been scammed',
+      title: 'ถ้าโดนหลอกแล้ว',
+      titleEn: 'If you have been scammed',
       intro: 'ยิ่งแจ้งเร็ว ยิ่งมีโอกาสระงับบัญชีคนร้ายได้ทัน',
       introEn: 'The sooner you report, the better the chance of freezing the scammer\'s account.',
       points: [
@@ -519,8 +519,8 @@ const scamGuide = GuideArticle(
       ],
     ),
   ],
-  tip: '🔍 ก่อนสมัครงาน ค้นชื่อบริษัทในระบบของกรมพัฒนาธุรกิจการค้า (DBD DataWarehouse) ว่าจดทะเบียนจริงไหม และดูรีวิวจากคนที่เคยทำงาน',
-  tipEn: '🔍 Before applying, look the company up in the Department of Business Development database (DBD DataWarehouse) to confirm it is registered, and read reviews from past employees.',
+  tip: 'ก่อนสมัครงาน ค้นชื่อบริษัทในระบบของกรมพัฒนาธุรกิจการค้า (DBD DataWarehouse) ว่าจดทะเบียนจริงไหม และดูรีวิวจากคนที่เคยทำงาน',
+  tipEn: 'Before applying, look the company up in the Department of Business Development database (DBD DataWarehouse) to confirm it is registered, and read reviews from past employees.',
   actions: [
     GuideAction('/links', 'ลิงก์และแอปทางการ', 'Official links'),
   ],
@@ -531,15 +531,15 @@ const rentingGuide = GuideArticle(
   id: 'renting',
   title: 'เช่าห้องครั้งแรก',
   titleEn: 'First-time renting',
-  heading: 'เช่าหอ / อพาร์ตเมนต์ / คอนโดครั้งแรก 🏠',
-  headingEn: 'Renting your first room or condo 🏠',
+  heading: 'เช่าหอ / อพาร์ตเมนต์ / คอนโดครั้งแรก',
+  headingEn: 'Renting your first room or condo',
   sourceLabel: 'ประกาศ สคบ. เรื่องสัญญาเช่าอาคารเพื่ออยู่อาศัย พ.ศ. 2568',
   sourceLabelEn: 'OCPB notice on residential lease contracts, 2025',
   sources: [DataSources.consumerProtection],
   sections: [
     GuideSection(
-      title: '⚖️ สิทธิของผู้เช่าที่ควรรู้',
-      titleEn: '⚖️ Your rights as a tenant',
+      title: 'สิทธิของผู้เช่าที่ควรรู้',
+      titleEn: 'Your rights as a tenant',
       intro: 'ใช้กับผู้ให้เช่าที่มีห้อง/บ้าน/คอนโดให้เช่าตั้งแต่ 3 หน่วยขึ้นไป '
           '(มีผลตั้งแต่ 4 ก.ย. 2568) ยกเว้นหอพักตาม พ.ร.บ.หอพักและโรงแรม ซึ่งมีกฎหมายของตัวเอง',
       introEn: 'Applies to landlords renting out 3 or more units (from 4 Sep 2025). '
@@ -564,8 +564,8 @@ const rentingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🔍 ก่อนเซ็นสัญญา',
-      titleEn: '🔍 Before you sign',
+      title: 'ก่อนเซ็นสัญญา',
+      titleEn: 'Before you sign',
       points: [
         'ไปดูห้องจริง เปิดน้ำ เปิดไฟ ลองแอร์ ดูความชื้น เสียงรบกวน และสัญญาณมือถือ',
         'ถามค่าใช้จ่ายทั้งหมด: ค่าเช่า ค่าน้ำ ค่าไฟ ค่าส่วนกลาง อินเทอร์เน็ต ที่จอดรถ ค่าทำความสะอาดตอนย้ายออก',
@@ -582,8 +582,8 @@ const rentingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '📦 วันย้ายเข้า',
-      titleEn: '📦 Moving in',
+      title: 'วันย้ายเข้า',
+      titleEn: 'Moving in',
       points: [
         'ถ่ายรูป/วิดีโอทุกมุมของห้องและเฟอร์นิเจอร์ พร้อมวันที่ ไว้เป็นหลักฐานตอนย้ายออก',
         'จดเลขมิเตอร์น้ำไฟวันแรก',
@@ -596,8 +596,8 @@ const rentingGuide = GuideArticle(
       ],
     ),
     GuideSection(
-      title: '🚪 ตอนย้ายออก',
-      titleEn: '🚪 Moving out',
+      title: 'ตอนย้ายออก',
+      titleEn: 'Moving out',
       points: [
         'แจ้งย้ายออกล่วงหน้าตามที่สัญญากำหนด เป็นลายลักษณ์อักษร (แชตหรืออีเมลก็ได้ เก็บหลักฐานไว้)',
         'ตรวจห้องพร้อมเจ้าของ เทียบกับรูปวันย้ายเข้า',
@@ -612,11 +612,11 @@ const rentingGuide = GuideArticle(
       ],
     ),
   ],
-  tip: '💰 เตรียมเงินก้อนแรก\n'
+  tip: 'เตรียมเงินก้อนแรก\n'
       'ตอนทำสัญญามักต้องจ่ายเงินประกันและค่าเช่าล่วงหน้ารวมกันหลายเดือน '
       'บวกค่าย้ายของ เตรียมเงินก้อนไว้ก่อนได้เงินเดือนแรก '
       'แล้วลองใส่ค่าห้องในหน้า "ค่าครองชีพในเมือง" ว่าไม่เกิน 30% ของรายได้',
-  tipEn: '💰 Have cash ready\n'
+  tipEn: 'Have cash ready\n'
       'Signing usually means paying a deposit plus rent in advance, often several months together, '
       'plus moving costs. Save this before your first salary, then check in "Cost of living" '
       'that rent is no more than 30% of your income.',

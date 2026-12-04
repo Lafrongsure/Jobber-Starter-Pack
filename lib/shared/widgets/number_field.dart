@@ -123,17 +123,48 @@ class InfoBox extends StatelessWidget {
     this.color,
   });
 
+  /// อีโมจินำหน้าข้อความ แปลงเป็นไอคอนสีตามธีมแทน
+  static const _leadIcons = {
+    '💡': Icons.lightbulb_outline,
+    '⚠️': Icons.warning_amber_rounded,
+    '⚠': Icons.warning_amber_rounded,
+    '✅': Icons.check_circle_outline,
+  };
+
   @override
   Widget build(BuildContext context) {
+    IconData? icon;
+    var body = text;
+    for (final entry in _leadIcons.entries) {
+      if (body.startsWith(entry.key)) {
+        icon = entry.value;
+        body = body.substring(entry.key.length).trimLeft();
+        break;
+      }
+    }
+    final scheme = Theme.of(context).colorScheme;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color?.withValues(alpha: 0.08) ??
-            Theme.of(context).colorScheme.secondaryContainer.withValues(alpha: 0.6),
+            scheme.secondaryContainer.withValues(alpha: 0.6),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: Text(text, style: const TextStyle(height: 1.5)),
+      child: icon == null
+          ? Text(body, style: const TextStyle(height: 1.5))
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Icon(icon, size: 20, color: color ?? scheme.primary),
+                ),
+                const SizedBox(width: 10),
+                Expanded(child: Text(body, style: const TextStyle(height: 1.5))),
+              ],
+            ),
     );
   }
 }

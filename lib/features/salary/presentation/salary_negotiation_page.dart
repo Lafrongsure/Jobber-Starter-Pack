@@ -71,7 +71,7 @@ class _SalaryNegotiationPageState
 
   String getRecommendation() {
     if (increasePercent < 5) {
-      return '💡 การเพิ่มเงินเดือนอยู่ในระดับค่อนข้างน้อย';
+      return 'การเพิ่มเงินเดือนอยู่ในระดับค่อนข้างน้อย';
     }
 
     if (increasePercent <= 15) {
@@ -109,7 +109,7 @@ class _SalaryNegotiationPageState
               CrossAxisAlignment.start,
           children: [
             const Text(
-              'ต่อรองเงินเดือน 💼',
+              'ต่อรองเงินเดือน',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -288,7 +288,7 @@ class _SalaryNegotiationPageState
               CrossAxisAlignment.start,
           children: [
             const Text(
-              '💡 เทคนิคต่อรองเงินเดือน',
+              'เทคนิคต่อรองเงินเดือน',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,

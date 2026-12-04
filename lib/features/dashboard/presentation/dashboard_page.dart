@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/emoji_icon.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../core/storage/app_storage.dart';
@@ -115,7 +116,7 @@ class _DashboardPageState extends State<DashboardPage> {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                context.tr('📂 หมวดทั้งหมด', '📂 All categories'),
+                context.tr('หมวดทั้งหมด', 'All categories'),
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ),
@@ -229,7 +230,7 @@ class _ForYouSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                context.tr('⭐ แนะนำสำหรับคุณตอนนี้', '⭐ Suggested for you'),
+                context.tr('แนะนำสำหรับคุณตอนนี้', 'Suggested for you'),
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
@@ -239,7 +240,7 @@ class _ForYouSection extends StatelessWidget {
                 children: [
                   for (final item in items)
                     ActionChip(
-                      avatar: Text(item.emoji),
+                      avatar: EmojiIcon(item.emoji, size: 18, boxed: false),
                       label: Text(context.tr(item.title, item.titleEn)),
                       onPressed: () => Navigator.pushNamed(context, item.route),
                     ),
@@ -275,7 +276,7 @@ class _WelcomeCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.tr('ยินดีต้อนรับ เด็กจบใหม่! 🎓', 'Welcome, new grad! 🎓'),
+                  context.tr('ยินดีต้อนรับ เด็กจบใหม่!', 'Welcome, new grad!'),
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
@@ -327,7 +328,7 @@ class _InstallTipCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.tr('📲 ติดตั้งเป็นแอปบนมือถือ', '📲 Install on your phone'),
+                  context.tr('ติดตั้งเป็นแอปบนมือถือ', 'Install on your phone'),
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 4),
