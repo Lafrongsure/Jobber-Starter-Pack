@@ -92,7 +92,7 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
           ),
           Text(
             context.tr('ลาออกหรือถูกเลิกจ้าง ได้เงินจากประกันสังคมเดือนละเท่าไร นานแค่ไหน', 'Resigned or laid off? See how much social security pays each month, and for how long.'),
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
           SegmentedButton<LeaveReason>(

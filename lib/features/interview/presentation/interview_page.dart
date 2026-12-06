@@ -77,7 +77,7 @@ class _InterviewPageState extends State<InterviewPage> {
                     showEnglish
                         ? field.questions[i].thai
                         : field.questions[i].english,
-                    style: TextStyle(color: Colors.grey.shade600),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                   expandedCrossAxisAlignment: CrossAxisAlignment.start,

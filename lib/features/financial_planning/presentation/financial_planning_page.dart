@@ -106,7 +106,7 @@ void didChangeDependencies() {
             Text(
               context.tr('ลองดูว่าเงินเดือนของคุณควรแบ่งอย่างไร', 'See how you could split your salary'),
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 
@@ -307,7 +307,7 @@ class _BudgetCard extends StatelessWidget {
                     percentage,
                     style: TextStyle(
                       color:
-                          Colors.grey.shade600,
+                          Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],

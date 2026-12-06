@@ -42,7 +42,7 @@ class _GlossaryPageState extends State<GlossaryPage> {
               child: Center(
                 child: Text(
                   context.tr('ไม่พบคำนี้', 'No matching term'),
-                  style: TextStyle(color: Colors.grey.shade600),
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
             ),

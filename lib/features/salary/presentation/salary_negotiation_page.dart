@@ -121,7 +121,7 @@ class _SalaryNegotiationPageState
             Text(
               'ประเมินเป้าหมายเงินเดือนและเตรียมตัวก่อนต่อรอง',
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 

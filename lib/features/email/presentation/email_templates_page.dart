@@ -58,7 +58,7 @@ class _EmailTemplatesPageState
             context.tr('เลือก template กรอกข้อมูล แล้วคัดลอกไปใช้ได้ทันที '
             'มีทั้งภาษาไทยและอังกฤษ', 'Pick a template, fill it in and copy it. Thai and English versions available.'),
             style: TextStyle(
-              color: Colors.grey.shade600,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 20),
@@ -93,7 +93,7 @@ class _EmailTemplatesPageState
                 child: Text(
                   context.tr('ไม่พบ template ที่ค้นหา', 'No templates found'),
                   style: TextStyle(
-                    color: Colors.grey.shade600,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ),

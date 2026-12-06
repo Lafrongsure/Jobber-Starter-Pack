@@ -100,7 +100,7 @@ class _LivingCostPageState extends State<LivingCostPage> {
           Text(
             context.tr('ตัวเลขค่าใช้จ่ายเป็นตัวอย่างคร่าว ๆ ของการอยู่หอในกรุงเทพฯ '
             'ปรับให้ตรงกับชีวิตจริงของคุณได้เลย', 'These costs are rough examples for renting a room in Bangkok. Adjust them to match your life.'),
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 20),
           NumberField(

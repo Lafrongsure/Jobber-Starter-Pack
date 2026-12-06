@@ -69,6 +69,20 @@ ThemeData buildAppThemeFromSeed(
       // การ์ดเตือนใช้เฉดเดียวกับสีที่เลือก ไม่ให้เด้งเป็นสีตรงข้าม
       tertiaryContainer: tint(seed, 0.30),
     );
+  } else {
+    // โหมดมืด: ใช้สีที่เลือกผสมบนพื้นมืด ไม่ให้การ์ดเด้งเป็นสีอื่น (เช่น เขียวน้ำทะเล)
+    Color shade(double amount) =>
+        Color.alphaBlend(seed.withValues(alpha: amount), scheme.surface);
+    final onDark = scheme.onSurface;
+
+    scheme = scheme.copyWith(
+      primaryContainer: shade(0.30),
+      onPrimaryContainer: onDark,
+      secondaryContainer: shade(0.20),
+      onSecondaryContainer: onDark,
+      tertiaryContainer: shade(0.38),
+      onTertiaryContainer: onDark,
+    );
   }
 
   final base = ThemeData(

@@ -17,7 +17,7 @@ class InstallGuidePage extends StatelessWidget {
           Text(
             context.tr('เพิ่มไอคอนลงหน้าจอโฮม เปิดได้ทันทีแบบเต็มจอเหมือนแอปทั่วไป '
             'ไม่ต้องลงจาก App Store / Play Store', 'Add an icon to your home screen and open it full-screen like any app. No App Store / Play Store needed.'),
-            style: TextStyle(color: Colors.grey.shade600, height: 1.5),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
           ),
           const SizedBox(height: 16),
           _Platform(

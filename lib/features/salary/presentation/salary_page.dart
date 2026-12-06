@@ -170,7 +170,7 @@ class _SalaryPageState extends State<SalaryPage> {
             Text(
               context.tr('ดูว่าเงินเดือนที่ได้รับจริงเหลือเท่าไร', 'See how much of your salary you actually take home'),
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 

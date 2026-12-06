@@ -134,7 +134,7 @@ class ChecklistPage extends StatelessWidget {
             ),
             Text(
               '$phaseDone/${phaseItems.length}',
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
           ],
         ),

@@ -128,7 +128,7 @@ class _DebtPageState extends State<DebtPage> {
             Text(
               'ดูว่าภาระหนี้ของคุณเหมาะสมกับรายได้หรือไม่',
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 

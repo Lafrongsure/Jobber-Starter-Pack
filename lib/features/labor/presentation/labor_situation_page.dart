@@ -34,7 +34,7 @@ class LaborSituationPage extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             situation.subtitle,
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 24),
           Text(

@@ -108,7 +108,7 @@ class _SocialSecurityPageState
             Text(
               context.tr('ดูเงินสมทบและสิทธิประโยชน์ของคุณ', 'See your contributions and benefits'),
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 

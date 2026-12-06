@@ -529,7 +529,7 @@ class _ResumePageState extends State<ResumePage> {
           Text(
             context.tr('กรอกเป็นภาษาอังกฤษ บริษัทส่วนใหญ่รับเรซูเม่ภาษาอังกฤษ '
             'ข้อมูลบันทึกไว้ในเครื่อง กลับมาแก้ได้ตลอด', 'Write in English, as most companies expect an English resume. It is saved on this device, so you can come back and edit it anytime.'),
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
           Card(

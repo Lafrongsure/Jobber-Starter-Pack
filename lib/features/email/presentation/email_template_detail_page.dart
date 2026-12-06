@@ -107,7 +107,7 @@ class _EmailTemplateDetailPageState
           Text(
             context.tr('ช่องที่ไม่กรอกจะแสดงเป็น [ชื่อช่อง] ในอีเมล', 'Blank fields show as [field name] in the email'),
             style: TextStyle(
-              color: Colors.grey.shade600,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 12),
@@ -153,7 +153,7 @@ class _EmailTemplateDetailPageState
                   Text(
                     isEnglish ? 'Subject:' : context.tr('หัวเรื่อง:', 'Subject:'),
                     style: TextStyle(
-                      color: Colors.grey.shade600,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontSize: 13,
                     ),
                   ),

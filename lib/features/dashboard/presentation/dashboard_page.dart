@@ -103,7 +103,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       'ไม่พบเครื่องมือที่ค้นหา ลองใช้คำอื่นดูนะ',
                       'No tools found. Try another word.',
                     ),
-                    style: TextStyle(color: Colors.grey.shade600),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                 ),
               ),
@@ -201,7 +201,7 @@ class _CategoryCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colors.grey.shade600,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ],

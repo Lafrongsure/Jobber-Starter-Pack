@@ -87,7 +87,7 @@ class LaborDisclaimer extends StatelessWidget {
             'กรณีจริงควรปรึกษาหน่วยงานข้างต้น',
             style: TextStyle(
               fontSize: 12,
-              color: Colors.grey.shade700,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -114,7 +114,7 @@ class _SituationsTab extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'เลือกสถานการณ์ แล้วดูว่ากฎหมายคุ้มครองอะไร และควรทำอะไรต่อ',
-          style: TextStyle(color: Colors.grey.shade600),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 16),
         for (final situation in laborSituations)
@@ -170,7 +170,7 @@ class _RightsTab extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'ขั้นต่ำตามกฎหมาย บริษัทให้มากกว่านี้ได้ แต่ให้น้อยกว่าไม่ได้',
-          style: TextStyle(color: Colors.grey.shade600),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 16),
         for (final right in basicRights)
@@ -285,7 +285,7 @@ class _SeveranceTabState extends State<_SeveranceTab> {
         const SizedBox(height: 8),
         Text(
           'กรณีถูกเลิกจ้างโดยไม่ได้ทำผิดตามมาตรา 119',
-          style: TextStyle(color: Colors.grey.shade600),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 20),
         TextField(
@@ -361,7 +361,7 @@ class _SeveranceTabState extends State<_SeveranceTab> {
                     const SizedBox(height: 8),
                     Text(
                       'ต้องทำงานครบ 120 วันขึ้นไป',
-                      style: TextStyle(color: Colors.grey.shade600),
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                   ],
                 ],
@@ -402,7 +402,7 @@ class _SeveranceTabState extends State<_SeveranceTab> {
           'ตัวเลขนี้เป็นการประมาณ โดยคิดค่าจ้างรายวัน = เงินเดือน ÷ 30',
           style: TextStyle(
             fontSize: 12,
-            color: Colors.grey.shade700,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
         const LaborDisclaimer(),

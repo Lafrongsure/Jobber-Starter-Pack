@@ -91,7 +91,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
           Text(
             context.tr('ผู้ว่าจ้างมักหักภาษี ณ ที่จ่าย 3% ไว้ก่อน '
             'ตอนยื่นภาษีจะรู้ว่าต้องจ่ายเพิ่มหรือได้เงินคืน', 'Clients usually withhold 3% tax. When you file, you find out whether you pay more or get a refund.'),
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 20),
           NumberField(

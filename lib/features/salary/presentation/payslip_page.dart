@@ -139,7 +139,7 @@ class _PayslipPageState extends State<PayslipPage> {
             Text(
               'กรอกข้อมูลจากสลิปเพื่อดูรายรับ รายการหัก และเงินเดือนสุทธิ',
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 
@@ -383,7 +383,7 @@ class _PayslipPageState extends State<PayslipPage> {
                   'รายรับรวม ${formatNumber(totalIncome)} - รายการหัก ${formatNumber(totalDeduction)}',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.grey.shade600,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],

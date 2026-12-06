@@ -89,7 +89,7 @@ class _BackupPageState extends State<BackupPage> {
           Text(
             context.tr('ข้อมูลเก็บในเครื่อง/เบราว์เซอร์นี้เท่านั้น ถ้าล้างประวัติเว็บหรือเปลี่ยนเครื่อง '
             'ข้อมูลจะหาย สำรองเก็บไว้ก่อนได้ แล้วนำไปวางในเครื่องใหม่', 'Your data lives only on this device/browser. Clearing browsing data or switching devices loses it. Make a backup, then paste it on the new device.'),
-            style: TextStyle(color: Colors.grey.shade600, height: 1.5),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
           ),
           const SizedBox(height: 24),
           Text(

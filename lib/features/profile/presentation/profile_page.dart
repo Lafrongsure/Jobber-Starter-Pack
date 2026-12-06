@@ -118,7 +118,7 @@ class _ProfilePageState extends State<ProfilePage> {
               'Used to tailor your checklist and pre-fill your salary. '
                   'Saved on this device only.',
             ),
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 24),
           TextField(
@@ -316,7 +316,7 @@ class _ProfilePageState extends State<ProfilePage> {
               'เปลี่ยนภาษาของเมนูและปุ่ม (เนื้อหาบางส่วนยังเป็นภาษาไทย)',
               'Changes menus and buttons (some content stays in Thai)',
             ),
-            style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12),
           ),
           const SizedBox(height: 12),
           ValueListenableBuilder<AppLanguage>(

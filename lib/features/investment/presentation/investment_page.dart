@@ -93,7 +93,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
             Text(
               'วางแผนเงินลงทุนสำหรับอนาคต',
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 
@@ -245,7 +245,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
           '5% ต่อปี ผลตอบแทนจริงอาจสูงหรือต่ำกว่านี้',
           style: TextStyle(
             fontSize: 13,
-            color: Colors.grey.shade600,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ],

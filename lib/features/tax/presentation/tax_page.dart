@@ -190,7 +190,7 @@ class _TaxPageState
               context.tr('ลองคำนวณภาษีเบื้องต้นของคุณ', 'Estimate your personal income tax'),
               style: TextStyle(
                 color:
-                    Colors.grey.shade600,
+                    Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 

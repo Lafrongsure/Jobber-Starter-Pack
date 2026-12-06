@@ -163,7 +163,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
           const SizedBox(height: 8),
           Text(
             context.tr('กรอกเฉพาะรายการที่มี ช่องไหนไม่มีปล่อยว่างได้', 'Fill in only what you have. Leave the rest blank.'),
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 20),
           _input(
@@ -179,7 +179,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
             context.tr('ลดหย่อนส่วนตัว 60,000 และประกันสังคมคิดให้อัตโนมัติ', 'The 60,000 personal allowance and social security are included automatically'),
             style: TextStyle(
               fontSize: 12,
-              color: Colors.grey.shade600,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           _section(context.tr('ครอบครัว', 'Family')),
@@ -338,7 +338,7 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
         'ข้อมูลนี้ไม่ใช่คำแนะนำการลงทุน', 'Estimates use the main deductions for tax year 2026. Some years add special schemes (such as Easy E-Receipt). Check the latest rules at rd.go.th. This is not investment advice.'),
         style: TextStyle(
           fontSize: 12,
-          color: Colors.grey.shade700,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
       ),
     ];

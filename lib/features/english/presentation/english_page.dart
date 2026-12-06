@@ -141,7 +141,7 @@ class _EnglishPageState extends State<EnglishPage> {
             Text(
               'รวมประโยคภาษาอังกฤษที่ใช้ได้จริงสำหรับการทำงาน',
               style: TextStyle(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
 
@@ -250,7 +250,7 @@ class _EnglishPageState extends State<EnglishPage> {
               thai,
               style: TextStyle(
                 fontSize: 15,
-                color: Colors.grey.shade700,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 height: 1.4,
               ),
             ),

@@ -99,7 +99,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
           Text(
             context.tr('เงินเดือนสูงกว่าไม่ได้แปลว่าได้เงินจริงมากกว่า '
             'ลองใส่โบนัส กองทุนสำรองเลี้ยงชีพ และค่าเดินทางด้วย', 'A higher salary does not always mean more money. Include bonus, provident fund and commuting costs.'),
-            style: TextStyle(color: Colors.grey.shade600),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
           const SizedBox(height: 16),
           for (var i = 0; i < forms.length; i++) _buildForm(i),
@@ -264,7 +264,7 @@ class _OfferComparePageState extends State<OfferComparePage> {
                     context.tr('น้อยกว่าอันดับ 1 อยู่ ${formatBaht(best.realValuePerMonth - results[i].realValuePerMonth)}/เดือน', '${formatBaht(best.realValuePerMonth - results[i].realValuePerMonth)}/month less than #1'),
                     style: TextStyle(
                       fontSize: 12,
-                      color: Colors.grey.shade700,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
               ],
