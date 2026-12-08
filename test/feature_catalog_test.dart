@@ -38,6 +38,8 @@ void main() {
     // พิมพ์เป็นประโยคติดกัน
     expect(find('ขอเงินคืนภาษี'), contains('/tax-filing'));
     expect(find('อยากรู้เรื่องลาออก'), contains('/resigning'));
+    expect(find('ไล่ออกจากงาน').take(2), containsAll(['/labor', '/tools/unemployment']));
+    expect(find('ไล่อออกจากงาน'), contains('/labor'));
     // คำอังกฤษสั้น ๆ ต้องเจอเป็นคำเต็ม
     expect(find('OT').first, '/tools/ot');
     expect(find('ot'), isNot(contains('/salary-negotiation')));

@@ -190,8 +190,8 @@ const Map<String, List<String>> _keywords = {
   '/tools/freelance-tax': ['ฟรีแลนซ์', 'freelance', 'หัก ณ ที่จ่าย', 'รับจ้าง', '3%'],
   '/social-security': ['ประกันสังคม', 'สปส', 'sso', 'เงินสมทบ', 'มาตรา 33'],
   '/sso-benefits': ['ทำฟัน', 'ขูดหินปูน', 'หาหมอ', 'โรงพยาบาล', 'ตรวจสุขภาพ', 'สิทธิประกันสังคม'],
-  '/tools/unemployment': ['ว่างงาน', 'ตกงาน', 'โดนไล่ออก', 'เลิกจ้าง', 'เงินชดเชยว่างงาน'],
-  '/labor': ['กฎหมาย', 'สิทธิลูกจ้าง', 'นายจ้าง', 'ค่าชดเชย', 'เลิกจ้าง', 'ไม่จ่ายเงินเดือน', 'ร้องเรียน'],
+  '/tools/unemployment': ['ว่างงาน', 'ตกงาน', 'โดนไล่ออก', 'ไล่ออก', 'ไล่ออกจากงาน', 'เลิกจ้าง', 'ถูกเลิกจ้าง', 'เงินชดเชยว่างงาน'],
+  '/labor': ['กฎหมาย', 'สิทธิลูกจ้าง', 'นายจ้าง', 'ค่าชดเชย', 'เลิกจ้าง', 'ถูกเลิกจ้าง', 'ไล่ออก', 'ไล่ออกจากงาน', 'โดนไล่ออก', 'บังคับลาออก', 'ไม่จ่ายเงินเดือน', 'ร้องเรียน'],
   '/tools/ot': ['ot', 'โอที', 'ล่วงเวลา', 'ทำงานวันหยุด', 'overtime'],
   '/resigning': ['ลาออก', 'ย้ายงาน', 'เปลี่ยนงาน', 'ออกจากงาน', 'resign', 'ใบลาออก'],
   '/links': ['ลิงก์', 'เว็บ', 'แอป', 'หางาน', 'เว็บหางาน'],
@@ -228,7 +228,7 @@ bool fuzzyContains(String haystack, String needle) {
 
 /// ค้นหาเครื่องมือจากชื่อ คำอธิบาย หมวด และคำค้นเพิ่มเติม
 /// พิมพ์หลายคำได้ (เช่น "คำนวณ ภาษี") เรียงให้ชื่อที่ตรงที่สุดขึ้นก่อน
-/// ลำดับการหา: ตรงตัว → ประโยคยาวที่มีคำของเครื่องมืออยู่ข้างใน → ยอมให้พิมพ์ผิดนิดหน่อย
+/// ลำดับการหา: ตรงตัว → ถ้าไม่เจอ ยอมให้พิมพ์ผิดนิดหน่อย + หาคำของเครื่องมือในประโยค
 List<FeatureLink> searchFeatures(String query) {
   final words = query
       .trim()
@@ -240,9 +240,15 @@ List<FeatureLink> searchFeatures(String query) {
 
   final exact = _search(words, fuzzy: false);
   if (exact.isNotEmpty) return exact;
+
+  // ไม่เจอตรงตัว: เอาที่ใกล้เคียง (พิมพ์ผิดนิดหน่อย) ขึ้นก่อน ตามด้วยที่มีคำอยู่ในประโยค
+  final fuzzy = _search(words, fuzzy: true);
   final contained = _searchContained(normalizeSearch(query));
-  if (contained.isNotEmpty) return contained;
-  return _search(words, fuzzy: true);
+  return [
+    ...fuzzy,
+    for (final item in contained)
+      if (!fuzzy.contains(item)) item,
+  ];
 }
 
 final _shortLatin = RegExp(r'^[a-z0-9]{1,3}$');
