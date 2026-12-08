@@ -16,4 +16,9 @@ class AppInfo {
   static const String feedbackPageEntry = 'entry.402541474';
   static const String feedbackTypeEntry = 'entry.1898213003';
   static const String feedbackMessageEntry = 'entry.1669851080';
+
+  /// Cloudinary สำหรับแนบรูปใน feedback (ว่าง = ซ่อนปุ่มแนบรูป)
+  /// cloud name ดูได้ที่หน้า Dashboard / preset ต้องเป็นแบบ Unsigned
+  static const String cloudinaryCloudName = 'xdlo7wm7';
+  static const String cloudinaryUploadPreset = 'jobber_feedback';
 }

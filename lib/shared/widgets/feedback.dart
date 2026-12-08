@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_info.dart';
@@ -8,6 +10,12 @@ import 'feedback_submit_stub.dart'
 
 /// มีฟอร์มรับความคิดเห็นแล้วหรือยัง (ยังไม่มี = ซ่อนปุ่มทั้งหมด)
 bool get feedbackEnabled => AppInfo.feedbackFormUrl.isNotEmpty;
+
+/// แนบรูปได้หรือยัง (ต้องเป็นเว็บ และตั้งค่า Cloudinary แล้ว)
+bool get imageUploadEnabled =>
+    kIsWeb &&
+    AppInfo.cloudinaryCloudName.isNotEmpty &&
+    AppInfo.cloudinaryUploadPreset.isNotEmpty;
 
 /// ชื่อหน้าที่ผู้ใช้อยู่ตอนนี้ (อัปเดตจาก [FeedbackRouteObserver])
 final ValueNotifier<String?> currentRouteName = ValueNotifier<String?>('/');
@@ -94,6 +102,23 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
   final _controller = TextEditingController();
   FeedbackType _type = FeedbackType.suggest;
   bool _sending = false;
+  Uint8List? _imageBytes;
+  String _imageName = 'screenshot.jpg';
+
+  Future<void> _pickImage() async {
+    final file = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1600,
+      imageQuality: 80,
+    );
+    if (file == null) return;
+    final bytes = await file.readAsBytes();
+    if (!mounted) return;
+    setState(() {
+      _imageBytes = bytes;
+      _imageName = file.name;
+    });
+  }
 
   @override
   void dispose() {
@@ -103,7 +128,18 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
 
   Future<void> _send() async {
     setState(() => _sending = true);
-    final sent = await widget.onSend(widget.page, _type, _controller.text.trim());
+    var message = _controller.text.trim();
+    final image = _imageBytes;
+    if (image != null) {
+      final url = await uploadImage(
+        cloudName: AppInfo.cloudinaryCloudName,
+        preset: AppInfo.cloudinaryUploadPreset,
+        bytes: image,
+        filename: _imageName,
+      );
+      message += url == null ? '\n\n(แนบรูปไม่สำเร็จ)' : '\n\nรูป: $url';
+    }
+    final sent = await widget.onSend(widget.page, _type, message);
     if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     Navigator.of(context).pop();
@@ -165,6 +201,42 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
                 border: const OutlineInputBorder(),
               ),
             ),
+            if (imageUploadEnabled) ...[
+              const SizedBox(height: 12),
+              if (_imageBytes == null)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: _sending ? null : _pickImage,
+                    icon: const Icon(Icons.add_photo_alternate_outlined),
+                    label: Text(context.tr('แนบรูปหน้าจอ', 'Attach a screenshot')),
+                  ),
+                )
+              else
+                Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.memory(_imageBytes!, width: 64, height: 64, fit: BoxFit.cover),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(child: Text(context.tr('แนบรูปแล้ว', 'Screenshot attached'))),
+                    IconButton(
+                      tooltip: context.tr('เอารูปออก', 'Remove'),
+                      onPressed: _sending ? null : () => setState(() => _imageBytes = null),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ],
+                ),
+              const SizedBox(height: 6),
+              Text(
+                context.tr(
+                  'ก่อนแนบ ลองปิดเงินเดือนหรือข้อมูลส่วนตัวในรูปก่อนนะ',
+                  'Please hide your salary or personal details before attaching.',
+                ),
+                style: TextStyle(fontSize: 12.5, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ],
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: _controller.text.trim().isEmpty || _sending ? null : _send,
