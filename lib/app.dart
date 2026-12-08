@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'core/i18n/app_language.dart';
 import 'core/storage/app_storage.dart';
 import 'core/theme/app_palette.dart';
+import 'shared/widgets/feedback.dart';
 
 import 'features/navigation/presentation/main_navigation.dart';
 import 'features/onboarding/presentation/onboarding_page.dart';
@@ -41,6 +42,9 @@ import 'features/more/presentation/share_app_page.dart';
 class JobberStarterPackApp extends StatelessWidget {
   const JobberStarterPackApp({super.key});
 
+  static final _navigatorKey = GlobalKey<NavigatorState>();
+  static final _routeObserver = FeedbackRouteObserver();
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -72,9 +76,20 @@ class JobberStarterPackApp extends StatelessWidget {
       themeMode: themeMode,
 
       // จอกว้าง (คอม/แท็บเล็ต): จำกัดความกว้างเนื้อหาไว้ตรงกลาง อ่านง่ายขึ้น
+      navigatorKey: _navigatorKey,
+      navigatorObservers: [_routeObserver],
+
       builder: (context, child) => LanguageScope(
         notifier: AppStorage.language,
-        child: _CenteredLayout(child: child!),
+        child: _CenteredLayout(
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              child!,
+              FeedbackEdgeTab(navigatorKey: _navigatorKey),
+            ],
+          ),
+        ),
       ),
 
       initialRoute: '/',

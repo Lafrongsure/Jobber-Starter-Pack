@@ -8,9 +8,12 @@ class AppInfo {
 
   /// ลิงก์ Google Form สำหรับส่งความคิดเห็น
   /// ปล่อยว่าง = ซ่อนปุ่ม "ส่งความคิดเห็น"
-  static const String feedbackFormUrl = '';
+  static const String feedbackFormUrl =
+      'https://docs.google.com/forms/d/e/1FAIpQLSe_RNvKXuCVHOOGxQo7Gg3MhrLyV4IYOK-ngeg7U0OCDlL-6w/viewform';
 
-  /// รหัสช่อง "หน้าที่เจอปัญหา" ในฟอร์ม เช่น 'entry.123456789'
-  /// ใส่แล้วฟอร์มจะกรอกชื่อหน้าให้อัตโนมัติ (ปล่อยว่างได้)
-  static const String feedbackPageEntry = '';
+  /// รหัสช่องในฟอร์ม (ดูจากลิงก์ "กรอกไว้ล่วงหน้า") เช่น 'entry.123456789'
+  /// ช่องหน้าที่ใช้อยู่ / ประเภท / ข้อความ
+  static const String feedbackPageEntry = 'entry.402541474';
+  static const String feedbackTypeEntry = 'entry.1898213003';
+  static const String feedbackMessageEntry = 'entry.1669851080';
 }

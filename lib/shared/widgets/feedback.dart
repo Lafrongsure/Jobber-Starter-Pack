@@ -3,33 +3,233 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_info.dart';
 import '../../core/i18n/app_language.dart';
+import 'feedback_submit_stub.dart'
+    if (dart.library.js_interop) 'feedback_submit_web.dart';
 
-/// มีลิงก์ฟอร์มแล้วหรือยัง (ยังไม่มี = ซ่อนปุ่มส่งความคิดเห็นทั้งหมด)
+/// มีฟอร์มรับความคิดเห็นแล้วหรือยัง (ยังไม่มี = ซ่อนปุ่มทั้งหมด)
 bool get feedbackEnabled => AppInfo.feedbackFormUrl.isNotEmpty;
 
-/// ลิงก์ฟอร์ม พร้อมกรอกชื่อหน้าที่ผู้ใช้อยู่ให้ล่วงหน้า (ถ้าตั้ง feedbackPageEntry ไว้)
-Uri feedbackUri({String? page}) {
-  final base = Uri.parse(AppInfo.feedbackFormUrl);
-  if (AppInfo.feedbackPageEntry.isEmpty || page == null || page.isEmpty) {
-    return base;
+/// ชื่อหน้าที่ผู้ใช้อยู่ตอนนี้ (อัปเดตจาก [FeedbackRouteObserver])
+final ValueNotifier<String?> currentRouteName = ValueNotifier<String?>('/');
+
+/// จำว่าผู้ใช้อยู่หน้าไหน เพื่อแนบไปกับข้อความ จะได้รู้ว่าปัญหาอยู่ตรงไหน
+class FeedbackRouteObserver extends NavigatorObserver {
+  void _set(Route<dynamic>? route) {
+    final name = route?.settings.name;
+    if (name != null) currentRouteName.value = name;
   }
-  return base.replace(queryParameters: {
-    ...base.queryParameters,
-    'usp': 'pp_url',
-    AppInfo.feedbackPageEntry: page,
-  });
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => _set(route);
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => _set(previousRoute);
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) => _set(newRoute);
 }
 
-/// เปิดฟอร์มส่งความคิดเห็น โดยแนบชื่อหน้าปัจจุบันไปด้วย
-Future<void> openFeedback(BuildContext context) async {
-  final page = ModalRoute.of(context)?.settings.name;
-  final opened = await launchUrl(
-    feedbackUri(page: page),
-    mode: LaunchMode.externalApplication,
+/// ประเภทข้อความ (ข้อความภาษาไทยคือค่าที่ส่งเข้าฟอร์ม ต้องตรงกับตัวเลือกในฟอร์ม)
+enum FeedbackType {
+  suggest('แนะนำเพิ่มเติม', 'Suggest something'),
+  improve('ควรปรับปรุง', 'Could be better'),
+  problem('แจ้งปัญหา', 'Report a problem');
+
+  final String th;
+  final String en;
+  const FeedbackType(this.th, this.en);
+}
+
+String _formAction() =>
+    AppInfo.feedbackFormUrl.replaceFirst(RegExp(r'/viewform.*$'), '/formResponse');
+
+Map<String, String> _fields(String page, FeedbackType type, String message) => {
+      if (AppInfo.feedbackPageEntry.isNotEmpty) AppInfo.feedbackPageEntry: page,
+      if (AppInfo.feedbackTypeEntry.isNotEmpty) AppInfo.feedbackTypeEntry: type.th,
+      if (AppInfo.feedbackMessageEntry.isNotEmpty) AppInfo.feedbackMessageEntry: message,
+    };
+
+/// ส่งข้อความเข้า Google Form
+/// บนเว็บส่งตรงโดยไม่ต้องออกจากแอป ถ้าส่งไม่ได้จะเปิดฟอร์มที่กรอกไว้ให้แล้ว
+Future<bool> sendFeedback(String page, FeedbackType type, String message) async {
+  final fields = _fields(page, type, message);
+  final canPost = AppInfo.feedbackMessageEntry.isNotEmpty;
+  if (canPost && await postForm(_formAction(), fields)) return true;
+
+  final base = Uri.parse(AppInfo.feedbackFormUrl);
+  final prefilled = base.replace(queryParameters: {
+    ...base.queryParameters,
+    'usp': 'pp_url',
+    ...fields,
+  });
+  await launchUrl(prefilled, mode: LaunchMode.externalApplication);
+  return false;
+}
+
+/// เปิดหน้าต่าง "แนะนำ / ปรับปรุงแอป"
+Future<void> openFeedback(
+  BuildContext context, {
+  Future<bool> Function(String page, FeedbackType type, String message)? onSend,
+}) {
+  final page = currentRouteName.value ?? ModalRoute.of(context)?.settings.name ?? '/';
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (_) => FeedbackSheet(page: page, onSend: onSend ?? sendFeedback),
   );
-  if (!opened && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(context.tr('เปิดฟอร์มไม่ได้ ลองใหม่อีกครั้ง', 'Could not open the form. Please try again.'))),
+}
+
+class FeedbackSheet extends StatefulWidget {
+  final String page;
+  final Future<bool> Function(String page, FeedbackType type, String message) onSend;
+
+  const FeedbackSheet({super.key, required this.page, required this.onSend});
+
+  @override
+  State<FeedbackSheet> createState() => _FeedbackSheetState();
+}
+
+class _FeedbackSheetState extends State<FeedbackSheet> {
+  final _controller = TextEditingController();
+  FeedbackType _type = FeedbackType.suggest;
+  bool _sending = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _send() async {
+    setState(() => _sending = true);
+    final sent = await widget.onSend(widget.page, _type, _controller.text.trim());
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    Navigator.of(context).pop();
+    if (sent) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(context.tr('ส่งแล้ว ขอบคุณมากที่ช่วยบอกนะ', 'Sent. Thanks for helping make the app better!'))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bottom = MediaQuery.of(context).viewInsets.bottom;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + bottom),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              context.tr('แนะนำ / ปรับปรุงแอป', 'Suggestions & feedback'),
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              context.tr(
+                'อยากให้เพิ่มอะไร หรือตรงไหนใช้แล้วงง บอกได้เลย ไม่ต้องใส่ชื่อ',
+                "Tell us what to add or what's confusing. No name needed.",
+              ),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final type in FeedbackType.values)
+                  ChoiceChip(
+                    label: Text(context.tr(type.th, type.en)),
+                    selected: _type == type,
+                    onSelected: (_) => setState(() => _type = type),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _controller,
+              minLines: 4,
+              maxLines: 8,
+              textInputAction: TextInputAction.newline,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                hintText: context.tr(
+                  'เช่น อยากให้มีเครื่องคิดเงินเกษียณ / หน้าภาษีหาปุ่มคำนวณไม่เจอ',
+                  'e.g. Add a retirement calculator / I could not find the button on the tax page',
+                ),
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: _controller.text.trim().isEmpty || _sending ? null : _send,
+              icon: _sending
+                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.send_rounded),
+              label: Text(context.tr('ส่ง', 'Send')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// แถบ "แนะนำ" ติดขอบขวาของจอ เห็นได้ทุกหน้า (ซ่อนเองถ้ายังไม่มีฟอร์ม)
+class FeedbackEdgeTab extends StatelessWidget {
+  final GlobalKey<NavigatorState> navigatorKey;
+
+  const FeedbackEdgeTab({super.key, required this.navigatorKey});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!feedbackEnabled) return const SizedBox.shrink();
+
+    return ValueListenableBuilder<String?>(
+      valueListenable: currentRouteName,
+      builder: (context, route, _) {
+        if (route == '/welcome') return const SizedBox.shrink();
+        final scheme = Theme.of(context).colorScheme;
+
+        return Align(
+          alignment: const Alignment(1, 0.25),
+          child: Material(
+            color: scheme.primary,
+            elevation: 3,
+            borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
+            child: InkWell(
+              borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
+              onTap: () {
+                final navContext = navigatorKey.currentContext;
+                if (navContext != null) openFeedback(navContext);
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.rate_review_outlined, size: 18, color: scheme.onPrimary),
+                    const SizedBox(height: 6),
+                    RotatedBox(
+                      quarterTurns: 3,
+                      child: Text(
+                        context.tr('แนะนำ', 'Feedback'),
+                        style: TextStyle(color: scheme.onPrimary, fontSize: 13, fontWeight: FontWeight.w600),
+                        textScaler: TextScaler.noScaling,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
