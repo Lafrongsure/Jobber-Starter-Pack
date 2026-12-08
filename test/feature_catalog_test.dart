@@ -23,6 +23,28 @@ void main() {
     expect(searchFeatures('   '), isEmpty);
   });
 
+  test('ค้นหาแบบหลวม ๆ: พิมพ์ต่างไปนิด คำพ้อง ประโยคติดกัน', () {
+    List<String> find(String q) => searchFeatures(q).map((item) => item.route).toList();
+
+    // วรรณยุกต์ไม่ตรง / สะกดผิดนิดหน่อย
+    expect(find('เรซูเม'), contains('/resume'));
+    expect(find('เรชูเม่'), contains('/resume'));
+    expect(find('คำนวน ภาษี'), contains('/tax'));
+    // คำพ้องและตัวย่อ
+    expect(find('cv'), contains('/resume'));
+    expect(find('ตกงาน'), contains('/tools/unemployment'));
+    expect(find('สปส'), contains('/social-security'));
+    expect(find('หาหมอ'), contains('/sso-benefits'));
+    // พิมพ์เป็นประโยคติดกัน
+    expect(find('ขอเงินคืนภาษี'), contains('/tax-filing'));
+    expect(find('อยากรู้เรื่องลาออก'), contains('/resigning'));
+    // คำอังกฤษสั้น ๆ ต้องเจอเป็นคำเต็ม
+    expect(find('OT').first, '/tools/ot');
+    expect(find('ot'), isNot(contains('/salary-negotiation')));
+    // ชื่อที่ขึ้นต้นด้วยคำค้นขึ้นก่อน
+    expect(find('เงินเดือน').first, '/salary');
+  });
+
   test('ไม่มีหมวดไหนอัดเกิน 6 อย่าง', () {
     for (final category in featureCategories) {
       expect(category.items.length, lessThanOrEqualTo(6), reason: category.title);

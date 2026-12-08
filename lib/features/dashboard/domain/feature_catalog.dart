@@ -164,24 +164,151 @@ const List<FeatureCategory> featureCategories = [
   ),
 ];
 
-/// ค้นหาเครื่องมือจากชื่อหรือคำอธิบาย
-List<FeatureLink> searchFeatures(String query) {
-  final q = query.trim().toLowerCase();
-  if (q.isEmpty) return const [];
+/// คำค้นเพิ่มเติมของแต่ละเครื่องมือ: คำพ้อง ภาษาพูด ตัวย่อ และคำที่คนมักพิมพ์
+/// เพิ่มคำได้เรื่อย ๆ เมื่อเจอว่าผู้ใช้ค้นแล้วไม่เจอ
+const Map<String, List<String>> _keywords = {
+  '/resume': ['resume', 'cv', 'ประวัติย่อ', 'ใบสมัคร', 'สมัครงาน', 'portfolio', 'พอร์ต'],
+  '/interview': ['สัมภาษณ์งาน', 'interview', 'ตอบคำถาม', 'เตรียมสัมภาษณ์'],
+  '/salary-negotiation': ['ขอเงินเดือน', 'เรียกเงินเดือน', 'ต่อรอง', 'expected salary', 'ขึ้นเงินเดือน'],
+  '/tools/offers': ['เปรียบเทียบงาน', 'เลือกบริษัท', 'offer', 'ข้อเสนอ', 'เทียบเงินเดือน'],
+  '/scams': ['โกง', 'หลอกลวง', 'แก๊งคอลเซ็นเตอร์', 'call center', 'scam', 'บัญชีม้า', 'มิจฉาชีพ'],
+  '/probation': ['โปร', 'ทดลองงาน', 'ไม่ผ่านโปร', 'probation', '119'],
+  '/payslip': ['สลิป', 'payslip', 'ใบแจ้งเงินเดือน', 'รายการหัก'],
+  '/email-templates': ['อีเมล', 'เมล', 'email', 'ลาป่วย', 'ลางาน', 'ใบลา', 'เขียนเมล'],
+  '/english': ['อังกฤษ', 'english', 'ประโยค', 'คำพูด'],
+  '/glossary': ['ศัพท์', 'คำศัพท์', 'แปลว่า', 'ความหมาย', 'kpi', 'pvd'],
+  '/renting': ['หอ', 'หอพัก', 'คอนโด', 'อพาร์ตเมนต์', 'ห้องเช่า', 'มัดจำ', 'ค่าไฟ', 'ค่าน้ำ'],
+  '/salary': ['เงินเดือน', 'รายได้', 'เงินเข้า', 'รับจริง', 'net', 'take home', 'หักแล้วเหลือ'],
+  '/financial-planning': ['งบ', 'งบประมาณ', 'ออมเงิน', 'เก็บเงิน', 'budget', 'แบ่งเงิน', 'ใช้เงิน'],
+  '/tools/living': ['ค่าใช้จ่าย', 'ค่าห้อง', 'ค่ากิน', 'ค่าเดินทาง', 'กรุงเทพ', 'พออยู่'],
+  '/investment': ['ลงทุน', 'หุ้น', 'กองทุน', 'invest', 'ดอกเบี้ย'],
+  '/debt': ['หนี้', 'บัตรเครดิต', 'ผ่อน', 'กู้', 'สินเชื่อ', 'เครดิตบูโร', 'credit'],
+  '/student-loan': ['กยศ', 'กองทุนกู้ยืม', 'ใช้หนี้ กยศ', 'student loan'],
+  '/tax': ['ภาษี', 'ภาษีเงินได้', 'tax', 'คิดภาษี', 'เสียภาษี'],
+  '/tax-deduction': ['ลดหย่อน', 'rmf', 'ssf', 'thai esg', 'ประกันชีวิต', 'ประหยัดภาษี'],
+  '/tax-filing': ['ยื่นภาษี', 'efiling', 'e-filing', 'ภงด', 'ภ.ง.ด.', '50 ทวิ', 'ขอคืนภาษี', 'คืนภาษี'],
+  '/tools/freelance-tax': ['ฟรีแลนซ์', 'freelance', 'หัก ณ ที่จ่าย', 'รับจ้าง', '3%'],
+  '/social-security': ['ประกันสังคม', 'สปส', 'sso', 'เงินสมทบ', 'มาตรา 33'],
+  '/sso-benefits': ['ทำฟัน', 'ขูดหินปูน', 'หาหมอ', 'โรงพยาบาล', 'ตรวจสุขภาพ', 'สิทธิประกันสังคม'],
+  '/tools/unemployment': ['ว่างงาน', 'ตกงาน', 'โดนไล่ออก', 'เลิกจ้าง', 'เงินชดเชยว่างงาน'],
+  '/labor': ['กฎหมาย', 'สิทธิลูกจ้าง', 'นายจ้าง', 'ค่าชดเชย', 'เลิกจ้าง', 'ไม่จ่ายเงินเดือน', 'ร้องเรียน'],
+  '/tools/ot': ['ot', 'โอที', 'ล่วงเวลา', 'ทำงานวันหยุด', 'overtime'],
+  '/resigning': ['ลาออก', 'ย้ายงาน', 'เปลี่ยนงาน', 'ออกจากงาน', 'resign', 'ใบลาออก'],
+  '/links': ['ลิงก์', 'เว็บ', 'แอป', 'หางาน', 'เว็บหางาน'],
+};
 
-  return [
-    for (final category in featureCategories)
-      for (final item in category.items)
-        if ([
-          item.title,
-          item.subtitle,
-          item.titleEn,
-          item.subtitleEn,
-          category.title,
-          category.titleEn,
-        ].any((text) => text.toLowerCase().contains(q)))
-          item,
-  ];
+/// ทำให้คำค้นเทียบกันได้หลวม ๆ: ตัวเล็ก ตัดช่องว่าง เครื่องหมาย
+/// และตัดวรรณยุกต์/การันต์ (คนมักพิมพ์ เรซูเม / เรซูเม่ / เรซูเม้ ปน ๆ กัน)
+String normalizeSearch(String text) => text
+    .toLowerCase()
+    .replaceAll(RegExp(r'[่-์็]'), '')
+    .replaceAll(RegExp(r'[\s.\-_/,()]+'), '');
+
+/// มีคำนี้อยู่ในข้อความไหม ยอมให้พิมพ์ผิดได้นิดหน่อย
+/// (ผิด 1 ตัวอักษรเมื่อคำยาว 5+ ตัว, 2 ตัวเมื่อยาว 9+ ตัว)
+bool fuzzyContains(String haystack, String needle) {
+  if (needle.isEmpty) return true;
+  if (haystack.contains(needle)) return true;
+  final allowed = needle.length >= 9 ? 2 : (needle.length >= 5 ? 1 : 0);
+  if (allowed == 0) return false;
+
+  // ระยะแก้ไขแบบเริ่มตรงไหนของข้อความก็ได้ (approximate substring match)
+  var prev = List<int>.filled(haystack.length + 1, 0);
+  for (var i = 1; i <= needle.length; i++) {
+    final cur = List<int>.filled(haystack.length + 1, 0);
+    cur[0] = i;
+    for (var j = 1; j <= haystack.length; j++) {
+      final cost = needle.codeUnitAt(i - 1) == haystack.codeUnitAt(j - 1) ? 0 : 1;
+      cur[j] = [prev[j - 1] + cost, prev[j] + 1, cur[j - 1] + 1].reduce((x, y) => x < y ? x : y);
+    }
+    prev = cur;
+  }
+  return prev.reduce((x, y) => x < y ? x : y) <= allowed;
+}
+
+/// ค้นหาเครื่องมือจากชื่อ คำอธิบาย หมวด และคำค้นเพิ่มเติม
+/// พิมพ์หลายคำได้ (เช่น "คำนวณ ภาษี") เรียงให้ชื่อที่ตรงที่สุดขึ้นก่อน
+/// ลำดับการหา: ตรงตัว → ประโยคยาวที่มีคำของเครื่องมืออยู่ข้างใน → ยอมให้พิมพ์ผิดนิดหน่อย
+List<FeatureLink> searchFeatures(String query) {
+  final words = query
+      .trim()
+      .split(RegExp(r'\s+'))
+      .map(normalizeSearch)
+      .where((w) => w.isNotEmpty)
+      .toList();
+  if (words.isEmpty) return const [];
+
+  final exact = _search(words, fuzzy: false);
+  if (exact.isNotEmpty) return exact;
+  final contained = _searchContained(normalizeSearch(query));
+  if (contained.isNotEmpty) return contained;
+  return _search(words, fuzzy: true);
+}
+
+final _shortLatin = RegExp(r'^[a-z0-9]{1,3}$');
+
+/// คำอังกฤษสั้น ๆ (เช่น OT, CV) ต้องเจอเป็นคำเต็ม ไม่ให้ "ot" ไปเจอใน "negotiation"
+bool _has(String raw, String normalized, String word) {
+  if (_shortLatin.hasMatch(word)) {
+    return RegExp('(^|[^a-z0-9])${RegExp.escape(word)}([^a-z0-9]|\$)').hasMatch(raw);
+  }
+  return normalized.contains(word);
+}
+
+List<FeatureLink> _search(List<String> words, {required bool fuzzy}) {
+  final scored = <(FeatureLink, int)>[];
+  for (final category in featureCategories) {
+    for (final item in category.items) {
+      final titleRaw = '${item.title} ${item.titleEn}'.toLowerCase();
+      final title = normalizeSearch(titleRaw);
+      final allRaw = [
+        item.title,
+        item.subtitle,
+        item.titleEn,
+        item.subtitleEn,
+        category.title,
+        category.titleEn,
+        ...?_keywords[item.route],
+      ].join(' ').toLowerCase();
+      final all = normalizeSearch(allRaw);
+
+      var score = 0;
+      var matched = true;
+      for (final word in words) {
+        if (_has(titleRaw, title, word)) {
+          score += title.startsWith(word) ? 4 : 3;
+        } else if (_has(allRaw, all, word)) {
+          score += 2;
+        } else if (fuzzy && fuzzyContains(all, word)) {
+          score += 1;
+        } else {
+          matched = false;
+          break;
+        }
+      }
+      if (matched) scored.add((item, score));
+    }
+  }
+
+  scored.sort((a, b) => b.$2.compareTo(a.$2));
+  return [for (final entry in scored) entry.$1];
+}
+
+/// พิมพ์มาเป็นประโยคติดกัน (เช่น "ขอเงินคืนภาษียังไง") หาว่ามีชื่อหรือคำค้นของเครื่องมือไหนอยู่ข้างใน
+List<FeatureLink> _searchContained(String query) {
+  final scored = <(FeatureLink, int)>[];
+  for (final category in featureCategories) {
+    for (final item in category.items) {
+      var best = 0;
+      for (final term in [item.title, item.titleEn, ...?_keywords[item.route]]) {
+        final t = normalizeSearch(term);
+        if (t.length >= 3 && query.contains(t) && t.length > best) best = t.length;
+      }
+      if (best > 0) scored.add((item, best));
+    }
+  }
+  scored.sort((a, b) => b.$2.compareTo(a.$2));
+  return [for (final entry in scored) entry.$1];
 }
 
 FeatureLink? featureByRoute(String route) {
