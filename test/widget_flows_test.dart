@@ -71,6 +71,11 @@ void main() {
     );
 
     // เลื่อนลงจนเห็นข้อแรก (การ์ดความคืบหน้าและเดดไลน์อยู่ด้านบน)
+    final checkboxes = find.byType(Checkbox);
+    for (var i = 0; i < 20 && checkboxes.evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+      await tester.pumpAndSettle();
+    }
     final firstCheckbox = find.byType(Checkbox).first;
     await tester.ensureVisible(firstCheckbox);
     await tester.pumpAndSettle();

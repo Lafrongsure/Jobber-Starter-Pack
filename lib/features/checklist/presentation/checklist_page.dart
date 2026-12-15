@@ -7,14 +7,27 @@ import '../domain/checklist_data.dart';
 import '../domain/checklist_item.dart';
 import 'deadline_banner.dart';
 
-class ChecklistPage extends StatelessWidget {
-  /// เปิดแท็บโปรไฟล์ (ส่งมาจาก MainNavigation)
+class ChecklistPage extends StatefulWidget {
+  /// เปิดแท็บโปรไฟล์ / หน้าหลัก (ส่งมาจาก MainNavigation)
   final VoidCallback? onOpenProfile;
+  final VoidCallback? onOpenHome;
 
   const ChecklistPage({
     super.key,
     this.onOpenProfile,
+    this.onOpenHome,
   });
+
+  @override
+  State<ChecklistPage> createState() => _ChecklistPageState();
+}
+
+class _ChecklistPageState extends State<ChecklistPage> {
+  /// ดูทุกข้อ แม้ไม่ตรงกับสถานะในโปรไฟล์
+  bool _showAll = false;
+
+  VoidCallback? get onOpenProfile => widget.onOpenProfile;
+  VoidCallback? get onOpenHome => widget.onOpenHome;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +49,10 @@ class ChecklistPage extends StatelessWidget {
     UserProfile? profile,
     Set<String> done,
   ) {
-    final items = itemsFor(checklistItems, profile);
+    final mine = itemsFor(checklistItems, profile);
+    final hiddenCount = checklistItems.length - mine.length;
+    final items = _showAll ? checklistItems : mine;
+    final allDone = items.isNotEmpty && items.every((item) => done.contains(item.id));
     final doneCount = items.where((item) => done.contains(item.id)).length;
     final progress = items.isEmpty ? 0.0 : doneCount / items.length;
 
@@ -96,8 +112,34 @@ class ChecklistPage extends StatelessWidget {
               ),
             ),
           ],
+          if (profile != null && hiddenCount > 0) ...[
+            const SizedBox(height: 12),
+            _FilterCard(
+              showAll: _showAll,
+              shown: mine.length,
+              hidden: hiddenCount,
+              status: context.tr(profile.status.label, profile.status.labelEn),
+              onToggle: () => setState(() => _showAll = !_showAll),
+              onOpenProfile: onOpenProfile,
+            ),
+          ],
+          const SizedBox(height: 16),
+          Text(
+            context.tr(
+              'แตะที่แต่ละข้อเพื่อดูวิธีทำ แล้วติ๊กเมื่อทำเสร็จ',
+              'Tap an item to see how, then tick it when done.',
+            ),
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
           for (final phase in ChecklistPhase.values)
             ..._buildPhase(context, phase, items, done),
+          const SizedBox(height: 24),
+          _NextStepsCard(
+            allDone: allDone,
+            canShowMore: profile != null && hiddenCount > 0 && !_showAll,
+            onShowAll: () => setState(() => _showAll = true),
+            onOpenHome: onOpenHome,
+          ),
           const SizedBox(height: 24),
         ],
       ),
@@ -268,6 +310,137 @@ class _ChecklistTile extends StatelessWidget {
                     item.routeLabelEn ?? 'Open',
                   ),
                 ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// บอกว่ากำลังกรองตามสถานะ และให้กดดูทุกข้อได้
+class _FilterCard extends StatelessWidget {
+  final bool showAll;
+  final int shown;
+  final int hidden;
+  final String status;
+  final VoidCallback onToggle;
+  final VoidCallback? onOpenProfile;
+
+  const _FilterCard({
+    required this.showAll,
+    required this.shown,
+    required this.hidden,
+    required this.status,
+    required this.onToggle,
+    this.onOpenProfile,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
+    return Card(
+      color: scheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.filter_alt_outlined, size: 20, color: scheme.primary),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    showAll
+                        ? context.tr(
+                            'กำลังแสดงทุกข้อ รวมเรื่องที่อาจยังไม่เกี่ยวกับคุณตอนนี้',
+                            'Showing everything, including items that may not apply to you yet.',
+                          )
+                        : context.tr(
+                            'แสดงเฉพาะ $shown ข้อที่ตรงกับสถานะ "$status" ยังมีอีก $hidden ข้อที่ซ่อนไว้',
+                            'Showing $shown items for "$status". $hidden more are hidden.',
+                          ),
+                    style: const TextStyle(height: 1.4),
+                  ),
+                ),
+              ],
+            ),
+            Wrap(
+              spacing: 4,
+              children: [
+                TextButton(
+                  onPressed: onToggle,
+                  child: Text(showAll
+                      ? context.tr('แสดงเฉพาะของฉัน', 'Only mine')
+                      : context.tr('ดูทั้งหมด', 'Show all')),
+                ),
+                if (onOpenProfile != null)
+                  TextButton(
+                    onPressed: onOpenProfile,
+                    child: Text(context.tr('เปลี่ยนสถานะ', 'Change status')),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// ท้ายเช็กลิสต์: บอกว่าทำอะไรต่อได้ ไม่ให้หน้าจบแบบทางตัน
+class _NextStepsCard extends StatelessWidget {
+  final bool allDone;
+  final bool canShowMore;
+  final VoidCallback onShowAll;
+  final VoidCallback? onOpenHome;
+
+  const _NextStepsCard({
+    required this.allDone,
+    required this.canShowMore,
+    required this.onShowAll,
+    this.onOpenHome,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              allDone
+                  ? context.tr('ทำครบแล้ว เก่งมาก!', 'All done, nice work!')
+                  : context.tr('ทำอะไรต่อดี', 'What next?'),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              context.tr(
+                'ยังมีเครื่องคำนวณเงินเดือน ภาษี สร้างเรซูเม่ และคู่มือสิทธิแรงงาน ใช้ได้ทุกเมื่อจากหน้าหลัก',
+                'Salary and tax calculators, the resume builder and labor-rights guides are always on the home tab.',
+              ),
+              style: TextStyle(height: 1.5, color: Theme.of(context).colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 12),
+            if (onOpenHome != null)
+              FilledButton.tonalIcon(
+                onPressed: onOpenHome,
+                icon: const Icon(Icons.apps),
+                label: Text(context.tr('ไปดูเครื่องมือทั้งหมด', 'Browse all tools')),
+              ),
+            if (canShowMore) ...[
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: onShowAll,
+                icon: const Icon(Icons.checklist),
+                label: Text(context.tr('ดูเช็กลิสต์ทั้งหมด', 'See the full checklist')),
               ),
             ],
           ],

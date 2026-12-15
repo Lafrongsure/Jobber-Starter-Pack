@@ -55,6 +55,7 @@ class _MainNavigationState
       ),
       ChecklistPage(
         onOpenProfile: () => _openTab(2),
+        onOpenHome: () => _openTab(0),
       ),
       const ProfilePage(),
     ];

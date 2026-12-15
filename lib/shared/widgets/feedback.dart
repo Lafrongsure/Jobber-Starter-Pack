@@ -268,34 +268,25 @@ class FeedbackEdgeTab extends StatelessWidget {
         if (route == '/welcome') return const SizedBox.shrink();
         final scheme = Theme.of(context).colorScheme;
 
+        // ไอคอนเล็ก ๆ แนบขอบขวา ต่ำกว่ากลางจอ ไม่ให้บังปุ่มหรือสวิตช์
         return Align(
-          alignment: const Alignment(1, 0.25),
-          child: Material(
-            color: scheme.primary,
-            elevation: 3,
-            borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
-            child: InkWell(
-              borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
-              onTap: () {
-                final navContext = navigatorKey.currentContext;
-                if (navContext != null) openFeedback(navContext);
-              },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.rate_review_outlined, size: 18, color: scheme.onPrimary),
-                    const SizedBox(height: 6),
-                    RotatedBox(
-                      quarterTurns: 3,
-                      child: Text(
-                        context.tr('แนะนำ', 'Feedback'),
-                        style: TextStyle(color: scheme.onPrimary, fontSize: 13, fontWeight: FontWeight.w600),
-                        textScaler: TextScaler.noScaling,
-                      ),
-                    ),
-                  ],
+          alignment: const Alignment(1, 0.62),
+          child: Semantics(
+            button: true,
+            label: context.tr('แนะนำ / แจ้งปัญหา', 'Send feedback'),
+            child: Material(
+              color: scheme.primary.withValues(alpha: 0.9),
+              elevation: 2,
+              borderRadius: const BorderRadius.horizontal(left: Radius.circular(10)),
+              child: InkWell(
+                borderRadius: const BorderRadius.horizontal(left: Radius.circular(10)),
+                onTap: () {
+                  final navContext = navigatorKey.currentContext;
+                  if (navContext != null) openFeedback(navContext);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(6, 9, 4, 9),
+                  child: Icon(Icons.rate_review_outlined, size: 18, color: scheme.onPrimary),
                 ),
               ),
             ),
