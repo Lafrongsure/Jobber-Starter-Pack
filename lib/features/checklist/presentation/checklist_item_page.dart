@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../core/storage/app_storage.dart';
 import '../domain/checklist_item.dart';
+import '../domain/checklist_steps.dart';
 
 /// เปิดหน้ารายละเอียดของข้อในเช็กลิสต์
 Future<void> openChecklistItem(BuildContext context, ChecklistItem item) {
@@ -23,6 +24,7 @@ class ChecklistItemPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final steps = checklistSteps[item.id] ?? const [];
 
     return Scaffold(
       appBar: AppBar(
@@ -59,7 +61,50 @@ class ChecklistItemPage extends StatelessWidget {
                 context.tr(item.detail, item.detailEn),
                 style: const TextStyle(fontSize: 16, height: 1.6),
               ),
-              const SizedBox(height: 28),
+              if (steps.isNotEmpty) ...[
+                const SizedBox(height: 24),
+                Text(
+                  context.tr('ทำยังไง', 'How to do it'),
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 12),
+                for (var i = 0; i < steps.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 28,
+                          height: 28,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: scheme.primaryContainer,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                            '${i + 1}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: scheme.onPrimaryContainer,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 3),
+                            child: Text(
+                              context.tr(steps[i].$1, steps[i].$2),
+                              style: const TextStyle(fontSize: 15, height: 1.55),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+              const SizedBox(height: 20),
               if (item.route != null) ...[
                 FilledButton.icon(
                   onPressed: () => Navigator.pushNamed(context, item.route!),
@@ -86,6 +131,12 @@ class ChecklistItemPage extends StatelessWidget {
                   icon: const Icon(Icons.check),
                   label: Text(context.tr('ทำเสร็จแล้ว', 'Mark as done')),
                 ),
+              const SizedBox(height: 12),
+              TextButton.icon(
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.arrow_back),
+                label: Text(context.tr('กลับ', 'Back')),
+              ),
             ],
           );
         },
