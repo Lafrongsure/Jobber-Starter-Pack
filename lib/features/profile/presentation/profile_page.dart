@@ -9,7 +9,10 @@ import '../../../core/storage/app_storage.dart';
 import '../domain/user_profile.dart';
 
 class ProfilePage extends StatefulWidget {
-  const ProfilePage({super.key});
+  /// อยู่ในแท็บล่าง: ปุ่มย้อนกลับพาไปหน้าหลัก (เปิดเป็นหน้าแยกจะใช้ปุ่มย้อนกลับปกติ)
+  final VoidCallback? onBack;
+
+  const ProfilePage({super.key, this.onBack});
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -95,6 +98,13 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: widget.onBack == null
+            ? null
+            : IconButton(
+                tooltip: context.tr('กลับหน้าหลัก', 'Back to Home'),
+                icon: const Icon(Icons.arrow_back),
+                onPressed: widget.onBack,
+              ),
         title: Text(context.tr('โปรไฟล์', 'Profile')),
         centerTitle: true,
       ),

@@ -56,7 +56,7 @@ class _MainNavigationState
         onOpenProfile: () => _openTab(2),
         onOpenHome: () => _openTab(0),
       ),
-      const ProfilePage(),
+      ProfilePage(onBack: () => _openTab(0)),
     ];
 
     return Scaffold(

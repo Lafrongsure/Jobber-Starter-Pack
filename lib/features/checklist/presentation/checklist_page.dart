@@ -59,6 +59,13 @@ class _ChecklistPageState extends State<ChecklistPage> {
 
     return Scaffold(
       appBar: AppBar(
+        leading: onOpenHome == null
+            ? null
+            : IconButton(
+                tooltip: context.tr('กลับหน้าหลัก', 'Back to Home'),
+                icon: const Icon(Icons.arrow_back),
+                onPressed: onOpenHome,
+              ),
         title: Text(context.tr('เช็กลิสต์', 'Checklist')),
         centerTitle: true,
         actions: [
