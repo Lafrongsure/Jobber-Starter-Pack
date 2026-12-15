@@ -33,6 +33,8 @@ void main() {
 
     final next = find.text('ไปดูเครื่องมือทั้งหมด');
     await tester.scrollUntilVisible(next, 300);
+    await tester.ensureVisible(next);
+    await tester.pumpAndSettle();
     await tester.tap(next);
     expect(openedHome, isTrue);
   });

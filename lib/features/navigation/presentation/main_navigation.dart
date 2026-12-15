@@ -29,16 +29,14 @@ class _MainNavigationState
   }
 
   Future<void> _showOnboarding() async {
-    final openChecklist = await Navigator.of(context).push<bool>(
+    // จบหน้าแนะนำแล้วอยู่ที่หน้าหลัก ซึ่งมีการ์ด "ขั้นต่อไปของคุณ" อยู่บนสุด
+    await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         fullscreenDialog: true,
         builder: (_) => const OnboardingPage(),
       ),
     );
-
-    if (openChecklist == true && mounted) {
-      _openTab(1);
-    }
+    if (mounted) _openTab(0);
   }
 
   void _openTab(int index) {
@@ -52,6 +50,7 @@ class _MainNavigationState
     final pages = [
       DashboardPage(
         onOpenProfile: () => _openTab(2),
+        onOpenChecklist: () => _openTab(1),
       ),
       ChecklistPage(
         onOpenProfile: () => _openTab(2),

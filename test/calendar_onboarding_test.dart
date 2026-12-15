@@ -96,7 +96,7 @@ void main() {
       expect(AppStorage.profile.value?.name, 'ครีม');
       expect(AppStorage.profile.value?.status, CareerStatus.working);
 
-      await tester.tap(find.text('ไปที่เช็กลิสต์'));
+      await tester.tap(find.text('เริ่มใช้งาน'));
       await tester.pumpAndSettle();
 
       expect(result, isTrue);

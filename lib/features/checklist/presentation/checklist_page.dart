@@ -5,6 +5,7 @@ import '../../../core/storage/app_storage.dart';
 import '../../profile/domain/user_profile.dart';
 import '../domain/checklist_data.dart';
 import '../domain/checklist_item.dart';
+import 'checklist_item_page.dart';
 import 'deadline_banner.dart';
 
 class ChecklistPage extends StatefulWidget {
@@ -126,8 +127,8 @@ class _ChecklistPageState extends State<ChecklistPage> {
           const SizedBox(height: 16),
           Text(
             context.tr(
-              'แตะที่แต่ละข้อเพื่อดูวิธีทำ แล้วติ๊กเมื่อทำเสร็จ',
-              'Tap an item to see how, then tick it when done.',
+              'แตะแต่ละข้อเพื่อดูวิธีทำและไปที่เครื่องมือ ติ๊กช่องหน้าข้อเมื่อทำเสร็จ',
+              'Tap an item to see how and open its tool. Tick the box when done.',
             ),
             style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
@@ -271,49 +272,30 @@ class _ChecklistTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
-      child: Theme(
-        // ซ่อนเส้นขอบของ ExpansionTile
-        data: Theme.of(context).copyWith(
-          dividerColor: Colors.transparent,
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        contentPadding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
+        leading: Checkbox(
+          value: isDone,
+          onChanged: (value) {
+            AppStorage.setTaskDone(item.id, value ?? false);
+          },
         ),
-        child: ExpansionTile(
-          leading: Checkbox(
-            value: isDone,
-            onChanged: (value) {
-              AppStorage.setTaskDone(item.id, value ?? false);
-            },
+        title: Text(
+          context.tr(item.title, item.titleEn),
+          style: TextStyle(
+            decoration: isDone ? TextDecoration.lineThrough : null,
+            color: isDone ? Theme.of(context).colorScheme.onSurfaceVariant : null,
           ),
-          title: Text(
-            context.tr(item.title, item.titleEn),
-            style: TextStyle(
-              decoration: isDone ? TextDecoration.lineThrough : null,
-              color: isDone ? Colors.grey : null,
-            ),
-          ),
-          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.tr(item.detail, item.detailEn),
-              style: const TextStyle(height: 1.5),
-            ),
-            if (item.route != null) ...[
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                onPressed: () {
-                  Navigator.pushNamed(context, item.route!);
-                },
-                icon: const Icon(Icons.open_in_new, size: 18),
-                label: Text(
-                  context.tr(
-                    item.routeLabel ?? 'เปิด',
-                    item.routeLabelEn ?? 'Open',
-                  ),
-                ),
+        ),
+        subtitle: item.route == null || isDone
+            ? null
+            : Text(
+                context.tr(item.routeLabel ?? 'มีเครื่องมือช่วย', item.routeLabelEn ?? 'Has a tool'),
+                style: TextStyle(color: Theme.of(context).colorScheme.primary, fontSize: 13),
               ),
-            ],
-          ],
-        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => openChecklistItem(context, item),
       ),
     );
   }

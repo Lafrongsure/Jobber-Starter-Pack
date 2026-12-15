@@ -139,7 +139,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     onPressed: _next,
                     child: Text(
                       isLast
-                          ? context.tr('ไปที่เช็กลิสต์', 'Go to checklist')
+                          ? context.tr('เริ่มใช้งาน', 'Get started')
                           : context.tr('ถัดไป', 'Next'),
                     ),
                   ),
@@ -264,12 +264,12 @@ class _OnboardingPageState extends State<OnboardingPage> {
   Widget _readyPage(BuildContext context) {
     return _OnboardingStep(
       emoji: '🚀',
-      title: context.tr('เริ่มจากเช็กลิสต์', 'Start with your checklist'),
+      title: context.tr('ทำทีละขั้น ไม่ต้องรีบ', 'One step at a time'),
       subtitle: context.tr(
-        'เช็กลิสต์จะบอกว่าตอนนี้ควรทำอะไร เรียงตั้งแต่เรียนจบจนถึงยื่นภาษีครั้งแรก '
-        'แต่ละข้อกดไปที่เครื่องมือที่เกี่ยวข้องได้เลย',
-        'The checklist shows what to do next, from graduation to your first tax return. '
-        'Each item links to the right tool.',
+        'บนสุดของหน้าหลักจะมีการ์ด "ขั้นต่อไปของคุณ" บอกว่าตอนนี้ควรทำอะไร '
+        'กดปุ่มในการ์ดแล้วไปทำได้เลย ทำเสร็จกด "ทำแล้ว" ขั้นต่อไปจะขึ้นมาเอง',
+        'The top of Home shows "Your next step". Tap its button to do it, '
+        'then tap "Done" and the next step appears.',
       ),
       children: [
         Text(

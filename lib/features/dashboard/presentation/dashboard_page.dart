@@ -8,14 +8,19 @@ import '../../checklist/presentation/deadline_banner.dart';
 import '../../profile/domain/user_profile.dart';
 import '../domain/feature_catalog.dart';
 import 'category_page.dart';
+import 'next_step_card.dart';
 
 class DashboardPage extends StatefulWidget {
   /// เปิดแท็บโปรไฟล์ (ส่งมาจาก MainNavigation)
   final VoidCallback? onOpenProfile;
 
+  /// เปิดแท็บเช็กลิสต์
+  final VoidCallback? onOpenChecklist;
+
   const DashboardPage({
     super.key,
     this.onOpenProfile,
+    this.onOpenChecklist,
   });
 
   @override
@@ -110,6 +115,7 @@ class _DashboardPageState extends State<DashboardPage> {
             for (final item in results) FeatureTile(item: item),
           ] else ...[
             _WelcomeCard(onOpenProfile: widget.onOpenProfile),
+            NextStepCard(onOpenChecklist: widget.onOpenChecklist),
             const _InstallTipCard(),
             const DeadlineBanner(),
             const _ForYouSection(),
