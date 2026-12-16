@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -144,6 +145,30 @@ class _ResumePageState extends State<ResumePage> {
   /// รูปถ่าย base64 (ว่าง = ไม่ใส่)
   String photo = '';
   bool busy = false;
+
+  /// บันทึกอัตโนมัติ: รอให้หยุดพิมพ์สักครู่แล้วค่อยบันทึก ไม่บันทึกทุกตัวอักษร
+  Timer? _autosave;
+  bool _dirty = false;
+
+  void _scheduleSave() {
+    _dirty = true;
+    _autosave?.cancel();
+    _autosave = Timer(const Duration(milliseconds: 800), _saveNow);
+  }
+
+  void _saveNow() {
+    _autosave?.cancel();
+    if (!_dirty) return;
+    _dirty = false;
+    AppStorage.saveResume(data);
+  }
+
+  /// แก้แบบ สี รูป หรือเพิ่ม/ลบรายการ ก็บันทึกให้ด้วย
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _scheduleSave();
+  }
 
   List<TextEditingController> get _fields => [
         fullName,
@@ -445,6 +470,8 @@ class _ResumePageState extends State<ResumePage> {
 
   @override
   void dispose() {
+    // ออกจากหน้าก่อนครบเวลา: บันทึกที่ค้างไว้ก่อนปิดช่องกรอก
+    _saveNow();
     for (final c in _fields) {
       c.dispose();
     }
@@ -791,6 +818,7 @@ class _ResumePageState extends State<ResumePage> {
       padding: const EdgeInsets.only(bottom: 12),
       child: TextField(
         controller: controller,
+        onChanged: (_) => _scheduleSave(),
         minLines: lines,
         maxLines: lines == 1 ? 1 : null,
         keyboardType: keyboard ?? (lines > 1 ? TextInputType.multiline : null),
@@ -1035,7 +1063,7 @@ class _FormGuide extends StatelessWidget {
       context.tr('ช่องไหนไม่มีข้อมูล**เว้นว่างได้** จะไม่ขึ้นในเรซูเม่', 'Leave a field **blank** and it will not appear.'),
       context.tr('ช่องที่มีหลายบรรทัด กด **Enter** เพื่อขึ้นข้อใหม่ ช่องอื่นพิมพ์บรรทัดเดียว', 'In multi-line fields, press **Enter** for a new line or bullet.'),
       context.tr('กด ⓘ ท้ายช่องเพื่อดูตัวอย่างและวิธีเขียน', 'Tap ⓘ at the end of a field for examples.'),
-      context.tr('กดปุ่ม**บันทึก**มุมขวาบนก่อนออกจากหน้านี้ กลับมาแก้ต่อทีหลังได้', 'Tap **Save** at the top right before leaving, so you can come back later.'),
+      context.tr('แอป**บันทึกให้อัตโนมัติ**ระหว่างพิมพ์ ออกจากหน้านี้แล้วกลับมาแก้ต่อได้', 'Your resume is **saved automatically** as you type, so you can leave and come back.'),
     ];
 
     return Card(
