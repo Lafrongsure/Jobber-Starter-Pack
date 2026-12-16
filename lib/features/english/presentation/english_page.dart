@@ -220,9 +220,9 @@ class _EnglishPageState extends State<EnglishPage> {
             Text(
               context.tr(
                 'ประโยคสั้นๆ ใช้ตอนประชุม คุยโทรศัพท์ แชตกับทีม หรือตอนฟังไม่ทัน '
-                    'แตะการ์ดเพื่อดูแบบสุภาพกว่าและแบบเป็นกันเอง คำใน [ ] ให้เปลี่ยนเป็นของคุณเอง',
+                    'ทุกประโยคมีแบบสุภาพกว่าและแบบเป็นกันเองให้เลือก คำใน [ ] ให้เปลี่ยนเป็นของคุณเอง',
                 'Short phrases for meetings, calls, team chat and when you miss something. '
-                    'Tap a card for a more formal and a casual version. Replace the words in [ ] with your own.',
+                    'Every phrase has a more formal and a casual version. Replace the words in [ ] with your own.',
               ),
               style: TextStyle(color: muted, height: 1.5),
             ),
@@ -247,8 +247,14 @@ class _EnglishPageState extends State<EnglishPage> {
               ],
             ),
             const SizedBox(height: 20),
-            for (final phrase in situation.phrases)
-              _PhraseCard(phrase: phrase, onCopy: _copy),
+            for (var i = 0; i < situation.phrases.length; i++)
+              _PhraseCard(
+                // key ผูกกับหมวด: เปลี่ยนหมวดแล้วการ์ดแรกกางใหม่
+                key: ValueKey('$selected-$i'),
+                phrase: situation.phrases[i],
+                onCopy: _copy,
+                initiallyOpen: i == 0,
+              ),
             if (situation.titleEn == 'Job interviews') ...[
               const SizedBox(height: 4),
               _LinkCard(
@@ -266,56 +272,85 @@ class _EnglishPageState extends State<EnglishPage> {
   }
 }
 
-class _PhraseCard extends StatelessWidget {
+class _PhraseCard extends StatefulWidget {
   final _Phrase phrase;
   final void Function(String text) onCopy;
 
-  const _PhraseCard({required this.phrase, required this.onCopy});
+  /// การ์ดแรกของแต่ละหมวดกางไว้ให้เห็นว่ามีแบบอื่นด้วย
+  final bool initiallyOpen;
+
+  const _PhraseCard({
+    super.key,
+    required this.phrase,
+    required this.onCopy,
+    this.initiallyOpen = false,
+  });
+
+  @override
+  State<_PhraseCard> createState() => _PhraseCardState();
+}
+
+class _PhraseCardState extends State<_PhraseCard> {
+  late bool open = widget.initiallyOpen;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final phrase = widget.phrase;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
-      clipBehavior: Clip.antiAlias,
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          tilePadding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
-          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 8, 12),
-          expandedCrossAxisAlignment: CrossAxisAlignment.start,
-          title: Text(
-            phrase.english,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.4),
-          ),
-          subtitle: Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              phrase.thai,
-              style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4),
-            ),
-          ),
-          trailing: IconButton(
-            onPressed: () => onCopy(phrase.english),
-            icon: const Icon(Icons.copy, size: 20),
-            tooltip: context.tr('คัดลอก', 'Copy'),
-          ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 4, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              context.tr('พูดแบบอื่น', 'Other ways to say it'),
-              style: TextStyle(fontWeight: FontWeight.bold, color: scheme.primary),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        phrase.english,
+                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.4),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        phrase.thai,
+                        style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4),
+                      ),
+                    ],
+                  ),
+                ),
+                IconButton(
+                  onPressed: () => widget.onCopy(phrase.english),
+                  icon: const Icon(Icons.copy, size: 20),
+                  tooltip: context.tr('คัดลอก', 'Copy'),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            _Variant(
-              label: context.tr('สุภาพกว่า: กับหัวหน้า ลูกค้า', 'More formal: managers, clients'),
-              text: phrase.formal,
-              onCopy: onCopy,
-            ),
-            _Variant(
-              label: context.tr('เป็นกันเอง: กับเพื่อนร่วมทีม', 'Casual: teammates'),
-              text: phrase.casual,
-              onCopy: onCopy,
+            if (open) ...[
+              const Divider(height: 24),
+              _Variant(
+                label: context.tr('สุภาพกว่า: กับหัวหน้า ลูกค้า', 'More formal: managers, clients'),
+                text: phrase.formal,
+                onCopy: widget.onCopy,
+              ),
+              _Variant(
+                label: context.tr('เป็นกันเอง: กับเพื่อนร่วมทีม', 'Casual: teammates'),
+                text: phrase.casual,
+                onCopy: widget.onCopy,
+              ),
+            ],
+            TextButton.icon(
+              style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 0)),
+              onPressed: () => setState(() => open = !open),
+              icon: Icon(open ? Icons.expand_less : Icons.expand_more, size: 20),
+              label: Text(open
+                  ? context.tr('ซ่อนแบบอื่น', 'Hide other versions')
+                  : context.tr('ดูแบบสุภาพกว่า / เป็นกันเอง', 'See formal / casual versions')),
             ),
           ],
         ),
