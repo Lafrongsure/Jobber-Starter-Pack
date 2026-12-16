@@ -55,13 +55,24 @@ class _EmailTemplatesPageState
           ),
           const SizedBox(height: 8),
           Text(
-            context.tr('เลือก template กรอกข้อมูล แล้วคัดลอกไปใช้ได้ทันที '
-            'มีทั้งภาษาไทยและอังกฤษ', 'Pick a template, fill it in and copy it. Thai and English versions available.'),
+            context.tr('เลือกแบบ กรอกข้อมูล แล้วกดเปิดในแอปอีเมลหรือคัดลอกไปใช้ '
+            'มีทั้งภาษาไทยและอังกฤษ', 'Pick a template, fill it in, then open it in your mail app or copy it. Thai and English versions available.'),
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
+          Card(
+            color: Theme.of(context).colorScheme.secondaryContainer,
+            child: ListTile(
+              leading: Icon(Icons.menu_book_outlined, color: Theme.of(context).colorScheme.primary),
+              title: Text(context.tr('มารยาทอีเมล', 'Email etiquette')),
+              subtitle: Text(context.tr('CC กับ BCC, Reply all, หัวเรื่อง, ลายเซ็น', 'CC vs BCC, Reply all, subject lines, signatures')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.pushNamed(context, '/email-etiquette'),
+            ),
+          ),
+          const SizedBox(height: 16),
           TextField(
             onChanged: (value) {
               setState(() {
@@ -81,7 +92,7 @@ class _EmailTemplatesPageState
               children: [
                 _buildChip(null, context.tr('ทั้งหมด', 'All')),
                 for (final category in EmailCategory.values)
-                  _buildChip(category, category.label),
+                  _buildChip(category, context.tr(category.label, category.labelEn)),
               ],
             ),
           ),

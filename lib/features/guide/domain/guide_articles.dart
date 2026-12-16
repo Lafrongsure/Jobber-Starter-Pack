@@ -625,6 +625,113 @@ const rentingGuide = GuideArticle(
   ],
 );
 
+/// มารยาทอีเมลในที่ทำงาน (ความรู้ทั่วไป ไม่มีแหล่งข้อมูลทางการ จึงไม่อยู่ใน guideArticles)
+const emailEtiquetteGuide = GuideArticle(
+  id: 'email_etiquette',
+  title: 'มารยาทอีเมล',
+  titleEn: 'Email etiquette',
+  heading: 'เขียนอีเมลงานให้ดูเป็นมืออาชีพ',
+  headingEn: 'Writing work emails that look professional',
+  sourceLabel: 'แนวทางทั่วไปที่ใช้กันในที่ทำงาน แต่ละบริษัทอาจมีธรรมเนียมต่างกัน',
+  sourceLabelEn: 'Common workplace practice. Each company may have its own habits.',
+  sources: [],
+  sections: [
+    GuideSection(
+      title: 'To, CC, BCC ต่างกันยังไง',
+      titleEn: 'To, CC and BCC',
+      points: [
+        'To: คนที่ต้องอ่านและต้องทำอะไรต่อ เช่น หัวหน้าที่ต้องอนุมัติ',
+        'CC: คนที่ควรรู้ แต่ไม่ต้องตอบ เช่น ใส่ HR ไว้ตอนลา หรือใส่หัวหน้าไว้ตอนคุยกับลูกค้า',
+        'BCC: ส่งให้หลายคนโดยไม่ให้เห็นอีเมลกัน เช่น ส่งข่าวให้ลูกค้าหลายราย ไม่ควรใช้แอบให้คนอื่นอ่านโดยที่ผู้รับไม่รู้',
+        'ถ้าไม่แน่ใจว่าควรใส่ใคร ถามหัวหน้าหรือดูอีเมลเก่าของทีมว่าเขาใส่ใครกัน',
+      ],
+      pointsEn: [
+        'To: people who need to read it and act, such as a manager who must approve.',
+        'CC: people who should know but need not reply, such as HR on a leave request or your manager on a client email.',
+        'BCC: sending to many people without showing everyone’s address, such as an update to several clients. Do not use it to secretly copy someone in.',
+        'If unsure who to include, ask your manager or look at how past team emails were sent.',
+      ],
+    ),
+    GuideSection(
+      title: 'Reply กับ Reply all',
+      titleEn: 'Reply or Reply all',
+      points: [
+        'Reply: ตอบเฉพาะคนส่ง ใช้เป็นค่าเริ่มต้น',
+        'Reply all: ใช้เมื่อทุกคนในเมลต้องรู้คำตอบนี้จริงๆ เช่น ยืนยันวันประชุมกับทั้งทีม',
+        'อย่ากด Reply all เพื่อตอบแค่ "ขอบคุณครับ" หรือ "รับทราบค่ะ" ในเมลที่มีคนเยอะ',
+        'Forward: ส่งต่อเมลให้คนที่ไม่ได้อยู่ในเมลเดิม เขียนบอกสั้นๆ ด้านบนว่าส่งต่อเพราะอะไร',
+      ],
+      pointsEn: [
+        'Reply: answers only the sender. Make it your default.',
+        'Reply all: only when everyone on the thread needs your answer, such as confirming a meeting date for the team.',
+        'Do not Reply all just to say "Thanks" or "Noted" on a large thread.',
+        'Forward: sends the email to someone who was not on it. Add a short note at the top saying why.',
+      ],
+    ),
+    GuideSection(
+      title: 'หัวเรื่อง (Subject)',
+      titleEn: 'Subject lines',
+      points: [
+        'บอกเรื่องและสิ่งที่ต้องการในหัวเรื่อง อ่านแล้วรู้เลยว่าเกี่ยวกับอะไร เช่น "ขอลาป่วย วันที่ 12 ธ.ค." แทน "เรื่องลา"',
+        'ใส่ชื่อตัวเองต่อท้ายเมื่อส่งหาคนนอก เช่น อีเมลสมัครงาน',
+        'เรื่องใหม่ส่งเมลใหม่ ไม่ตอบต่อในเมลเรื่องเก่า จะได้ค้นเจอง่าย',
+      ],
+      pointsEn: [
+        'Say the topic and what you need, e.g. "Sick leave request – 12 Dec" rather than "Leave".',
+        'Add your name at the end when writing to people outside the company, such as job applications.',
+        'New topic, new email. Do not reply on an old thread about something else.',
+      ],
+    ),
+    GuideSection(
+      title: 'เนื้อหาและไฟล์แนบ',
+      titleEn: 'Body and attachments',
+      points: [
+        'บอกสิ่งที่ต้องการตั้งแต่ย่อหน้าแรก แล้วค่อยให้รายละเอียด',
+        'ย่อหน้าละ 2–3 บรรทัด ถ้ามีหลายเรื่องใช้ข้อ 1, 2, 3',
+        'แนบไฟล์แล้วบอกในเนื้อหาว่าแนบอะไรไว้ ตั้งชื่อไฟล์ให้รู้เรื่อง เช่น Report_Nov2026_ชื่อ.pdf',
+        'อ่านทวนก่อนส่งทุกครั้ง เช็กชื่อผู้รับ การสะกดชื่อคน และไฟล์แนบ',
+      ],
+      pointsEn: [
+        'Say what you need in the first paragraph, then give details.',
+        'Keep paragraphs to 2–3 lines. Use 1, 2, 3 for several points.',
+        'Mention attachments in the body and name files clearly, e.g. Report_Nov2026_Name.pdf.',
+        'Reread before sending: check recipients, how you spelled names, and attachments.',
+      ],
+    ),
+    GuideSection(
+      title: 'ลายเซ็นท้ายอีเมล',
+      titleEn: 'Your email signature',
+      points: [
+        'ควรมี: ชื่อ-นามสกุล ตำแหน่ง แผนก ชื่อบริษัท และเบอร์โทร',
+        'ตั้งไว้ในแอปอีเมลครั้งเดียว ทุกเมลจะมีให้เอง (Gmail: การตั้งค่า > ทั่วไป > ลายเซ็น)',
+        'ไม่ต้องใส่คำคม รูปใหญ่ หรือสีเยอะ ใช้โลโก้บริษัทตามที่บริษัทกำหนด',
+      ],
+      pointsEn: [
+        'Include: full name, job title, team, company and phone number.',
+        'Set it once in your mail app and it is added automatically (Gmail: Settings > General > Signature).',
+        'Skip quotes, big images and lots of colour. Use the company logo only if the company asks.',
+      ],
+    ),
+    GuideSection(
+      title: 'เวลาส่งและการตอบกลับ',
+      titleEn: 'Timing and replies',
+      points: [
+        'ตอบเมลงานภายใน 1 วันทำการ ถ้ายังตอบไม่ได้ บอกก่อนว่าได้รับแล้วและจะตอบเมื่อไร',
+        'เรื่องด่วนจริงให้โทรหรือแชตด้วย อย่ารออีเมลอย่างเดียว',
+        'อีเมลที่เขียนตอนอารมณ์ไม่ดี เก็บไว้ในร่างก่อน อ่านใหม่อีกครั้งค่อยส่ง',
+      ],
+      pointsEn: [
+        'Reply to work email within one working day. If you cannot answer yet, say you got it and when you will reply.',
+        'For something truly urgent, call or chat as well. Do not rely on email alone.',
+        'If you wrote it while upset, keep it as a draft and reread it later before sending.',
+      ],
+    ),
+  ],
+  tip: 'ไม่แน่ใจว่าควรเขียนแบบไหน ลองเปิดแบบอีเมลในแอป แล้วแก้ให้ตรงกับเรื่องของคุณ',
+  tipEn: 'Not sure how to write it? Start from one of the email templates in the app and adapt it.',
+  actions: [GuideAction('/email-templates', 'ไปที่อีเมลงาน', 'Go to Work emails')],
+);
+
 const guideArticles = [
   rentingGuide,
   taxFilingGuide,

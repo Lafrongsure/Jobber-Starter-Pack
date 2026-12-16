@@ -41,6 +41,7 @@ const _pages = [
   '/probation',
   '/resigning',
   '/scams',
+  '/email-etiquette',
   '/install',
   '/share',
   '/backup',

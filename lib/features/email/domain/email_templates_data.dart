@@ -441,4 +441,232 @@ Best regards,
       'อย่าลืมขอหนังสือรับรองการทำงาน และเช็กเรื่องประกันสังคมหลังลาออก',
     ],
   ),
+  // ───────────── เพิ่มเติม ─────────────
+  EmailTemplate(
+    title: 'ติดตามผลหลังส่งใบสมัคร',
+    description: 'ถามความคืบหน้าเมื่อส่งใบสมัครไปแล้วเงียบ',
+    category: EmailCategory.job,
+    thai: EmailContent(
+      subject: 'สอบถามความคืบหน้าการสมัครงานตำแหน่ง [ชื่อตำแหน่ง] – [ชื่อของคุณ]',
+      body: '''เรียน ฝ่ายทรัพยากรบุคคล [ชื่อบริษัท]
+
+ดิฉัน/ผม [ชื่อของคุณ] ได้ส่งใบสมัครตำแหน่ง [ชื่อตำแหน่ง] เมื่อวันที่ [วันที่สมัคร] ขออนุญาตสอบถามความคืบหน้าของการพิจารณาใบสมัครครับ/ค่ะ
+
+ดิฉัน/ผมยังสนใจร่วมงานกับ [ชื่อบริษัท] เป็นอย่างมาก หากต้องการเอกสารหรือข้อมูลเพิ่มเติม ยินดีส่งให้ทันทีครับ/ค่ะ
+
+ขอบคุณครับ/ค่ะ
+
+ขอแสดงความนับถือ
+[ชื่อของคุณ]
+[เบอร์โทร]''',
+    ),
+    english: EmailContent(
+      subject: 'Following up on my application for [Position] – [Your name]',
+      body: '''Dear Hiring Team,
+
+I applied for the [Position] role at [Company name] on [Application date] and wanted to follow up on the status of my application.
+
+I am still very interested in joining [Company name]. Please let me know if you need any further information or documents from me.
+
+Thank you for your time.
+
+Best regards,
+[Your name]
+[Phone number]''',
+    ),
+    tips: [
+      'รอประมาณ 1–2 สัปดาห์หลังส่งใบสมัครก่อนค่อยถาม',
+      'ตอบกลับในอีเมลเดิมที่ส่งใบสมัครไป จะได้เห็นประวัติต่อกัน',
+      'ถามครั้งเดียวพอ ถ้ายังเงียบหลังจากนั้น ไปโฟกัสที่สมัครที่อื่นต่อ',
+    ],
+  ),
+  EmailTemplate(
+    title: 'ขอเลื่อนวันสัมภาษณ์',
+    description: 'ติดธุระวันนัดสัมภาษณ์ ขอเปลี่ยนวัน',
+    category: EmailCategory.job,
+    thai: EmailContent(
+      subject: 'ขอเลื่อนนัดสัมภาษณ์ตำแหน่ง [ชื่อตำแหน่ง] – [ชื่อของคุณ]',
+      body: '''เรียน คุณ[ชื่อผู้รับ]
+
+ขอบคุณที่ให้โอกาสดิฉัน/ผมเข้าสัมภาษณ์ตำแหน่ง [ชื่อตำแหน่ง] ในวันที่ [วันที่นัดเดิม] ครับ/ค่ะ
+
+ต้องขออภัยเป็นอย่างสูง เนื่องจาก[เหตุผล] ทำให้ไม่สามารถเข้าสัมภาษณ์ตามวันเวลาดังกล่าวได้ ขออนุญาตเลื่อนนัดเป็นวันเวลาต่อไปนี้ หากสะดวก
+• [ตัวเลือกเวลา 1]
+• [ตัวเลือกเวลา 2]
+
+หากวันเวลาข้างต้นไม่สะดวก ดิฉัน/ผมยินดีปรับตามเวลาที่ท่านสะดวกครับ/ค่ะ
+
+ขอแสดงความนับถือ
+[ชื่อของคุณ]
+[เบอร์โทร]''',
+    ),
+    english: EmailContent(
+      subject: 'Request to reschedule interview – [Your name]',
+      body: '''Dear [Recipient's name],
+
+Thank you for inviting me to interview for the [Position] role on [Original date].
+
+Unfortunately, due to [Reason], I am unable to attend at that time. Would it be possible to reschedule to one of the following?
+• [Time option 1]
+• [Time option 2]
+
+If these do not suit you, I am happy to work around your schedule. I apologise for any inconvenience.
+
+Best regards,
+[Your name]
+[Phone number]''',
+    ),
+    tips: [
+      'แจ้งทันทีที่รู้ว่าไปไม่ได้ อย่างน้อย 1 วันก่อนนัด',
+      'เสนอวันเวลาใหม่ไปเลย 2–3 ตัวเลือก คนรับจะตอบง่าย',
+      'เลื่อนได้ครั้งเดียว ถ้าเลื่อนบ่อยจะดูไม่จริงจัง',
+    ],
+  ),
+  EmailTemplate(
+    title: 'ปฏิเสธข้อเสนองาน',
+    description: 'ขอบคุณและปฏิเสธข้อเสนออย่างสุภาพ',
+    category: EmailCategory.job,
+    thai: EmailContent(
+      subject: 'แจ้งผลการพิจารณาข้อเสนองานตำแหน่ง [ชื่อตำแหน่ง] – [ชื่อของคุณ]',
+      body: '''เรียน คุณ[ชื่อผู้รับ]
+
+ขอบคุณเป็นอย่างยิ่งสำหรับข้อเสนองานตำแหน่ง [ชื่อตำแหน่ง] และเวลาที่ทุกท่านให้ตลอดกระบวนการสัมภาษณ์ครับ/ค่ะ
+
+หลังจากพิจารณาอย่างรอบคอบ ดิฉัน/ผมตัดสินใจรับข้อเสนอจากที่อื่นซึ่งตรงกับเป้าหมายในตอนนี้มากกว่า จึงขออนุญาตปฏิเสธข้อเสนอนี้ครับ/ค่ะ
+
+ประทับใจ [ชื่อบริษัท] และทีมงานมาก หวังว่าจะมีโอกาสได้ร่วมงานกันในอนาคตครับ/ค่ะ
+
+ขอแสดงความนับถือ
+[ชื่อของคุณ]''',
+    ),
+    english: EmailContent(
+      subject: 'Job offer for [Position] – [Your name]',
+      body: '''Dear [Recipient's name],
+
+Thank you very much for offering me the [Position] role, and for the time you and the team spent with me during the interviews.
+
+After careful consideration, I have decided to accept another offer that is a closer fit for my goals at this time, so I must respectfully decline.
+
+I was very impressed by [Company name] and hope our paths cross again in the future.
+
+Best regards,
+[Your name]''',
+    ),
+    tips: [
+      'ตอบให้เร็ว บริษัทจะได้เสนองานให้คนอื่นต่อ',
+      'ไม่ต้องบอกชื่อบริษัทที่เลือกหรือตัวเลขเงินเดือน บอกเหตุผลกว้างๆ พอ',
+      'เขียนให้ดี วันหน้าอาจได้กลับมาสมัครที่นี่อีก',
+    ],
+  ),
+  EmailTemplate(
+    title: 'ขอหนังสือรับรอง',
+    description: 'ขอหนังสือรับรองเงินเดือนหรือการทำงานจาก HR',
+    category: EmailCategory.career,
+    thai: EmailContent(
+      subject: 'ขอหนังสือรับรอง[ประเภทหนังสือ] – [ชื่อของคุณ]',
+      body: '''เรียน ฝ่ายทรัพยากรบุคคล
+
+ดิฉัน/ผม [ชื่อของคุณ] ตำแหน่ง [ตำแหน่ง] แผนก [แผนก] ขอความกรุณาออกหนังสือรับรอง[ประเภทหนังสือ] จำนวน [จำนวน] ฉบับ เพื่อใช้ประกอบ[วัตถุประสงค์] ครับ/ค่ะ
+
+รายละเอียด
+• ภาษา: [ภาษาไทยหรืออังกฤษ]
+• ต้องการรับภายในวันที่: [วันที่ต้องการ]
+
+ขอบคุณครับ/ค่ะ
+
+ขอแสดงความนับถือ
+[ชื่อของคุณ]''',
+    ),
+    english: EmailContent(
+      subject: 'Request for [Type of letter] – [Your name]',
+      body: '''Dear HR Team,
+
+I would like to request [Number of copies] copy/copies of a [Type of letter] for [Purpose].
+
+Details
+• Name: [Your name]
+• Position: [Position]
+• Language: [Thai or English]
+• Needed by: [Date needed]
+
+Thank you for your help.
+
+Best regards,
+[Your name]''',
+    ),
+    tips: [
+      'หนังสือรับรองเงินเดือน ใช้กู้เงิน ขอบัตรเครดิต ทำวีซ่า หรือเช่าคอนโด ส่วนหนังสือรับรองการทำงาน ใช้ยืนยันว่าทำงานที่นี่จริง',
+      'ถามที่ที่จะยื่นก่อนว่าต้องการแบบไหน ภาษาอะไร และอายุเอกสารกี่วัน',
+      'บางบริษัทใช้เวลา 3–5 วันทำการ ขอล่วงหน้า',
+    ],
+  ),
+  EmailTemplate(
+    title: 'ขอทำงานจากที่บ้าน',
+    description: 'แจ้งขอ Work from home เป็นวัน ๆ',
+    category: EmailCategory.leave,
+    thai: EmailContent(
+      subject: 'ขอทำงานจากที่บ้าน วันที่ [วันที่]',
+      body: '''เรียน คุณ[ชื่อหัวหน้า]
+
+ดิฉัน/ผมขออนุญาตทำงานจากที่บ้านในวันที่ [วันที่] เนื่องจาก[เหตุผล] ครับ/ค่ะ
+
+วันนั้นจะออนไลน์ตามเวลาทำงานปกติ ติดต่อได้ทาง [ช่องทางติดต่อ] และจะเข้าประชุมออนไลน์ตามนัดเดิมทั้งหมด งานที่ต้องส่งวันนั้นจะส่งตามกำหนดครับ/ค่ะ
+
+ขอบคุณครับ/ค่ะ
+
+[ชื่อของคุณ]''',
+    ),
+    english: EmailContent(
+      subject: 'Work from home request – [Date]',
+      body: '''Hi [Manager's name],
+
+Could I work from home on [Date]? [Reason].
+
+I will be online during normal working hours and reachable on [Contact channel]. I will join all scheduled meetings online, and nothing due that day will be affected.
+
+Thank you,
+[Your name]''',
+    ),
+    tips: [
+      'เช็กนโยบาย WFH ของบริษัทก่อน บางที่ต้องขอผ่านระบบ HR ด้วย',
+      'ขอล่วงหน้าอย่างน้อย 1 วัน ยกเว้นเหตุฉุกเฉิน',
+      'วันที่ทำจากบ้าน ตอบข้อความให้เร็วกว่าปกติ ให้ทีมรู้ว่าติดต่อได้',
+    ],
+  ),
+  EmailTemplate(
+    title: 'ขอโทษและแจ้งแก้ไขงาน',
+    description: 'ทำงานผิดพลาด แจ้งว่าเกิดอะไรขึ้นและแก้แล้ว',
+    category: EmailCategory.work,
+    thai: EmailContent(
+      subject: 'แจ้งแก้ไข [ชื่องาน]',
+      body: '''เรียน คุณ[ชื่อผู้รับ]
+
+ดิฉัน/ผมขอแจ้งว่า [ชื่องาน] ที่ส่งไปเมื่อ [วันที่ส่ง] มีข้อผิดพลาดในส่วน [สิ่งที่ผิด] ต้องขออภัยมา ณ ที่นี้ครับ/ค่ะ
+
+ตอนนี้ได้แก้ไขเรียบร้อยแล้ว แนบไฟล์ฉบับแก้ไขมาในอีเมลนี้ สิ่งที่เปลี่ยนคือ [สิ่งที่แก้]
+
+ครั้งต่อไปดิฉัน/ผมจะ[วิธีป้องกัน] เพื่อไม่ให้เกิดซ้ำครับ/ค่ะ
+
+ขอแสดงความนับถือ
+[ชื่อของคุณ]''',
+    ),
+    english: EmailContent(
+      subject: 'Correction: [Task name]',
+      body: '''Dear [Recipient's name],
+
+I wanted to let you know that the [Task name] I sent on [Date sent] contained an error in [What was wrong]. I apologise for this.
+
+I have corrected it and attached the updated version. The change is: [What was changed].
+
+To avoid this in future, I will [How you will prevent it].
+
+Best regards,
+[Your name]''',
+    ),
+    tips: [
+      'แจ้งเองทันทีที่รู้ ดีกว่าให้คนอื่นมาเจอ',
+      'บอกให้ครบ 3 อย่าง: ผิดตรงไหน แก้แล้วยังไง และจะกันไม่ให้เกิดซ้ำยังไง',
+      'ขอโทษครั้งเดียวพอ ไม่ต้องขอโทษซ้ำหลายรอบ เน้นที่การแก้',
+    ],
+  ),
 ];

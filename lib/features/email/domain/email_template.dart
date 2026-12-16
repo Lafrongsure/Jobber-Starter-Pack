@@ -1,13 +1,14 @@
 /// หมวดของ template อีเมล
 enum EmailCategory {
-  leave('การลา'),
-  work('ระหว่างทำงาน'),
-  job('หางาน'),
-  career('เงินเดือนและลาออก');
+  leave('การลา / WFH', 'Leave & WFH'),
+  work('ระหว่างทำงาน', 'At work'),
+  job('หางาน', 'Job hunting'),
+  career('เงินเดือน เอกสาร ลาออก', 'Pay, documents, leaving');
 
   final String label;
+  final String labelEn;
 
-  const EmailCategory(this.label);
+  const EmailCategory(this.label, this.labelEn);
 }
 
 /// เนื้อหาอีเมล 1 ภาษา

@@ -180,6 +180,8 @@ class JobberStarterPackApp extends StatelessWidget {
             const GuideArticlePage(article: resigningGuide),
         '/scams': (context) =>
             const GuideArticlePage(article: scamGuide),
+        '/email-etiquette': (context) =>
+            const GuideArticlePage(article: emailEtiquetteGuide),
 
         '/calendar': (context) => const CalendarPage(),
         '/welcome': (context) => const OnboardingPage(),
