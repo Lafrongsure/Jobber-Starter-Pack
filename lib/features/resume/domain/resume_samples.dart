@@ -233,4 +233,328 @@ const resumeSamples = [
       color: ResumeColor.charcoal,
     ),
   ),
+  ResumeSample(
+    emoji: '🏛️',
+    field: 'รัฐศาสตร์ / รัฐประศาสนศาสตร์',
+    fieldEn: 'Political science / Public administration',
+    data: ResumeData(
+      fullName: 'Thanawat Kittipong',
+      headline: 'Policy & Public Affairs Graduate',
+      email: 'thanawat.k@example.com',
+      phone: '08x-xxx-xxxx',
+      location: 'Bangkok, Thailand',
+      links: 'linkedin.com/in/thanawat-k',
+      summary:
+          'Political Science graduate interested in public policy and how government services reach people. '
+          'Interned at a district office and led a student research project on local budget transparency. '
+          'Looking for a role in public affairs, policy research or a government agency.',
+      experience: [
+        ResumeEntry(
+          title: 'Intern, Planning and Policy Section',
+          organization: 'Example District Office',
+          period: 'Jun - Jul 2025',
+          details:
+              'Summarised feedback from 400+ residents into a report for the district director\n'
+              'Prepared slides and minutes for 6 community meetings\n'
+              'Updated the public services information sheet used at the front desk',
+        ),
+      ],
+      projects: [
+        ResumeEntry(
+          title: 'Local Budget Transparency Study (team of 4)',
+          organization: 'Research Methods course',
+          period: '2025',
+          details:
+              'Compared published budgets of 10 local administrations and scored how easy they were to find\n'
+              'Interviewed 12 officials and residents; presented findings to faculty and student council',
+        ),
+        ResumeEntry(
+          title: 'Model United Nations',
+          organization: 'Delegate, Thailand MUN',
+          period: '2024',
+          details: 'Drafted a resolution on climate migration that passed committee vote',
+        ),
+      ],
+      education: [
+        ResumeEntry(
+          title: 'B.A. Political Science (Public Administration)',
+          organization: 'Example University',
+          period: '2022 - 2026',
+          details:
+              'GPA 3.31\n'
+              'Relevant courses: Public Policy Analysis, Local Government, Research Methods',
+        ),
+      ],
+      skills: 'Policy research, Report writing, Public speaking, Interviewing, Microsoft Office, Canva',
+      languages: 'Thai (Native), English (Intermediate - IELTS 6.0)',
+      template: ResumeTemplate.classic,
+      color: ResumeColor.indigo,
+    ),
+  ),
+  ResumeSample(
+    emoji: '⚖️',
+    field: 'นิติศาสตร์',
+    fieldEn: 'Law',
+    data: ResumeData(
+      fullName: 'Nattaya Wongsakul',
+      headline: 'Law Graduate - Corporate & Labor Law',
+      email: 'nattaya.w@example.com',
+      phone: '08x-xxx-xxxx',
+      location: 'Bangkok, Thailand',
+      links: 'linkedin.com/in/nattaya-w',
+      summary:
+          'Law graduate with a strong interest in corporate and labor law. '
+          'Completed an internship at a law firm drafting contracts and researching case law, and volunteered at a free legal clinic. '
+          'Preparing for the Thai Bar exam and looking for a legal assistant or in-house legal role.',
+      experience: [
+        ResumeEntry(
+          title: 'Legal Intern',
+          organization: 'Example & Partners Law Office',
+          period: 'Mar - May 2025',
+          details:
+              'Drafted first versions of 20+ employment and service contracts for lawyer review\n'
+              'Researched Supreme Court decisions on termination and severance for 3 client cases\n'
+              'Organised case files and court deadlines for a team of 4 lawyers',
+        ),
+        ResumeEntry(
+          title: 'Volunteer',
+          organization: 'University Legal Aid Clinic',
+          period: '2023 - 2025',
+          details: 'Explained basic tenant and labor rights to 50+ walk-in clients each semester',
+        ),
+      ],
+      projects: [
+        ResumeEntry(
+          title: 'Moot Court Competition',
+          organization: 'Team member, national round',
+          period: '2024',
+          details: 'Wrote the written submission and argued as counsel; team reached the semi-final',
+        ),
+      ],
+      education: [
+        ResumeEntry(
+          title: 'LL.B. (Bachelor of Laws)',
+          organization: 'Example University',
+          period: '2022 - 2026',
+          details:
+              'GPA 3.28\n'
+              'Relevant courses: Labor Law, Contract Law, Civil Procedure, Legal English',
+        ),
+      ],
+      skills: 'Legal research, Contract drafting, Case analysis, Legal English, Microsoft Word, Client interviewing',
+      languages: 'Thai (Native), English (Upper intermediate - TOEIC 820)',
+      template: ResumeTemplate.classic,
+      color: ResumeColor.charcoal,
+    ),
+  ),
+  ResumeSample(
+    emoji: '🌐',
+    field: 'ศิลปศาสตร์ / ภาษา',
+    fieldEn: 'Liberal arts / Languages',
+    data: ResumeData(
+      fullName: 'Kanokwan Jaroensuk',
+      headline: 'Translator & Content Coordinator (Thai - English - Japanese)',
+      email: 'kanokwan.j@example.com',
+      phone: '08x-xxx-xxxx',
+      location: 'Bangkok, Thailand',
+      links: 'linkedin.com/in/kanokwan-j\nkanokwan-translates.example.com',
+      summary:
+          'English and Japanese major who loves helping people understand each other. '
+          'Translated marketing and product content during an internship and run a small freelance translation service. '
+          'Looking for a role in translation, localization or international coordination.',
+      experience: [
+        ResumeEntry(
+          title: 'Localization Intern',
+          organization: 'Example Travel Co., Ltd.',
+          period: 'Jun - Aug 2025',
+          details:
+              'Translated 120+ pages of website and app content from English to Thai\n'
+              'Built a shared glossary of 300 terms that cut review time for the team\n'
+              'Coordinated with Japanese partners by email to confirm tour details',
+        ),
+      ],
+      projects: [
+        ResumeEntry(
+          title: 'Freelance Translation',
+          organization: 'Self-employed',
+          period: '2024 - Present',
+          details:
+              'Translated documents and subtitles for 15+ clients with an average rating of 4.9/5\n'
+              'Delivered every job on or before the agreed deadline',
+          link: 'kanokwan-translates.example.com',
+        ),
+      ],
+      education: [
+        ResumeEntry(
+          title: 'B.A. English (Minor in Japanese)',
+          organization: 'Example University',
+          period: '2022 - 2026',
+          details:
+              'GPA 3.55\n'
+              'Exchange semester in Osaka, Japan (2024)',
+        ),
+      ],
+      skills: 'Translation, Proofreading, Localization, Subtitling, Canva, Google Workspace',
+      languages: 'Thai (Native), English (Fluent - IELTS 7.5), Japanese (JLPT N2)',
+      template: ResumeTemplate.modern,
+      color: ResumeColor.teal,
+    ),
+  ),
+  ResumeSample(
+    emoji: '🤝',
+    field: 'สังคมวิทยา / สังคมสงเคราะห์',
+    fieldEn: 'Sociology / Social work',
+    data: ResumeData(
+      fullName: 'Supitcha Rattanakorn',
+      headline: 'Community Development & CSR Coordinator',
+      email: 'supitcha.r@example.com',
+      phone: '08x-xxx-xxxx',
+      location: 'Chiang Mai, Thailand',
+      links: 'linkedin.com/in/supitcha-r',
+      summary:
+          'Social Work graduate who enjoys working directly with communities. '
+          'Completed fieldwork with a foundation supporting migrant children and ran a volunteer tutoring project. '
+          'Looking for a role in an NGO, a foundation or a company CSR team.',
+      experience: [
+        ResumeEntry(
+          title: 'Social Work Fieldwork Student',
+          organization: 'Example Children Foundation',
+          period: 'Jan - Apr 2025',
+          details:
+              'Supported case workers with home visits and needs assessments for 25 families\n'
+              'Organised 4 weekend activities for 60+ children with local volunteers\n'
+              'Wrote monthly progress reports for donors in Thai and English',
+        ),
+      ],
+      projects: [
+        ResumeEntry(
+          title: 'Weekend Tutoring Project',
+          organization: 'Founder, student volunteer club',
+          period: '2023 - 2025',
+          details:
+              'Recruited and scheduled 30 university volunteers to tutor 80 primary school students\n'
+              'Raised 45,000 THB in donations for learning materials',
+        ),
+      ],
+      education: [
+        ResumeEntry(
+          title: 'B.S.W. Social Work',
+          organization: 'Example University',
+          period: '2022 - 2026',
+          details:
+              'GPA 3.40\n'
+              'Relevant courses: Community Development, Case Management, Social Policy',
+        ),
+      ],
+      skills: 'Community outreach, Case management, Event planning, Fundraising, Report writing, Google Sheets',
+      languages: 'Thai (Native), English (Intermediate), Northern Thai dialect',
+      template: ResumeTemplate.modern,
+      color: ResumeColor.orange,
+    ),
+  ),
+  ResumeSample(
+    emoji: '🧠',
+    field: 'จิตวิทยา',
+    fieldEn: 'Psychology',
+    data: ResumeData(
+      fullName: 'Pattarapon Saetang',
+      headline: 'HR & People Development Associate',
+      email: 'pattarapon.s@example.com',
+      phone: '08x-xxx-xxxx',
+      location: 'Bangkok, Thailand',
+      links: 'linkedin.com/in/pattarapon-s',
+      summary:
+          'Psychology graduate interested in how people learn and work together. '
+          'Supported recruitment and onboarding during an HR internship and ran a survey study on student stress. '
+          'Looking for an HR, training or people analytics role.',
+      experience: [
+        ResumeEntry(
+          title: 'HR Intern',
+          organization: 'Example Retail Co., Ltd.',
+          period: 'Jun - Aug 2025',
+          details:
+              'Screened 200+ applications and scheduled 40 first-round interviews\n'
+              'Redesigned the onboarding checklist; new staff rated their first week 4.6/5\n'
+              'Analysed exit survey answers and summarised the top 3 reasons people left',
+        ),
+      ],
+      projects: [
+        ResumeEntry(
+          title: 'Student Stress and Sleep Survey',
+          organization: 'Senior research project',
+          period: '2025',
+          details:
+              'Designed a questionnaire and collected responses from 320 students\n'
+              'Analysed the results in SPSS and presented recommendations to student services',
+        ),
+      ],
+      education: [
+        ResumeEntry(
+          title: 'B.A. Psychology',
+          organization: 'Example University',
+          period: '2022 - 2026',
+          details:
+              'GPA 3.47\n'
+              'Relevant courses: Industrial-Organizational Psychology, Statistics, Counseling Skills',
+        ),
+      ],
+      skills: 'Recruitment, Interviewing, Survey design, SPSS, Excel, Presentation',
+      languages: 'Thai (Native), English (Intermediate - TOEIC 780)',
+      template: ResumeTemplate.banner,
+      color: ResumeColor.teal,
+    ),
+  ),
+  ResumeSample(
+    emoji: '📈',
+    field: 'เศรษฐศาสตร์',
+    fieldEn: 'Economics',
+    data: ResumeData(
+      fullName: 'Chayanon Phromma',
+      headline: 'Economic & Business Analyst',
+      email: 'chayanon.p@example.com',
+      phone: '08x-xxx-xxxx',
+      location: 'Bangkok, Thailand',
+      links: 'linkedin.com/in/chayanon-p\ngithub.com/chayanon-econ',
+      summary:
+          'Economics graduate who likes turning data into clear answers for decision makers. '
+          'Built forecasting models during a research internship and analysed household survey data for a senior project. '
+          'Looking for an analyst role in research, banking or consulting.',
+      experience: [
+        ResumeEntry(
+          title: 'Research Intern',
+          organization: 'Example Economic Research Institute',
+          period: 'Jun - Aug 2025',
+          details:
+              'Cleaned and merged 10 years of provincial data for a regional growth report\n'
+              'Built a simple forecasting model in Python used in the quarterly outlook\n'
+              'Made 15 charts for the published report and its press slides',
+        ),
+      ],
+      projects: [
+        ResumeEntry(
+          title: 'Household Debt and Income Analysis',
+          organization: 'Python, Stata, Senior project',
+          period: '2025',
+          details:
+              'Analysed national household survey data to study debt burden by age group\n'
+              'Found that debt-to-income was highest for ages 25-34 and presented policy options',
+          link: 'github.com/chayanon-econ/household-debt',
+        ),
+      ],
+      education: [
+        ResumeEntry(
+          title: 'B.Econ. Economics',
+          organization: 'Example University',
+          period: '2022 - 2026',
+          details:
+              'GPA 3.52\n'
+              'Relevant courses: Econometrics, Macroeconomics, Public Finance',
+        ),
+      ],
+      skills: 'Excel, Python, Stata, SQL, Econometrics, Data visualization, Report writing',
+      languages: 'Thai (Native), English (Upper intermediate - IELTS 6.5)',
+      template: ResumeTemplate.modern,
+      color: ResumeColor.maroon,
+    ),
+  ),
 ];

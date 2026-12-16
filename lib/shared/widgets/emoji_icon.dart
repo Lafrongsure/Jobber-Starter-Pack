@@ -60,6 +60,7 @@ const Map<String, IconData> _emojiIcons = {
   '🧑‍💻': Icons.computer,
   '🧮': Icons.calculate_outlined,
   '🧾': Icons.receipt_long_outlined,
+  '🧠': Icons.psychology_outlined,
   '🪖': Icons.military_tech_outlined,
   '✅': Icons.check_circle_outline,
   '⚠': Icons.warning_amber_rounded,
