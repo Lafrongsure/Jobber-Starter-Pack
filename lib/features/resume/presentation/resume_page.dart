@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/field_help.dart';
 import '../../../shared/widgets/emoji_icon.dart';
 import '../../../core/i18n/app_language.dart';
 import 'package:image_picker/image_picker.dart';
@@ -17,6 +18,7 @@ class _EntryForm {
   final organization = TextEditingController();
   final period = TextEditingController();
   final details = TextEditingController();
+  final link = TextEditingController();
 
   _EntryForm([ResumeEntry? entry]) {
     if (entry != null) {
@@ -24,6 +26,7 @@ class _EntryForm {
       organization.text = entry.organization;
       period.text = entry.period;
       details.text = entry.details;
+      link.text = entry.link;
     }
   }
 
@@ -32,14 +35,18 @@ class _EntryForm {
         organization: organization.text,
         period: period.text,
         details: details.text,
+        link: link.text.trim(),
       );
 
   void dispose() {
-    for (final c in [title, organization, period, details]) {
+    for (final c in [title, organization, period, details, link]) {
       c.dispose();
     }
   }
 }
+
+/// คำแนะนำการกรอก (ไทย, อังกฤษ)
+typedef _Tip = (String, String);
 
 /// ข้อความช่วยกรอกของแต่ละหมวด
 class _SectionInfo {
@@ -48,15 +55,32 @@ class _SectionInfo {
   final String organizationHint;
   final String periodHint;
   final String detailsHint;
+  final _Tip titleTip;
+  final _Tip organizationTip;
+  final _Tip periodTip;
+
+  /// มีช่องลิงก์ไหม (การศึกษาไม่ต้องมี)
+  final bool hasLink;
+  final String linkHint;
 
   const _SectionInfo(
     this.title,
     this.titleHint,
     this.organizationHint,
     this.periodHint,
-    this.detailsHint,
-  );
+    this.detailsHint, {
+    required this.titleTip,
+    required this.organizationTip,
+    required this.periodTip,
+    this.hasLink = true,
+    this.linkHint = '',
+  });
 }
+
+const _detailsTip = (
+  '1 บรรทัด = 1 ข้อ กด Enter เพื่อขึ้นข้อใหม่ ไม่ต้องพิมพ์ • หรือ - เอง',
+  'One line = one bullet. Press Enter for the next. No need to type • or -.',
+);
 
 const _educationInfo = _SectionInfo(
   'Education',
@@ -64,6 +88,10 @@ const _educationInfo = _SectionInfo(
   'Thammasat University',
   '2022 – 2026',
   'GPA 3.45\nRelevant courses: Data Structures, Operating Systems',
+  titleTip: ('ชื่อปริญญาและสาขาเป็นภาษาอังกฤษ', 'Degree and major'),
+  organizationTip: ('ชื่อมหาวิทยาลัยหรือโรงเรียน', 'University or school'),
+  periodTip: ('ปีที่เข้า – ปีที่จบ ถ้ายังไม่จบใส่ Expected 2026', 'Start – end year. Not finished yet? Write Expected 2026'),
+  hasLink: false,
 );
 const _experienceInfo = _SectionInfo(
   'Experience / Internship',
@@ -71,6 +99,10 @@ const _experienceInfo = _SectionInfo(
   'Company name',
   'Jun – Aug 2025',
   'Built a dashboard used by 50+ staff\nReduced report time by 30%',
+  titleTip: ('ชื่อตำแหน่ง เช่น ฝึกงาน สหกิจ หรืองานพาร์ตไทม์', 'Your role, including internships and part-time work'),
+  organizationTip: ('ชื่อบริษัทหรือองค์กร', 'Company or organization'),
+  periodTip: ('เดือน ปี ที่เริ่ม – จบ ถ้ายังทำอยู่ใส่ Present เช่น Jun 2025 – Present', 'Start – end month and year, or Present if ongoing'),
+  linkHint: 'company.com',
 );
 const _projectInfo = _SectionInfo(
   'Projects',
@@ -78,6 +110,10 @@ const _projectInfo = _SectionInfo(
   'Flutter, Node.js',
   '2026',
   'App helping Thai new graduates with tax, labor rights and work emails\n15+ unit tests, deployed backend',
+  titleTip: ('ชื่อโปรเจกต์ ทั้งงานส่วนตัว งานวิชา หรือแข่งขัน', 'Project name: personal, coursework or competition'),
+  organizationTip: ('เครื่องมือหรือภาษาที่ใช้ หรือชื่อวิชา/ทีม', 'Tools or languages used, or the course or team'),
+  periodTip: ('ปีที่ทำ หรือช่วงเดือน', 'Year, or months'),
+  linkHint: 'github.com/you/project',
 );
 
 class ResumePage extends StatefulWidget {
@@ -668,29 +704,46 @@ class _ResumePageState extends State<ResumePage> {
           ),
           _heading('About you'),
           _photoPicker(context),
-          _text(fullName, 'Full name', 'Somchai Jaidee'),
-          _text(headline, 'Job title / headline', 'Junior Flutter Developer'),
-          _text(email, 'Email', 'somchai.j@gmail.com'),
-          _text(phone, 'Phone', '08x-xxx-xxxx'),
-          _text(location, 'Location', 'Bangkok, Thailand'),
+          _FormGuide(),
+          _text(fullName, 'Full name', 'Somchai Jaidee',
+              tip: ('ชื่อ-นามสกุลภาษาอังกฤษตามบัตรประชาชน', 'Your full name as on your ID')),
+          _text(headline, 'Job title / headline', 'Junior Flutter Developer',
+              tip: ('ตำแหน่งที่จะสมัคร บรรทัดเดียว', 'The role you are applying for, one line'),
+              help: FieldHelp.resumeHeadline),
+          _text(email, 'Email', 'somchai.j@gmail.com',
+              keyboard: TextInputType.emailAddress,
+              tip: ('อีเมลชื่อจริง ไม่ใช้อีเมลมหาวิทยาลัยที่จะถูกปิด', 'A personal email with your name, not a university one')),
+          _text(phone, 'Phone', '081-234-5678',
+              keyboard: TextInputType.phone,
+              tip: ('เช่น 081-234-5678 สมัครบริษัทต่างชาติใช้ +66 81 234 5678', 'e.g. 081-234-5678, or +66 81 234 5678 for overseas')),
+          _text(location, 'Location', 'Bangkok, Thailand',
+              tip: ('แค่จังหวัดกับประเทศ ไม่ต้องใส่บ้านเลขที่', 'City and country only, no street address')),
           _text(
             links,
             'Links (1 per line)',
             'linkedin.com/in/...\ngithub.com/...',
             lines: 2,
+            keyboard: TextInputType.multiline,
+            tip: ('1 ลิงก์ต่อ 1 บรรทัด กด Enter เพื่อขึ้นบรรทัดใหม่', 'One link per line. Press Enter for a new line.'),
+            help: FieldHelp.resumeLinks,
           ),
           _text(
             summary,
             'Summary (2–3 sentences)',
             'Computer Science graduate who enjoys building apps that solve real problems...',
             lines: 3,
+            tip: ('พิมพ์ต่อกันเป็นย่อหน้าเดียว ไม่ต้องกด Enter', 'One paragraph. No need to press Enter.'),
+            help: FieldHelp.resumeSummary,
           ),
           ..._entrySection(_experienceInfo, experience),
           ..._entrySection(_projectInfo, projects),
           ..._entrySection(_educationInfo, education),
           _heading('Skills'),
-          _text(skills, 'Skills (comma separated)', 'Flutter, Dart, Python, SQL, Git'),
-          _text(languages, 'Languages', 'Thai (Native), English (Intermediate)'),
+          _text(skills, 'Skills (comma separated)', 'Flutter, Dart, Python, SQL, Git',
+              tip: ('คั่นด้วยจุลภาค (,) พิมพ์บรรทัดเดียว ไม่ต้องขึ้นบรรทัดใหม่', 'Separate with commas on one line'),
+              help: FieldHelp.resumeSkills),
+          _text(languages, 'Languages', 'Thai (Native), English (Intermediate)',
+              tip: ('ภาษา (ระดับ) คั่นด้วยจุลภาค ระดับ: Native, Fluent, Intermediate, Basic', 'Language (level), separated by commas')),
           const SizedBox(height: 16),
           FilledButton.icon(
             onPressed: busy ? null : () => exportPdf(share: false),
@@ -730,6 +783,9 @@ class _ResumePageState extends State<ResumePage> {
     String label,
     String hint, {
     int lines = 1,
+    _Tip? tip,
+    FieldHelp? help,
+    TextInputType? keyboard,
   }) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -737,9 +793,13 @@ class _ResumePageState extends State<ResumePage> {
         controller: controller,
         minLines: lines,
         maxLines: lines == 1 ? 1 : null,
+        keyboardType: keyboard ?? (lines > 1 ? TextInputType.multiline : null),
         decoration: InputDecoration(
           labelText: label,
           hintText: hint,
+          helperText: tip == null ? null : context.tr(tip.$1, tip.$2),
+          helperMaxLines: 3,
+          suffixIcon: help == null ? null : FieldHelpButton(help),
           border: const OutlineInputBorder(),
           alignLabelWithHint: lines > 1,
         ),
@@ -757,15 +817,28 @@ class _ResumePageState extends State<ResumePage> {
             padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
             child: Column(
               children: [
-                _text(forms[i].title, 'Title', info.titleHint),
-                _text(forms[i].organization, 'Organization', info.organizationHint),
-                _text(forms[i].period, 'Period', info.periodHint),
+                _text(forms[i].title, 'Title', info.titleHint, tip: info.titleTip),
+                _text(forms[i].organization, 'Organization', info.organizationHint, tip: info.organizationTip),
+                _text(forms[i].period, 'Period', info.periodHint, tip: info.periodTip),
                 _text(
                   forms[i].details,
                   'Details (1 bullet per line)',
                   info.detailsHint,
                   lines: 3,
+                  tip: _detailsTip,
+                  help: FieldHelp.resumeDetails,
                 ),
+                if (info.hasLink)
+                  _text(
+                    forms[i].link,
+                    'Link (optional)',
+                    info.linkHint,
+                    keyboard: TextInputType.url,
+                    tip: (
+                      'ไม่ใส่ก็ได้ ใส่แล้ว HR กดเปิดจาก PDF ได้ ไม่ต้องพิมพ์ https://',
+                      'Optional. Clickable in the PDF. No need for https://',
+                    ),
+                  ),
                 if (forms.length > 1)
                   Align(
                     alignment: Alignment.centerRight,
@@ -948,6 +1021,71 @@ class _TemplateThumb extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// กล่องสรุปวิธีกรอกเรซูเม่ ก่อนเริ่มช่องแรก
+class _FormGuide extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final points = [
+      context.tr('กรอกเป็น**ภาษาอังกฤษ**ทั้งหมด (ไฟล์ PDF แสดงภาษาไทยไม่ได้)', 'Write everything in **English**.'),
+      context.tr('ช่องไหนไม่มีข้อมูล**เว้นว่างได้** จะไม่ขึ้นในเรซูเม่', 'Leave a field **blank** and it will not appear.'),
+      context.tr('ช่องที่มีหลายบรรทัด กด **Enter** เพื่อขึ้นข้อใหม่ ช่องอื่นพิมพ์บรรทัดเดียว', 'In multi-line fields, press **Enter** for a new line or bullet.'),
+      context.tr('กด ⓘ ท้ายช่องเพื่อดูตัวอย่างและวิธีเขียน', 'Tap ⓘ at the end of a field for examples.'),
+      context.tr('กดปุ่ม**บันทึก**มุมขวาบนก่อนออกจากหน้านี้ กลับมาแก้ต่อทีหลังได้', 'Tap **Save** at the top right before leaving, so you can come back later.'),
+    ];
+
+    return Card(
+      color: scheme.secondaryContainer,
+      margin: const EdgeInsets.only(bottom: 16),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.edit_note, color: scheme.primary),
+                const SizedBox(width: 8),
+                Text(
+                  context.tr('วิธีกรอก', 'How to fill this in'),
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            for (final point in points)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text('•  '),
+                    Expanded(child: _boldText(point)),
+                  ],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// ตัวหนาแบบง่าย: **ข้อความ**
+  Widget _boldText(String text) {
+    final parts = text.split('**');
+    return Text.rich(
+      TextSpan(children: [
+        for (var i = 0; i < parts.length; i++)
+          TextSpan(
+            text: parts[i],
+            style: i.isOdd ? const TextStyle(fontWeight: FontWeight.bold) : null,
+          ),
+      ]),
+      style: const TextStyle(height: 1.5),
     );
   }
 }

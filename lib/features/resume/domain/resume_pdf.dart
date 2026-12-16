@@ -79,6 +79,43 @@ class ResumePdf {
     );
   }
 
+  /// แปลงข้อความติดต่อเป็นลิงก์ที่กดได้ใน PDF (อีเมล เบอร์โทร เว็บ) ไม่ใช่ลิงก์ = null
+  static String? linkTarget(String text) {
+    final t = text.trim();
+    if (t.isEmpty) return null;
+    final digits = t.replaceAll(RegExp(r'[\s\-().]'), '');
+    if (RegExp(r'^\+?\d{9,15}$').hasMatch(digits)) return 'tel:$digits';
+    if (t.contains(' ')) return null;
+    if (RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(t)) return 'mailto:$t';
+    if (RegExp(r'^https?://', caseSensitive: false).hasMatch(t)) return t;
+    if (RegExp(r'^[\w-]+(\.[\w-]+)+(/\S*)?$').hasMatch(t)) return 'https://$t';
+    return null;
+  }
+
+  static pw.Widget _linked(String text, pw.TextStyle style) {
+    final target = linkTarget(text);
+    final child = pw.Text(text.trim(), style: style);
+    return target == null ? child : pw.UrlLink(destination: target, child: child);
+  }
+
+  /// แถวช่องทางติดต่อ คั่นด้วย | และกดได้ทีละอัน
+  static pw.Widget _contactRow(
+    List<String> items,
+    pw.TextStyle style,
+    String separator, {
+    pw.WrapAlignment alignment = pw.WrapAlignment.start,
+  }) {
+    return pw.Wrap(
+      alignment: alignment,
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) pw.Text(separator, style: style),
+          _linked(items[i], style),
+        ],
+      ],
+    );
+  }
+
   static pw.Widget _entry(ResumeEntry entry, PdfColor accent) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 8),
@@ -108,6 +145,15 @@ class ResumePdf {
             pw.Text(
               entry.organization,
               style: pw.TextStyle(fontSize: 10, color: accent),
+            ),
+          if (entry.link.trim().isNotEmpty)
+            _linked(
+              entry.link,
+              pw.TextStyle(
+                fontSize: 9,
+                color: accent,
+                decoration: pw.TextDecoration.underline,
+              ),
             ),
           for (final bullet in entry.bullets)
             pw.Padding(
@@ -238,10 +284,11 @@ class ResumePdf {
           ),
         pw.SizedBox(height: 6),
         pw.Center(
-          child: pw.Text(
-            data.contactItems.join('  |  '),
-            textAlign: pw.TextAlign.center,
-            style: const pw.TextStyle(fontSize: 9, color: _muted),
+          child: _contactRow(
+            data.contactItems,
+            const pw.TextStyle(fontSize: 9, color: _muted),
+            '  |  ',
+            alignment: pw.WrapAlignment.center,
           ),
         ),
         pw.SizedBox(height: 8),
@@ -313,9 +360,10 @@ class ResumePdf {
                   ),
                 ),
               pw.SizedBox(height: 8),
-              pw.Text(
-                data.contactItems.join('   |   '),
-                style: const pw.TextStyle(fontSize: 9, color: PdfColors.white),
+              _contactRow(
+                data.contactItems,
+                const pw.TextStyle(fontSize: 9, color: PdfColors.white),
+                '   |   ',
               ),
             ],
                 ),
@@ -389,7 +437,7 @@ class ResumePdf {
                     for (final item in data.contactItems)
                       pw.Padding(
                         padding: const pw.EdgeInsets.only(bottom: 4),
-                        child: pw.Text(item, style: sidebarText),
+                        child: _linked(item, sidebarText),
                       ),
                     if (data.skillList.isNotEmpty) ...[
                       sidebarTitle('Skills'),

@@ -10,11 +10,15 @@ class ResumeEntry {
   /// รายละเอียด 1 บรรทัด = 1 bullet
   final String details;
 
+  /// ลิงก์ของงานนี้ เช่น GitHub หรือเว็บที่เปิดใช้ได้ (กดได้ใน PDF)
+  final String link;
+
   const ResumeEntry({
     this.title = '',
     this.organization = '',
     this.period = '',
     this.details = '',
+    this.link = '',
   });
 
   bool get isEmpty =>
@@ -33,6 +37,7 @@ class ResumeEntry {
         'organization': organization,
         'period': period,
         'details': details,
+        'link': link,
       };
 
   factory ResumeEntry.fromJson(Map<String, dynamic> json) {
@@ -41,6 +46,7 @@ class ResumeEntry {
       organization: json['organization'] as String? ?? '',
       period: json['period'] as String? ?? '',
       details: json['details'] as String? ?? '',
+      link: json['link'] as String? ?? '',
     );
   }
 }
@@ -166,7 +172,7 @@ class ResumeData {
       skills,
       languages,
       for (final e in [...education, ...experience, ...projects])
-        '${e.title}${e.organization}${e.period}${e.details}',
+        '${e.title}${e.organization}${e.period}${e.details}${e.link}',
     ].join();
 
     return RegExp(r'[^\u0000-ɏ‐-‧‰-⁞]').hasMatch(all);

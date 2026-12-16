@@ -140,4 +140,30 @@ void main() {
     );
     expect(const ResumeData(photo: 'not-base64!').photoBytes, isNull);
   });
+
+  test('ลิงก์ในเรซูเม่: แปลงเป็นลิงก์ที่กดได้ และบันทึกลิงก์ของแต่ละงานได้', () {
+    expect(ResumePdf.linkTarget('github.com/somchai'), 'https://github.com/somchai');
+    expect(ResumePdf.linkTarget('https://a.co/x'), 'https://a.co/x');
+    expect(ResumePdf.linkTarget('somchai.j@gmail.com'), 'mailto:somchai.j@gmail.com');
+    expect(ResumePdf.linkTarget('081-234-5678'), 'tel:0812345678');
+    expect(ResumePdf.linkTarget('+66 81 234 5678'), 'tel:+66812345678');
+    expect(ResumePdf.linkTarget('Bangkok, Thailand'), isNull);
+
+    const entry = ResumeEntry(title: 'App', link: 'github.com/me/app');
+    final back = ResumeEntry.fromJson(entry.toJson());
+    expect(back.link, 'github.com/me/app');
+    // ข้อมูลเก่าที่ยังไม่มีลิงก์ โหลดได้ปกติ
+    expect(ResumeEntry.fromJson({'title': 'Old'}).link, '');
+  });
+
+  test('สร้าง PDF ที่มีลิงก์ของโปรเจกต์ได้', () async {
+    final data = ResumeData.fromJson({
+      ...resumeSamples.first.data.toJson(),
+      'projects': [
+        {'title': 'Jobber Starter Pack', 'link': 'github.com/me/jobber', 'details': 'Built it'},
+      ],
+    });
+    final bytes = await ResumePdf.build(data);
+    expect(bytes.length, greaterThan(1000));
+  });
 }

@@ -155,6 +155,108 @@ enum FieldHelp {
         'ส่วนใหญ่คือ 8 ชั่วโมง ใช้คิดค่าจ้างต่อชั่วโมง',
     'Your contracted working hours per day, excluding lunch.\n\n'
         'Usually 8. It is used to work out your hourly wage.',
+  ),
+
+  // ───────────── เรซูเม่ ─────────────
+  resumeHeadline(
+    'ตำแหน่ง / หัวข้อ',
+    'Job title / headline',
+    'ตำแหน่งที่อยากสมัคร เขียนสั้นๆ บรรทัดเดียว จะขึ้นใต้ชื่อของคุณ\n\n'
+        '**ตัวอย่าง**\n'
+        'Junior Flutter Developer\n'
+        'Data Analyst\n'
+        'Marketing Executive\n\n'
+        'ถ้าสมัครหลายตำแหน่ง ให้เปลี่ยนช่องนี้ให้ตรงกับงานที่สมัครแต่ละครั้ง',
+    'The role you are applying for, in one short line. It appears under your name.\n\n'
+        '**Examples**\n'
+        'Junior Flutter Developer\n'
+        'Data Analyst\n'
+        'Marketing Executive\n\n'
+        'If you apply for different roles, change this each time to match.',
+  ),
+  resumeLinks(
+    'ลิงก์',
+    'Links',
+    'ลิงก์ที่ HR กดดูผลงานหรือโปรไฟล์ของคุณได้ เช่น LinkedIn, GitHub หรือเว็บพอร์ตโฟลิโอ\n\n'
+        '**วิธีกรอก**\n'
+        '• 1 ลิงก์ต่อ 1 บรรทัด กด Enter เพื่อขึ้นบรรทัดใหม่\n'
+        '• ไม่ต้องพิมพ์ https:// ใส่แค่ linkedin.com/in/ชื่อคุณ ก็พอ\n'
+        '• ลิงก์ใน PDF จะกดได้ ลองกดเช็กในหน้าดูเรซูเม่ก่อนส่ง\n\n'
+        '**ตัวอย่าง**\n'
+        'linkedin.com/in/somchai-jaidee\n'
+        'github.com/somchai\n\n'
+        'ไม่มีลิงก์ก็เว้นว่างได้',
+    'Links where HR can see your work or profile, such as LinkedIn, GitHub or a portfolio site.\n\n'
+        '**How to fill it in**\n'
+        '• One link per line. Press Enter for a new line.\n'
+        '• No need for https://. linkedin.com/in/yourname is enough.\n'
+        '• Links are clickable in the PDF. Check them in the preview before sending.\n\n'
+        '**Example**\n'
+        'linkedin.com/in/somchai-jaidee\n'
+        'github.com/somchai\n\n'
+        'Leave it blank if you have none.',
+  ),
+  resumeSummary(
+    'สรุปเกี่ยวกับตัวเอง',
+    'Summary',
+    'แนะนำตัว 2–3 ประโยค พิมพ์ต่อกันเป็นย่อหน้าเดียว ไม่ต้องขึ้นบรรทัดใหม่\n\n'
+        '**ควรมี**\n'
+        '• คุณเป็นใคร (เรียนจบอะไร)\n'
+        '• ถนัดหรือชอบทำอะไร\n'
+        '• กำลังมองหางานแบบไหน\n\n'
+        '**ตัวอย่าง**\n'
+        'Computer Science graduate who enjoys building apps that solve real problems. '
+        'Built a Flutter app used by 200+ students. Looking for a junior mobile developer role.\n\n'
+        'เลี่ยงคำกว้างๆ อย่าง "hard-working" หรือ "fast learner" ที่ทุกคนเขียน ให้บอกสิ่งที่เคยทำจริงแทน',
+    'Introduce yourself in 2–3 sentences, as one paragraph. No need for new lines.\n\n'
+        '**Include**\n'
+        '• Who you are (what you studied)\n'
+        '• What you are good at or enjoy\n'
+        '• What role you are looking for\n\n'
+        '**Example**\n'
+        'Computer Science graduate who enjoys building apps that solve real problems. '
+        'Built a Flutter app used by 200+ students. Looking for a junior mobile developer role.\n\n'
+        'Skip vague words like "hard-working" or "fast learner"; say what you actually did.',
+  ),
+  resumeDetails(
+    'รายละเอียด (bullet)',
+    'Details (bullets)',
+    'สิ่งที่คุณทำและผลที่ได้ในงานหรือโปรเจกต์นี้\n\n'
+        '**วิธีกรอก**\n'
+        '• 1 บรรทัด = 1 ข้อ กด Enter เพื่อขึ้นข้อใหม่\n'
+        '• ไม่ต้องพิมพ์ • หรือ - ข้างหน้าเอง แอปใส่ให้\n'
+        '• ใส่ 2–4 ข้อต่องานก็พอ\n'
+        '• เขียนเป็นภาษาอังกฤษ ขึ้นต้นด้วยคำกริยา เช่น Built, Designed, Improved, Led\n'
+        '• ใส่ตัวเลขถ้ามี เช่น จำนวนคนใช้ เวลาที่ลดลง\n\n'
+        '**ตัวอย่างที่ดี**\n'
+        'Built a dashboard used by 50+ staff\n'
+        'Reduced report time by 30% by automating data import\n\n'
+        '**ตัวอย่างที่ควรปรับ**\n'
+        'Responsible for making dashboards  →  ไม่บอกว่าทำแล้วได้อะไร',
+    'What you did in this job or project, and the result.\n\n'
+        '**How to fill it in**\n'
+        '• One line = one bullet. Press Enter for the next one.\n'
+        '• No need to type • or -. The app adds them.\n'
+        '• 2–4 bullets per entry is enough.\n'
+        '• Start with a verb: Built, Designed, Improved, Led.\n'
+        '• Add numbers if you have them, such as users or time saved.\n\n'
+        '**Good**\n'
+        'Built a dashboard used by 50+ staff\n'
+        'Reduced report time by 30% by automating data import\n\n'
+        '**Could be better**\n'
+        'Responsible for making dashboards  →  does not say what came of it',
+  ),
+  resumeSkills(
+    'ทักษะ',
+    'Skills',
+    'ทักษะที่ใช้ทำงานได้จริง คั่นแต่ละอย่างด้วยเครื่องหมายจุลภาค (,) พิมพ์ต่อกันบรรทัดเดียว ไม่ต้องขึ้นบรรทัดใหม่\n\n'
+        '**ตัวอย่าง**\n'
+        'Flutter, Dart, Python, SQL, Git, Figma\n\n'
+        'ใส่เฉพาะที่ถูกถามแล้วตอบได้ เรียงสิ่งที่เกี่ยวกับงานที่สมัครไว้ก่อน 6–10 อย่างกำลังดี',
+    'Skills you can actually use at work, separated by commas on one line. No new lines.\n\n'
+        '**Example**\n'
+        'Flutter, Dart, Python, SQL, Git, Figma\n\n'
+        'List only what you could answer questions about, most relevant first. 6–10 is plenty.',
   );
 
   final String title;
