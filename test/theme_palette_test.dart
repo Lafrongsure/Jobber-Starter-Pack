@@ -113,4 +113,32 @@ void main() {
     expect(picked, isNotNull);
     expect(HSVColor.fromColor(Color(picked!)).value, lessThan(0.02));
   });
+
+  test('ตัวหนังสือบนแถบหัวข้อและการ์ดสีอ่อน อ่านชัดทุกชุดสี', () {
+    double ratio(Color a, Color b) {
+      final la = a.computeLuminance(), lb = b.computeLuminance();
+      final hi = la > lb ? la : lb, lo = la > lb ? lb : la;
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    final seeds = [
+      for (final p in AppPalette.values) Color(p.seed),
+      for (var h = 0.0; h < 360; h += 30) colorFromHue(h),
+    ];
+    for (final seed in seeds) {
+      for (final brightness in Brightness.values) {
+        final s = buildAppThemeFromSeed(seed, backgroundFor(seed), brightness)
+            .colorScheme;
+        final pairs = {
+          'primary': (s.onPrimaryContainer, s.primaryContainer),
+          'secondary': (s.onSecondaryContainer, s.secondaryContainer),
+          'tertiary': (s.onTertiaryContainer, s.tertiaryContainer),
+        };
+        pairs.forEach((name, pair) {
+          expect(ratio(pair.$1, pair.$2), greaterThanOrEqualTo(4.5),
+              reason: '$name container, seed $seed, $brightness');
+        });
+      }
+    }
+  });
 }

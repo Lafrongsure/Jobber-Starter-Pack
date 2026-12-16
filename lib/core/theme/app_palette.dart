@@ -68,6 +68,11 @@ ThemeData buildAppThemeFromSeed(
       secondaryContainer: tint(seed, 0.14),
       // การ์ดเตือนใช้เฉดเดียวกับสีที่เลือก ไม่ให้เด้งเป็นสีตรงข้าม
       tertiaryContainer: tint(seed, 0.30),
+      // ตัวหนังสือบนพื้นพาสเทลต้องเข้ม ถ้าใช้ค่าเดิมของ fidelity
+      // สีเข้มอย่างน้ำเงินกรมท่าจะได้ตัวหนังสือสีอ่อน แทบมองไม่เห็น
+      onPrimaryContainer: scheme.onSurface,
+      onSecondaryContainer: scheme.onSurface,
+      onTertiaryContainer: scheme.onSurface,
     );
   } else {
     // โหมดมืด: ใช้สีที่เลือกผสมบนพื้นมืด ไม่ให้การ์ดเด้งเป็นสีอื่น (เช่น เขียวน้ำทะเล)
