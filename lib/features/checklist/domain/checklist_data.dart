@@ -103,9 +103,9 @@ const List<ChecklistItem> checklistItems = [
     detail:
         'เตรียมเล่าเรื่องตัวเอง จุดแข็ง และโปรเจกต์ที่ภูมิใจ '
         'ฝึกตอบเป็นภาษาอังกฤษด้วย',
-    route: '/english',
-    routeLabel: 'เปิด English',
-    routeLabelEn: 'Open English',
+    route: '/interview',
+    routeLabel: 'เปิดคำถามสัมภาษณ์',
+    routeLabelEn: 'Open interview questions',
     forStatuses: [CareerStatus.seeking],
   ),
   ChecklistItem(
