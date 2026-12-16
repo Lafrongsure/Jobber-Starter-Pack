@@ -4,8 +4,19 @@ import 'package:flutter/services.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../shared/widgets/thai_content_notice.dart';
 
-/// 1 ประโยค: อังกฤษ + ความหมายไทย
-typedef _Phrase = (String english, String thai);
+/// 1 ประโยค: อังกฤษ + ความหมายไทย + พูดแบบอื่น (สุภาพกว่า / เป็นกันเอง)
+class _Phrase {
+  final String english;
+  final String thai;
+
+  /// สุภาพกว่า ใช้กับหัวหน้า ลูกค้า หรือคนที่ยังไม่สนิท
+  final String formal;
+
+  /// เป็นกันเอง ใช้กับเพื่อนร่วมทีม
+  final String casual;
+
+  const _Phrase(this.english, this.thai, this.formal, this.casual);
+}
 
 /// 1 หมวดสถานการณ์
 class _Situation {
@@ -21,72 +32,152 @@ class _Situation {
 /// (การเขียนอีเมลอยู่ที่หน้าอีเมลงาน) คำใน [ ] ให้เปลี่ยนเป็นของตัวเอง
 const _situations = [
   _Situation(Icons.waving_hand_outlined, 'แนะนำตัวกับทีม', 'Meeting your team', [
-    ("Hi everyone, I'm [name]. I just joined the [team] team as a [role].",
-        'สวัสดีทุกคน ฉันชื่อ [ชื่อ] เพิ่งเข้ามาทำงานในทีม [ทีม] ตำแหน่ง [ตำแหน่ง]'),
-    ("Nice to meet you. I'm looking forward to working with you.",
-        'ยินดีที่ได้รู้จัก ตั้งตารอที่จะได้ทำงานด้วยกัน'),
-    ('I just graduated from [university], where I studied [major].',
-        'เพิ่งเรียนจบจาก [มหาวิทยาลัย] สาขา [สาขา]'),
-    ('Who should I ask if I have questions about [topic]?',
-        'ถ้ามีคำถามเรื่อง [เรื่อง] ควรถามใคร'),
-    ("Please let me know if there's anything I can help with.",
-        'ถ้ามีอะไรให้ช่วย บอกได้เลยนะ'),
+    _Phrase("Hi everyone, I'm [name]. I just joined the [team] team as a [role].",
+        'สวัสดีทุกคน ฉันชื่อ [ชื่อ] เพิ่งเข้ามาทำงานในทีม [ทีม] ตำแหน่ง [ตำแหน่ง]',
+        "Good morning, everyone. My name is [name], and I've recently joined the [team] team as a [role].",
+        "Hey all, I'm [name]. New on the [team] team!"),
+    _Phrase("Nice to meet you. I'm looking forward to working with you.",
+        'ยินดีที่ได้รู้จัก ตั้งตารอที่จะได้ทำงานด้วยกัน',
+        "It's a pleasure to meet you. I look forward to working with you.",
+        'Great to meet you! Excited to work together.'),
+    _Phrase('I just graduated from [university], where I studied [major].',
+        'เพิ่งเรียนจบจาก [มหาวิทยาลัย] สาขา [สาขา]',
+        'I recently graduated from [university] with a degree in [major].',
+        'I just finished uni at [university]. I studied [major].'),
+    _Phrase('Who should I ask if I have questions about [topic]?',
+        'ถ้ามีคำถามเรื่อง [เรื่อง] ควรถามใคร',
+        'Could you tell me who I should contact regarding [topic]?',
+        "Who's the best person to ask about [topic]?"),
+    _Phrase("Please let me know if there's anything I can help with.",
+        'ถ้ามีอะไรให้ช่วย บอกได้เลยนะ',
+        'Please do not hesitate to let me know if I can be of any help.',
+        'Shout if you need a hand with anything!'),
   ]),
   _Situation(Icons.groups_outlined, 'ในที่ประชุม', 'In meetings', [
-    ('Could I add something here?', 'ขอเสริมตรงนี้หน่อยได้ไหม'),
-    ("I agree with [name]'s point.", 'เห็นด้วยกับที่ [ชื่อ] พูด'),
-    ('I see it a bit differently. What if we try [idea]?',
-        'ฉันมองต่างนิดหน่อย ถ้าเราลองทำ [ไอเดีย] ล่ะ'),
-    ('Just to confirm, the deadline is [day], right?', 'ขอทวนนะ กำหนดส่งคือ [วัน] ใช่ไหม'),
-    ("I'll take care of that and update everyone by [day].",
-        'ฉันจัดการเรื่องนี้เอง แล้วจะอัปเดตทุกคนภายใน [วัน]'),
-    ('Could you share the slides after the meeting?', 'ส่งสไลด์ให้หลังประชุมได้ไหม'),
+    _Phrase('Could I add something here?', 'ขอเสริมตรงนี้หน่อยได้ไหม',
+        'If I may, I would like to add a point here.',
+        'Can I jump in here?'),
+    _Phrase("I agree with [name]'s point.", 'เห็นด้วยกับที่ [ชื่อ] พูด',
+        "I completely agree with what [name] said.",
+        "Yeah, I'm with [name] on that."),
+    _Phrase('I see it a bit differently. What if we try [idea]?',
+        'ฉันมองต่างนิดหน่อย ถ้าเราลองทำ [ไอเดีย] ล่ะ',
+        'I understand your point, but I see it slightly differently. Would it be possible to try [idea]?',
+        'Hmm, not sure about that. How about [idea]?'),
+    _Phrase('Just to confirm, the deadline is [day], right?', 'ขอทวนนะ กำหนดส่งคือ [วัน] ใช่ไหม',
+        'Could I just confirm that the deadline is [day]?',
+        'So, due [day], yeah?'),
+    _Phrase("I'll take care of that and update everyone by [day].",
+        'ฉันจัดการเรื่องนี้เอง แล้วจะอัปเดตทุกคนภายใน [วัน]',
+        'I will take responsibility for this and provide an update by [day].',
+        "I'll sort it out and let you all know by [day]."),
+    _Phrase('Could you share the slides after the meeting?', 'ส่งสไลด์ให้หลังประชุมได้ไหม',
+        'Would you mind sharing the slides after the meeting?',
+        'Can you send the slides after?'),
   ]),
   _Situation(Icons.help_outline, 'ฟังไม่ทัน / ไม่เข้าใจ', "When you don't understand", [
-    ('Sorry, could you say that again?', 'ขอโทษนะ พูดอีกครั้งได้ไหม'),
-    ('Could you speak a little more slowly, please?', 'พูดช้าลงอีกนิดได้ไหม'),
-    ("Sorry, I'm not sure I understand. Do you mean [meaning]?",
-        'ขอโทษ ไม่แน่ใจว่าเข้าใจถูก หมายถึง [ความหมาย] ใช่ไหม'),
-    ('What does [word] mean?', 'คำว่า [คำ] แปลว่าอะไร'),
-    ("Let me make sure I got this right. You'd like me to [task], right?",
-        'ขอทวนให้แน่ใจนะ อยากให้ฉัน [งาน] ใช่ไหม'),
-    ('Could you give me an example?', 'ช่วยยกตัวอย่างให้หน่อยได้ไหม'),
+    _Phrase('Sorry, could you say that again?', 'ขอโทษนะ พูดอีกครั้งได้ไหม',
+        "I'm sorry, would you mind repeating that?",
+        'Sorry, say that again?'),
+    _Phrase('Could you speak a little more slowly, please?', 'พูดช้าลงอีกนิดได้ไหม',
+        'Would you mind speaking a little more slowly, please?',
+        'Can you slow down a bit?'),
+    _Phrase("Sorry, I'm not sure I understand. Do you mean [meaning]?",
+        'ขอโทษ ไม่แน่ใจว่าเข้าใจถูก หมายถึง [ความหมาย] ใช่ไหม',
+        "I'm sorry, I'm not quite sure I follow. Are you saying that [meaning]?",
+        'Wait, you mean [meaning]?'),
+    _Phrase('What does [word] mean?', 'คำว่า [คำ] แปลว่าอะไร',
+        'Could you explain what [word] means?',
+        "What's [word]?"),
+    _Phrase("Let me make sure I got this right. You'd like me to [task], right?",
+        'ขอทวนให้แน่ใจนะ อยากให้ฉัน [งาน] ใช่ไหม',
+        'Just to make sure I understand correctly, you would like me to [task]. Is that right?',
+        'So I need to [task], right?'),
+    _Phrase('Could you give me an example?', 'ช่วยยกตัวอย่างให้หน่อยได้ไหม',
+        'Would you be able to give me an example?',
+        'Got an example?'),
   ]),
   _Situation(Icons.chat_bubble_outline, 'แชตกับหัวหน้าและทีม', 'Chat (Slack, Teams, LINE)', [
-    ('Hi [name], do you have a minute?', 'สวัสดี [ชื่อ] ว่างสักครู่ไหม'),
-    ('Quick question: where can I find [file]?', 'ขอถามหน่อย หา [ไฟล์] ได้ที่ไหน'),
-    ('Noted, thanks!', 'รับทราบ ขอบคุณ'),
-    ("On it. I'll send it by [time].", 'กำลังทำ จะส่งภายใน [เวลา]'),
-    ('Sorry for the late reply.', 'ขอโทษที่ตอบช้า'),
-    ("I'm running a bit late. I'll be there in [minutes] minutes.",
-        'ไปช้านิดหน่อย อีก [นาที] นาทีถึง'),
+    _Phrase('Hi [name], do you have a minute?', 'สวัสดี [ชื่อ] ว่างสักครู่ไหม',
+        'Hi [name], would you have a few minutes to discuss [topic]?',
+        'Hey [name], got a sec?'),
+    _Phrase('Quick question: where can I find [file]?', 'ขอถามหน่อย หา [ไฟล์] ได้ที่ไหน',
+        'Could you please let me know where I can find [file]?',
+        'Where can I find [file]?'),
+    _Phrase('Noted, thanks!', 'รับทราบ ขอบคุณ',
+        'Thank you, I have noted this.',
+        'Got it, thanks!'),
+    _Phrase("On it. I'll send it by [time].", 'กำลังทำ จะส่งภายใน [เวลา]',
+        "I'm working on it now and will send it to you by [time].",
+        'On it! By [time].'),
+    _Phrase('Sorry for the late reply.', 'ขอโทษที่ตอบช้า',
+        'Apologies for the delayed response.',
+        'Sorry, just saw this!'),
+    _Phrase("I'm running a bit late. I'll be there in [minutes] minutes.",
+        'ไปช้านิดหน่อย อีก [นาที] นาทีถึง',
+        'I apologise, I am running a little late and will arrive in about [minutes] minutes.',
+        'Running late, there in [minutes]!'),
   ]),
   _Situation(Icons.videocam_outlined, 'โทรศัพท์ / วิดีโอคอล', 'Phone and video calls', [
-    ('Hello, this is [name] from [company]. May I speak to [name]?',
-        'สวัสดีค่ะ/ครับ [ชื่อ] จาก [บริษัท] ขอสายคุณ [ชื่อ] ได้ไหม'),
-    ('Can you hear me okay?', 'ได้ยินชัดไหม'),
-    ("I think you're on mute.", 'น่าจะปิดไมค์อยู่นะ'),
-    ("Sorry, you're breaking up. Could you repeat that?", 'ขอโทษ เสียงขาดๆ พูดอีกทีได้ไหม'),
-    ('Let me share my screen.', 'ขอแชร์หน้าจอนะ'),
-    ("I'll send a follow-up email with the details.", 'เดี๋ยวจะส่งอีเมลสรุปรายละเอียดตามไป'),
+    _Phrase('Hello, this is [name] from [company]. May I speak to [name]?',
+        'สวัสดีค่ะ/ครับ [ชื่อ] จาก [บริษัท] ขอสายคุณ [ชื่อ] ได้ไหม',
+        'Good afternoon, my name is [name], calling from [company]. Could I please speak with [name]?',
+        "Hi, it's [name] from [company]. Is [name] there?"),
+    _Phrase('Can you hear me okay?', 'ได้ยินชัดไหม',
+        'Could you let me know if you can hear me clearly?',
+        'Can you hear me?'),
+    _Phrase("I think you're on mute.", 'น่าจะปิดไมค์อยู่นะ',
+        'I believe your microphone may be muted.',
+        "You're muted!"),
+    _Phrase("Sorry, you're breaking up. Could you repeat that?", 'ขอโทษ เสียงขาดๆ พูดอีกทีได้ไหม',
+        "I'm sorry, the connection is unclear. Would you mind repeating that?",
+        "Sorry, you cut out. What was that?"),
+    _Phrase('Let me share my screen.', 'ขอแชร์หน้าจอนะ',
+        'If it helps, I can share my screen.',
+        "I'll share my screen."),
+    _Phrase("I'll send a follow-up email with the details.", 'เดี๋ยวจะส่งอีเมลสรุปรายละเอียดตามไป',
+        'I will send you a follow-up email summarising the details.',
+        "I'll email you the details."),
   ]),
   _Situation(Icons.task_alt, 'อัปเดตงาน / ขอความช่วยเหลือ', 'Updates and asking for help', [
-    ('Could you help me with this when you have time?', 'ว่างเมื่อไรช่วยดูเรื่องนี้ให้หน่อยได้ไหม'),
-    ("I've finished [task]. What should I work on next?", 'ทำ [งาน] เสร็จแล้ว ต่อไปควรทำอะไร'),
-    ("I'm stuck on [task]. Could you take a look?", 'ติดอยู่ที่ [งาน] ช่วยดูให้หน่อยได้ไหม'),
-    ('I need a bit more time. Could I send it [time]?', 'ขอเวลาเพิ่มอีกนิด ส่ง [เวลา] ได้ไหม'),
-    ("I made a mistake in [file]. I've fixed it now.", 'ฉันทำ [ไฟล์] ผิดไป ตอนนี้แก้แล้ว'),
-    ('Thanks for your help. I really appreciate it.', 'ขอบคุณที่ช่วยนะ ซาบซึ้งมาก'),
+    _Phrase('Could you help me with this when you have time?', 'ว่างเมื่อไรช่วยดูเรื่องนี้ให้หน่อยได้ไหม',
+        'When you have a moment, would you be able to help me with this?',
+        'Could you give me a hand with this later?'),
+    _Phrase("I've finished [task]. What should I work on next?", 'ทำ [งาน] เสร็จแล้ว ต่อไปควรทำอะไร',
+        'I have completed [task]. Could you let me know what I should focus on next?',
+        "[task] is done! What's next?"),
+    _Phrase("I'm stuck on [task]. Could you take a look?", 'ติดอยู่ที่ [งาน] ช่วยดูให้หน่อยได้ไหม',
+        "I'm having some difficulty with [task]. Would you mind taking a look?",
+        "I'm stuck on [task]. Can you check?"),
+    _Phrase('I need a bit more time. Could I send it [time]?', 'ขอเวลาเพิ่มอีกนิด ส่ง [เวลา] ได้ไหม',
+        'Would it be possible to have a little more time? I can send it [time].',
+        'Can I send it [time] instead?'),
+    _Phrase("I made a mistake in [file]. I've fixed it now.", 'ฉันทำ [ไฟล์] ผิดไป ตอนนี้แก้แล้ว',
+        'I would like to let you know that I made an error in [file]. It has now been corrected.',
+        'Oops, there was a mistake in [file]. Fixed now!'),
+    _Phrase('Thanks for your help. I really appreciate it.', 'ขอบคุณที่ช่วยนะ ซาบซึ้งมาก',
+        'Thank you very much for your help. I truly appreciate it.',
+        'Thanks a lot, you saved me!'),
   ]),
   _Situation(Icons.mic_none, 'สัมภาษณ์งาน', 'Job interviews', [
-    ("I'm [name], a recent [major] graduate from [university].",
-        'ฉันชื่อ [ชื่อ] เพิ่งจบ [สาขา] จาก [มหาวิทยาลัย]'),
-    ("I'm interested in this role because [reason].", 'สนใจตำแหน่งนี้เพราะ [เหตุผล]'),
-    ('One project I am proud of is [project], where I [what you did].',
-        'โปรเจกต์ที่ภูมิใจคือ [โปรเจกต์] ซึ่งฉันได้ [สิ่งที่ทำ]'),
-    ("That's a good question. Let me think for a moment.", 'เป็นคำถามที่ดี ขอคิดสักครู่นะ'),
-    ('Could you tell me more about the team I would work with?',
-        'เล่าเรื่องทีมที่จะได้ทำงานด้วยให้ฟังหน่อยได้ไหม'),
+    _Phrase("I'm [name], a recent [major] graduate from [university].",
+        'ฉันชื่อ [ชื่อ] เพิ่งจบ [สาขา] จาก [มหาวิทยาลัย]',
+        'My name is [name]. I recently graduated from [university] with a degree in [major].',
+        "Hi, I'm [name]. I just graduated in [major] from [university]."),
+    _Phrase("I'm interested in this role because [reason].", 'สนใจตำแหน่งนี้เพราะ [เหตุผล]',
+        'What attracts me to this position is [reason].',
+        'I really want this job because [reason].'),
+    _Phrase('One project I am proud of is [project], where I [what you did].',
+        'โปรเจกต์ที่ภูมิใจคือ [โปรเจกต์] ซึ่งฉันได้ [สิ่งที่ทำ]',
+        'A project I am particularly proud of is [project], in which I [what you did].',
+        'My favourite project was [project]. I [what you did].'),
+    _Phrase("That's a good question. Let me think for a moment.", 'เป็นคำถามที่ดี ขอคิดสักครู่นะ',
+        "That's an interesting question. May I take a moment to think about it?",
+        'Good question, give me a second.'),
+    _Phrase('Could you tell me more about the team I would work with?',
+        'เล่าเรื่องทีมที่จะได้ทำงานด้วยให้ฟังหน่อยได้ไหม',
+        'Could you tell me a little more about the team I would be working with?',
+        "What's the team like?"),
   ]),
 ];
 
@@ -129,9 +220,9 @@ class _EnglishPageState extends State<EnglishPage> {
             Text(
               context.tr(
                 'ประโยคสั้นๆ ใช้ตอนประชุม คุยโทรศัพท์ แชตกับทีม หรือตอนฟังไม่ทัน '
-                    'คำใน [ ] ให้เปลี่ยนเป็นของคุณเอง',
+                    'แตะการ์ดเพื่อดูแบบสุภาพกว่าและแบบเป็นกันเอง คำใน [ ] ให้เปลี่ยนเป็นของคุณเอง',
                 'Short phrases for meetings, calls, team chat and when you miss something. '
-                    'Replace the words in [ ] with your own.',
+                    'Tap a card for a more formal and a casual version. Replace the words in [ ] with your own.',
               ),
               style: TextStyle(color: muted, height: 1.5),
             ),
@@ -157,7 +248,7 @@ class _EnglishPageState extends State<EnglishPage> {
             ),
             const SizedBox(height: 20),
             for (final phrase in situation.phrases)
-              _PhraseCard(phrase: phrase, onCopy: () => _copy(phrase.$1)),
+              _PhraseCard(phrase: phrase, onCopy: _copy),
             if (situation.titleEn == 'Job interviews') ...[
               const SizedBox(height: 4),
               _LinkCard(
@@ -177,45 +268,93 @@ class _EnglishPageState extends State<EnglishPage> {
 
 class _PhraseCard extends StatelessWidget {
   final _Phrase phrase;
-  final VoidCallback onCopy;
+  final void Function(String text) onCopy;
 
   const _PhraseCard({required this.phrase, required this.onCopy});
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 4, 14),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    phrase.$1,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.4),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    phrase.$2,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      height: 1.4,
-                    ),
-                  ),
-                ],
-              ),
+      clipBehavior: Clip.antiAlias,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.fromLTRB(16, 6, 8, 6),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 8, 12),
+          expandedCrossAxisAlignment: CrossAxisAlignment.start,
+          title: Text(
+            phrase.english,
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, height: 1.4),
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              phrase.thai,
+              style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4),
             ),
-            IconButton(
-              onPressed: onCopy,
-              icon: const Icon(Icons.copy, size: 20),
-              tooltip: context.tr('คัดลอก', 'Copy'),
+          ),
+          trailing: IconButton(
+            onPressed: () => onCopy(phrase.english),
+            icon: const Icon(Icons.copy, size: 20),
+            tooltip: context.tr('คัดลอก', 'Copy'),
+          ),
+          children: [
+            Text(
+              context.tr('พูดแบบอื่น', 'Other ways to say it'),
+              style: TextStyle(fontWeight: FontWeight.bold, color: scheme.primary),
+            ),
+            const SizedBox(height: 8),
+            _Variant(
+              label: context.tr('สุภาพกว่า: กับหัวหน้า ลูกค้า', 'More formal: managers, clients'),
+              text: phrase.formal,
+              onCopy: onCopy,
+            ),
+            _Variant(
+              label: context.tr('เป็นกันเอง: กับเพื่อนร่วมทีม', 'Casual: teammates'),
+              text: phrase.casual,
+              onCopy: onCopy,
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _Variant extends StatelessWidget {
+  final String label;
+  final String text;
+  final void Function(String text) onCopy;
+
+  const _Variant({required this.label, required this.text, required this.onCopy});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
+                const SizedBox(height: 2),
+                Text(text, style: const TextStyle(fontSize: 15, height: 1.4)),
+              ],
+            ),
+          ),
+          IconButton(
+            onPressed: () => onCopy(text),
+            icon: const Icon(Icons.copy, size: 18),
+            tooltip: context.tr('คัดลอก', 'Copy'),
+          ),
+        ],
       ),
     );
   }
