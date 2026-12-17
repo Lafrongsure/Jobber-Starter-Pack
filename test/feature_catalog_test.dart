@@ -45,6 +45,10 @@ void main() {
     expect(sso.first, '/labor');
     expect(sso, containsAll(['/social-security', '/sso-benefits', '/tools/unemployment']));
     expect(sso.length, lessThanOrEqualTo(6));
+    // พิมพ์สั้นแบบภาษาพูด ("ประกัน" แทน "ประกันสังคม")
+    final shortSso = find('ทำไมไม่มีประกันให้');
+    expect(shortSso.first, '/labor');
+    expect(shortSso, contains('/social-security'));
     // คำอังกฤษสั้น ๆ ต้องเจอเป็นคำเต็ม
     expect(find('OT').first, '/tools/ot');
     expect(find('ot'), isNot(contains('/salary-negotiation')));

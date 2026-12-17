@@ -10,6 +10,7 @@ import '../../../shared/utils/format.dart';
 import '../domain/labor_law_data.dart';
 import '../domain/severance_calculator.dart';
 import 'labor_situation_page.dart';
+import 'law_link.dart';
 
 class LaborLawPage extends StatelessWidget {
   const LaborLawPage({super.key});
@@ -197,14 +198,7 @@ class _RightsTab extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(right.detail),
                         const SizedBox(height: 6),
-                        Text(
-                          right.section,
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Theme.of(context).colorScheme.primary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
+                        LawSectionLabel(right.section, fontSize: 12),
                       ],
                     ),
                   ),

@@ -4,6 +4,7 @@ import '../../../core/i18n/app_language.dart';
 
 import '../domain/labor_law_data.dart';
 import 'labor_law_page.dart';
+import 'law_link.dart';
 
 class LaborSituationPage extends StatelessWidget {
   final LaborSituation situation;
@@ -53,13 +54,7 @@ class LaborSituationPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      law.section,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                    ),
+                    LawSectionLabel(law.section),
                     const SizedBox(height: 6),
                     Text(
                       law.summary,
