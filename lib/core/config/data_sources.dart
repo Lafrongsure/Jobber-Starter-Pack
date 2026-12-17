@@ -30,17 +30,19 @@ class DataSources {
     nameEn: 'Dept. of Labour Protection',
   );
 
-  /// ตัวบท พ.ร.บ.คุ้มครองแรงงาน ทุกฉบับแก้ไข + ฉบับปรับปรุงล่าสุด (กองนิติการ กรมสวัสดิการฯ)
+  /// ตัวบท พ.ร.บ.คุ้มครองแรงงาน พ.ศ. 2541 ฉบับปรับปรุงล่าสุด (รวมฉบับที่ 9 พ.ศ. 2568) ไฟล์ PDF
+  /// จากหน้ากฎหมายของกองนิติการ กรมสวัสดิการและคุ้มครองแรงงาน (legal.labour.go.th/กฎหมาย?id=17)
   static const laborProtectionAct = DataSource(
-    'พ.ร.บ.คุ้มครองแรงงาน (กรมสวัสดิการและคุ้มครองแรงงาน)',
-    'https://legal.labour.go.th/%E0%B8%81%E0%B8%8E%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2?id=17',
+    'พ.ร.บ.คุ้มครองแรงงาน ฉบับปรับปรุงล่าสุด',
+    'https://legal.labour.go.th/images/law/Protection2541/2568_protectionpdf.pdf',
     nameEn: 'Labour Protection Act (Dept. of Labour Protection)',
   );
 
-  /// ตัวบท พ.ร.บ.ประกันสังคม และที่แก้ไขเพิ่มเติม (เว็บสำนักงานประกันสังคม)
+  /// ตัวบท พ.ร.บ.ประกันสังคม พ.ศ. 2533 และที่แก้ไขเพิ่มเติม (ฉบับรวม) ไฟล์ PDF
+  /// จากหน้า "พระราชบัญญัติ" ของเว็บสำนักงานประกันสังคม (sso.go.th > กฎหมาย ระเบียบ)
   static const socialSecurityAct = DataSource(
-    'พ.ร.บ.ประกันสังคม (สำนักงานประกันสังคม)',
-    'https://www.sso.go.th/wpr/main/law/%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A3%E0%B8%B2%E0%B8%8A%E0%B8%9A%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B1%E0%B8%95%E0%B8%B4_category_list-label_1_106_0',
+    'พ.ร.บ.ประกันสังคม และที่แก้ไขเพิ่มเติม',
+    'https://www.sso.go.th/wpr/download/download_by_pool_file/50828',
     nameEn: 'Social Security Act (Social Security Office)',
   );
 
