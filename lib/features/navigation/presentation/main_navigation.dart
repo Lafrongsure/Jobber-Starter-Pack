@@ -6,6 +6,7 @@ import '../../checklist/presentation/checklist_page.dart';
 import '../../dashboard/presentation/dashboard_page.dart';
 import '../../onboarding/presentation/onboarding_page.dart';
 import '../../profile/presentation/profile_page.dart';
+import '../../../shared/utils/analytics.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
@@ -22,6 +23,7 @@ class _MainNavigationState
   @override
   void initState() {
     super.initState();
+    countPage('/');
 
     if (!AppStorage.onboardingDone.value) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _showOnboarding());
@@ -39,7 +41,10 @@ class _MainNavigationState
     if (mounted) _openTab(0);
   }
 
+  static const _tabPaths = ['/', '/tab/checklist', '/tab/profile'];
+
   void _openTab(int index) {
+    if (index != currentIndex) countPage(_tabPaths[index]);
     setState(() {
       currentIndex = index;
     });

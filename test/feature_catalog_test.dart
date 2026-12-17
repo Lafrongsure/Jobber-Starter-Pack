@@ -40,6 +40,11 @@ void main() {
     expect(find('อยากรู้เรื่องลาออก'), contains('/resigning'));
     expect(find('ไล่ออกจากงาน').take(2), containsAll(['/labor', '/tools/unemployment']));
     expect(find('ไล่อออกจากงาน'), contains('/labor'));
+    // ถามเป็นประโยค: เจอทั้งหน้าที่ตอบคำถามตรง ๆ และหน้าที่เกี่ยวกับเรื่องเดียวกัน
+    final sso = find('ทำไมไม่มีประกันสังคม');
+    expect(sso.first, '/labor');
+    expect(sso, containsAll(['/social-security', '/sso-benefits', '/tools/unemployment']));
+    expect(sso.length, lessThanOrEqualTo(6));
     // คำอังกฤษสั้น ๆ ต้องเจอเป็นคำเต็ม
     expect(find('OT').first, '/tools/ot');
     expect(find('ot'), isNot(contains('/salary-negotiation')));

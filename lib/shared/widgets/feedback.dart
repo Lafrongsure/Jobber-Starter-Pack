@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/config/app_info.dart';
 import '../../core/i18n/app_language.dart';
+import '../utils/analytics.dart';
 import 'feedback_submit_stub.dart'
     if (dart.library.js_interop) 'feedback_submit_web.dart';
 
@@ -28,7 +29,12 @@ class FeedbackRouteObserver extends NavigatorObserver {
   }
 
   @override
-  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => _set(route);
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
+    _set(route);
+    // นับเฉพาะตอนเปิดหน้าใหม่ (ตอนกดกลับไม่นับซ้ำ) หน้าแรกนับจาก MainNavigation
+    final name = route.settings.name;
+    if (name != null && name != '/') countPage(name);
+  }
 
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => _set(previousRoute);

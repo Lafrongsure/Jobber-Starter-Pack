@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../utils/input_checks.dart';
 import 'field_help.dart';
+import '../../core/theme/status_colors.dart';
 
 /// ช่องกรอกตัวเลขหน้าตาเดียวกันทั้งแอป
 class NumberField extends StatelessWidget {
@@ -37,7 +38,7 @@ class NumberField extends StatelessWidget {
         final number = double.tryParse(text);
         final warning =
             (check == null || number == null) ? null : check!(number);
-        final warnColor = Colors.orange.shade900;
+        final warnColor = context.warnColor;
 
         return TextField(
           controller: controller,
@@ -67,7 +68,7 @@ class NumberField extends StatelessWidget {
                   ),
             enabledBorder: warning == null
                 ? null
-                : OutlineInputBorder(borderSide: BorderSide(color: Colors.orange.shade700)),
+                : OutlineInputBorder(borderSide: BorderSide(color: warnColor)),
             border: const OutlineInputBorder(),
           ),
         );

@@ -12,6 +12,7 @@ import '../../../core/config/data_sources.dart';
 
 import '../../social_security/domain/social_security_calculator.dart';
 import '../domain/tax_deduction_planner.dart';
+import '../../../core/theme/status_colors.dart';
 
 class TaxDeductionPage extends StatefulWidget {
   /// รายได้ทั้งปี (ส่งมาจากหน้าภาษีได้)
@@ -272,10 +273,10 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
               const SizedBox(height: 4),
               Text(
                 _baht(r.saved),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 30,
                   fontWeight: FontWeight.bold,
-                  color: Colors.green,
+                  color: context.goodColor,
                 ),
               ),
               const SizedBox(height: 12),
@@ -313,9 +314,9 @@ class _TaxDeductionPageState extends State<TaxDeductionPage> {
                         Text(
                           context.tr('กรอก ${_baht(line.claimed)} '
                           'แต่ใช้สิทธิได้แค่นี้ (${line.rule})', 'You entered ${_baht(line.claimed)} but can only claim this much (${line.ruleEn})'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: Colors.deepOrange,
+                            color: context.warnColor,
                           ),
                         ),
                     ],

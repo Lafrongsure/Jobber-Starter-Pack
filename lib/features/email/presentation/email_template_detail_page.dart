@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/i18n/app_language.dart';
 import '../../../core/storage/app_storage.dart';
 import '../domain/email_template.dart';
+import '../../../core/theme/status_colors.dart';
 
 /// ช่องที่กรอกครั้งเดียวแล้วใช้ซ้ำกับอีเมลทุกแบบ (ชื่อ หัวหน้า เบอร์โทร ฯลฯ)
 const rememberedEmailFields = {
@@ -232,7 +233,7 @@ class _EmailTemplateDetailPageState extends State<EmailTemplateDetailPage> {
                     'เลือกก่อน ไม่อย่างนั้นอีเมลจะมีทั้ง "ดิฉัน/ผม" และ "ครับ/ค่ะ" ติดไป (จำไว้ให้ครั้งหน้า)',
                     'Pick one, or the email will keep both forms. Remembered for next time.',
                   ),
-                  style: TextStyle(color: Colors.orange.shade900, fontSize: 13),
+                  style: TextStyle(color: context.warnColor, fontSize: 13),
                 ),
               ),
           ],
@@ -303,7 +304,7 @@ class _EmailTemplateDetailPageState extends State<EmailTemplateDetailPage> {
               padding: const EdgeInsets.only(top: 8),
               child: Text(
                 context.tr('ยังมีช่อง [ ] ที่ไม่ได้กรอก เช็กก่อนส่งนะ', 'Some [ ] fields are still empty. Check before sending.'),
-                style: TextStyle(color: Colors.orange.shade900, fontSize: 13),
+                style: TextStyle(color: context.warnColor, fontSize: 13),
               ),
             ),
           const SizedBox(height: 20),

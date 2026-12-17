@@ -188,10 +188,10 @@ const Map<String, List<String>> _keywords = {
   '/tax-deduction': ['ลดหย่อน', 'rmf', 'ssf', 'thai esg', 'ประกันชีวิต', 'ประหยัดภาษี'],
   '/tax-filing': ['ยื่นภาษี', 'efiling', 'e-filing', 'ภงด', 'ภ.ง.ด.', '50 ทวิ', 'ขอคืนภาษี', 'คืนภาษี'],
   '/tools/freelance-tax': ['ฟรีแลนซ์', 'freelance', 'หัก ณ ที่จ่าย', 'รับจ้าง', '3%'],
-  '/social-security': ['ประกันสังคม', 'สปส', 'sso', 'เงินสมทบ', 'มาตรา 33'],
+  '/social-security': ['ประกันสังคม', 'สปส', 'sso', 'เงินสมทบ', 'มาตรา 33', 'มาตรา 39', 'มาตรา 40', 'ม.39', 'ม.40'],
   '/sso-benefits': ['ทำฟัน', 'ขูดหินปูน', 'หาหมอ', 'โรงพยาบาล', 'ตรวจสุขภาพ', 'สิทธิประกันสังคม'],
   '/tools/unemployment': ['ว่างงาน', 'ตกงาน', 'โดนไล่ออก', 'ไล่ออก', 'ไล่ออกจากงาน', 'เลิกจ้าง', 'ถูกเลิกจ้าง', 'เงินชดเชยว่างงาน'],
-  '/labor': ['กฎหมาย', 'สิทธิลูกจ้าง', 'นายจ้าง', 'ค่าชดเชย', 'เลิกจ้าง', 'ถูกเลิกจ้าง', 'ไล่ออก', 'ไล่ออกจากงาน', 'โดนไล่ออก', 'บังคับลาออก', 'ไม่จ่ายเงินเดือน', 'ร้องเรียน'],
+  '/labor': ['กฎหมาย', 'สิทธิลูกจ้าง', 'นายจ้าง', 'ค่าชดเชย', 'เลิกจ้าง', 'ถูกเลิกจ้าง', 'ไล่ออก', 'ไล่ออกจากงาน', 'โดนไล่ออก', 'บังคับลาออก', 'ไม่จ่ายเงินเดือน', 'ร้องเรียน', 'ไม่มีประกันสังคม', 'ไม่ส่งประกันสังคม', 'ไม่ทำประกันสังคม', 'ไม่ขึ้นทะเบียนประกันสังคม'],
   '/tools/ot': ['ot', 'โอที', 'ล่วงเวลา', 'ทำงานวันหยุด', 'overtime'],
   '/resigning': ['ลาออก', 'ย้ายงาน', 'เปลี่ยนงาน', 'ออกจากงาน', 'resign', 'ใบลาออก'],
   '/links': ['ลิงก์', 'เว็บ', 'แอป', 'หางาน', 'เว็บหางาน'],
@@ -300,21 +300,46 @@ List<FeatureLink> _search(List<String> words, {required bool fuzzy}) {
   return [for (final entry in scored) entry.$1];
 }
 
-/// พิมพ์มาเป็นประโยคติดกัน (เช่น "ขอเงินคืนภาษียังไง") หาว่ามีชื่อหรือคำค้นของเครื่องมือไหนอยู่ข้างใน
+/// พิมพ์มาเป็นประโยคติดกัน (เช่น "ขอเงินคืนภาษียังไง" "ทำไมไม่มีประกันสังคม")
+/// 1) หาว่ามีชื่อหรือคำค้นของเครื่องมือไหนอยู่ในประโยค
+/// 2) เอาคำที่เจอไปหาเครื่องมืออื่นที่พูดถึงเรื่องเดียวกันด้วย (เช่น "ประกันสังคม" → สิทธิประกันสังคม, เงินว่างงาน)
+/// เรียง: เจอตรงคำค้น > คำนั้นอยู่ในชื่อเครื่องมือ > อยู่ในคำอธิบาย
 List<FeatureLink> _searchContained(String query) {
+  final found = <String>{};
+  for (final category in featureCategories) {
+    for (final item in category.items) {
+      for (final term in [item.title, item.titleEn, ...?_keywords[item.route]]) {
+        final t = normalizeSearch(term);
+        if (t.length >= 3 && query.contains(t)) found.add(t);
+      }
+    }
+  }
+  if (found.isEmpty) return const [];
+
   final scored = <(FeatureLink, int)>[];
   for (final category in featureCategories) {
     for (final item in category.items) {
+      final terms = [item.title, item.titleEn, ...?_keywords[item.route]].map(normalizeSearch).toSet();
+      final title = normalizeSearch('${item.title} ${item.titleEn}');
+      final all = normalizeSearch(
+        [item.title, item.subtitle, item.titleEn, item.subtitleEn, ...?_keywords[item.route]].join(' '),
+      );
       var best = 0;
-      for (final term in [item.title, item.titleEn, ...?_keywords[item.route]]) {
-        final t = normalizeSearch(term);
-        if (t.length >= 3 && query.contains(t) && t.length > best) best = t.length;
+      for (final t in found) {
+        final score = terms.contains(t)
+            ? t.length * 10
+            : title.contains(t)
+                ? t.length * 5
+                : all.contains(t)
+                    ? t.length * 2
+                    : 0;
+        if (score > best) best = score;
       }
       if (best > 0) scored.add((item, best));
     }
   }
   scored.sort((a, b) => b.$2.compareTo(a.$2));
-  return [for (final entry in scored) entry.$1];
+  return [for (final entry in scored.take(6)) entry.$1];
 }
 
 FeatureLink? featureByRoute(String route) {

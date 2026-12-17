@@ -21,4 +21,8 @@ class AppInfo {
   /// cloud name ดูได้ที่หน้า Dashboard / preset ต้องเป็นแบบ Unsigned
   static const String cloudinaryCloudName = 'xdlo7wm7';
   static const String cloudinaryUploadPreset = 'jobber_feedback';
+
+  /// GoatCounter สำหรับนับจำนวนคนเข้าแต่ละหน้า (ว่าง = ไม่นับ)
+  /// ใส่แค่ Code ที่ตั้งตอนสมัคร เช่น 'jobber' (ดูสถิติที่ jobber.goatcounter.com)
+  static const String goatCounterCode = '';
 }

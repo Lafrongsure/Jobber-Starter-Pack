@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:firstpay/core/storage/app_storage.dart';
 import 'package:firstpay/core/theme/app_palette.dart';
+import 'package:firstpay/core/theme/status_colors.dart';
 import 'package:firstpay/shared/widgets/palette_picker.dart';
 
 void main() {
@@ -139,6 +140,56 @@ void main() {
               reason: '$name container, seed $seed, $brightness');
         });
       }
+    }
+  });
+
+  testWidgets('สีเขียว/แดง/ส้มบอกสถานะ อ่านชัดบนพื้นหลังทุกชุดสี', (tester) async {
+    double ratio(Color a, Color b) {
+      final la = a.computeLuminance(), lb = b.computeLuminance();
+      final hi = la > lb ? la : lb, lo = la > lb ? lb : la;
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    for (final palette in AppPalette.values) {
+      for (final brightness in Brightness.values) {
+        late BuildContext ctx;
+        await tester.pumpWidget(MaterialApp(
+          theme: buildAppTheme(palette, brightness),
+          home: Builder(builder: (c) {
+            ctx = c;
+            return const SizedBox();
+          }),
+        ));
+        final scheme = Theme.of(ctx).colorScheme;
+        for (final bg in [scheme.surface, scheme.surfaceContainerLow]) {
+          for (final c in [ctx.goodColor, ctx.badColor, ctx.warnColor]) {
+            expect(ratio(c, bg), greaterThanOrEqualTo(4.5),
+                reason: '$c on $bg, ${palette.name} $brightness');
+          }
+        }
+      }
+    }
+  });
+
+  test('โหมดมืด: ชิปที่เลือกและการ์ดเด่น ต้องต่างจากพื้นหลังจนมองเห็น แม้สีที่เลือกจะดำ', () {
+    double ratio(Color a, Color b) {
+      final la = a.computeLuminance(), lb = b.computeLuminance();
+      final hi = la > lb ? la : lb, lo = la > lb ? lb : la;
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    final seeds = [
+      for (final p in AppPalette.values) Color(p.seed),
+      const Color(0xFF000000),
+      const Color(0xFF0A0A2A),
+    ];
+    for (final seed in seeds) {
+      final s = buildAppThemeFromSeed(seed, backgroundFor(seed), Brightness.dark)
+          .colorScheme;
+      expect(ratio(s.secondaryContainer, s.surface), greaterThanOrEqualTo(1.1),
+          reason: 'secondaryContainer, seed $seed');
+      expect(ratio(s.primaryContainer, s.surface), greaterThanOrEqualTo(1.15),
+          reason: 'primaryContainer, seed $seed');
     }
   });
 }

@@ -76,8 +76,11 @@ ThemeData buildAppThemeFromSeed(
     );
   } else {
     // โหมดมืด: ใช้สีที่เลือกผสมบนพื้นมืด ไม่ให้การ์ดเด้งเป็นสีอื่น (เช่น เขียวน้ำทะเล)
+    // สีที่เข้มมาก (เช่น ดำ) ผสมบนพื้นมืดแล้วแทบไม่ต่างจากพื้น ชิปที่เลือกกับการ์ดจะกลืนหาย
+    // กรณีนี้ใช้สีหลักของโหมดมืด (ซึ่งสว่างกว่า) มาผสมแทน
+    final tintSource = seed.computeLuminance() < 0.05 ? scheme.primary : seed;
     Color shade(double amount) =>
-        Color.alphaBlend(seed.withValues(alpha: amount), scheme.surface);
+        Color.alphaBlend(tintSource.withValues(alpha: amount), scheme.surface);
     final onDark = scheme.onSurface;
 
     scheme = scheme.copyWith(

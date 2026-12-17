@@ -12,6 +12,7 @@ import '../../../shared/utils/input_memory.dart';
 import '../../../shared/widgets/number_field.dart';
 import '../../../shared/widgets/source_note.dart';
 import '../domain/unemployment_calculator.dart';
+import '../../../core/theme/status_colors.dart';
 
 class UnemploymentPage extends StatefulWidget {
   const UnemploymentPage({super.key});
@@ -149,10 +150,10 @@ class _UnemploymentPageState extends State<UnemploymentPage> {
                       Text(context.tr('ได้รับประมาณ', 'You get about')),
                       Text(
                         context.tr('${formatBaht(r.perMonth)}/เดือน', '${formatBaht(r.perMonth)}/month'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
-                          color: Colors.green,
+                          color: context.goodColor,
                         ),
                       ),
                       const SizedBox(height: 12),

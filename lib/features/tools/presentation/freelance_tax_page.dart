@@ -10,6 +10,7 @@ import '../../../core/config/data_sources.dart';
 import '../../../shared/utils/format.dart';
 import '../../../shared/widgets/number_field.dart';
 import '../domain/freelance_tax_calculator.dart';
+import '../../../core/theme/status_colors.dart';
 
 class FreelanceTaxPage extends StatefulWidget {
   const FreelanceTaxPage({super.key});
@@ -161,7 +162,7 @@ class _FreelanceTaxPageState extends State<FreelanceTaxPage> {
                       style: TextStyle(
                         fontSize: 30,
                         fontWeight: FontWeight.bold,
-                        color: r.isRefund ? Colors.green : Colors.deepOrange,
+                        color: r.isRefund ? context.goodColor : context.warnColor,
                       ),
                     ),
                   ],

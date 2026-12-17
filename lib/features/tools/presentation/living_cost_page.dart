@@ -10,6 +10,7 @@ import '../../../shared/utils/format.dart';
 import '../../../shared/widgets/number_field.dart';
 import '../../social_security/domain/social_security_calculator.dart';
 import '../domain/cost_of_living.dart';
+import '../../../core/theme/status_colors.dart';
 
 class LivingCostPage extends StatefulWidget {
   const LivingCostPage({super.key});
@@ -141,7 +142,7 @@ class _LivingCostPageState extends State<LivingCostPage> {
                       r.leftover >= 0 ? context.tr('เหลือเก็บ', 'Left to save') : context.tr('ติดลบ', 'Shortfall'),
                       formatBaht(r.leftover),
                       bold: true,
-                      color: r.leftover >= 0 ? Colors.green : Colors.red,
+                      color: r.leftover >= 0 ? context.goodColor : context.badColor,
                     ),
                     ResultRow(
                       context.tr('สัดส่วนเงินเก็บ', 'Savings rate'),

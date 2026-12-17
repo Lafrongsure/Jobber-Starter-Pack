@@ -62,7 +62,9 @@ class SourceNote extends StatelessWidget {
               style: TextButton.styleFrom(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 minimumSize: const Size(0, 32),
-                textStyle: const TextStyle(
+                // ต่อจากฟอนต์ของแอป ถ้าใช้ TextStyle เปล่า ปุ่มจะเสียฟอนต์ไทยของแอป
+                // แล้วเบราว์เซอร์ต้องโหลดฟอนต์สำรองมาแทน (หน้าตาไม่เหมือนส่วนอื่น)
+                textStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontSize: 12,
                   decoration: TextDecoration.underline,
                 ),
