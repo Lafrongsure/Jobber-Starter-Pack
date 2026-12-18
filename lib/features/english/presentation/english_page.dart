@@ -115,7 +115,7 @@ const _situations = [
         'Sorry, just saw this!'),
     _Phrase("I'm running a bit late. I'll be there in [minutes] minutes.",
         'ไปช้านิดหน่อย อีก [นาที] นาทีถึง',
-        'I apologise, I am running a little late and will arrive in about [minutes] minutes.',
+        'I apologize, I am running a little late and will arrive in about [minutes] minutes.',
         'Running late, there in [minutes]!'),
   ]),
   _Situation(Icons.videocam_outlined, 'โทรศัพท์ / วิดีโอคอล', 'Phone and video calls', [
@@ -170,7 +170,7 @@ const _situations = [
     _Phrase('One project I am proud of is [project], where I [what you did].',
         'โปรเจกต์ที่ภูมิใจคือ [โปรเจกต์] ซึ่งฉันได้ [สิ่งที่ทำ]',
         'A project I am particularly proud of is [project], in which I [what you did].',
-        'My favourite project was [project]. I [what you did].'),
+        'My favorite project was [project]. I [what you did].'),
     _Phrase("That's a good question. Let me think for a moment.", 'เป็นคำถามที่ดี ขอคิดสักครู่นะ',
         "That's an interesting question. May I take a moment to think about it?",
         'Good question, give me a second.'),
@@ -259,7 +259,7 @@ class _EnglishPageState extends State<EnglishPage> {
               const SizedBox(height: 4),
               _LinkCard(
                 icon: Icons.mic_none,
-                text: context.tr('ฝึกตอบคำถามสัมภาษณ์แต่ละสายงาน', 'Practise interview questions by field'),
+                text: context.tr('ฝึกตอบคำถามสัมภาษณ์แต่ละสายงาน', 'Practice interview questions by field'),
                 route: '/interview',
               ),
             ],

@@ -85,11 +85,11 @@ const Map<String, List<(String, String)>> checklistSteps = {
     ('เลือกโปรเจกต์ที่ภูมิใจ 1–2 เรื่อง เล่าแบบ ปัญหา → สิ่งที่ทำ → ผลลัพธ์',
         'Pick one or two projects and tell them as problem → what you did → result.'),
     ('เปิดคลังคำถามสัมภาษณ์ในแอป เลือกสายงาน แล้วฝึกตอบออกเสียงจริง',
-        'Open the interview questions in the app for your field and practise out loud.'),
+        'Open the interview questions in the app for your field and practice out loud.'),
     ('อ่านเว็บและข่าวของบริษัทก่อนวันสัมภาษณ์ และเตรียมคำถามไปถามเขา 2–3 ข้อ',
         "Read up on the company and prepare 2–3 questions to ask them."),
     ('ถ้าสัมภาษณ์ภาษาอังกฤษ ฝึกประโยคแนะนำตัวจากหน้าภาษาอังกฤษในที่ทำงาน',
-        'For English interviews, practise the self-introduction phrases on the English page.'),
+        'For English interviews, practice the self-introduction phrases on the English page.'),
   ],
   'job_salary_research': [
     ('ดูช่วงเงินเดือนตำแหน่งนี้จากประกาศงานที่บอกเงินเดือน รายงานเงินเดือนของบริษัทจัดหางาน หรือถามรุ่นพี่',

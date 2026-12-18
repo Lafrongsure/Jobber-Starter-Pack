@@ -40,7 +40,7 @@ const taxFilingGuide = GuideArticle(
       pointsEn: [
         'PND 91: salary income only (type 40(1)). Most full-time employees use this form.',
         'PND 90: you also have other income, such as freelance work (40(2)), rent, selling things, or a side gig on top of your job.',
-        'No need to memorise: tick the income types you have in e-Filing and the system picks the form for you.',
+        'No need to memorize: tick the income types you have in e-Filing and the system picks the form for you.',
       ],
     ),
     GuideSection(
@@ -261,7 +261,7 @@ const probationGuide = GuideArticle(
   heading: 'ทดลองงานยังไงให้ผ่าน และรู้สิทธิตัวเอง',
   headingEn: 'Passing probation and knowing your rights',
   sourceLabel: 'พ.ร.บ.คุ้มครองแรงงาน พ.ศ. 2541 มาตรา 17, 17/1, 118',
-  sourceLabelEn: 'Labor Protection Act B.E. 2541, sections 17, 17/1, 118',
+  sourceLabelEn: 'Labour Protection Act B.E. 2541, sections 17, 17/1, 118',
   sources: [DataSources.laborProtection],
   sections: [
     GuideSection(
@@ -354,7 +354,7 @@ const resigningGuide = GuideArticle(
   heading: 'ลาออกให้เรียบร้อย ไม่เสียสิทธิ',
   headingEn: 'Leaving a job without losing out',
   sourceLabel: 'พ.ร.บ.คุ้มครองแรงงาน มาตรา 17, 67 และข้อมูลประกันสังคม',
-  sourceLabelEn: 'Labor Protection Act sections 17 and 67, and social security rules',
+  sourceLabelEn: 'Labour Protection Act sections 17 and 67, and social security rules',
   sources: [DataSources.laborProtection, DataSources.socialSecurityOffice],
   sections: [
     GuideSection(
@@ -451,7 +451,7 @@ const scamGuide = GuideArticle(
   heading: 'กลโกงที่ชอบหลอกเด็กจบใหม่',
   headingEn: 'Scams that target new graduates',
   sourceLabel: 'คำแนะนำจากศูนย์ AOC 1441 และสำนักงานตำรวจแห่งชาติ',
-  sourceLabelEn: 'Advice from the AOC 1441 centre and the Royal Thai Police',
+  sourceLabelEn: 'Advice from the AOC 1441 center and the Royal Thai Police',
   sources: [DataSources.policeOnline],
   sections: [
     GuideSection(
@@ -466,7 +466,7 @@ const scamGuide = GuideArticle(
       pointsEn: [
         '"Easy work, high pay" from home: liking posts or writing reviews for money. Early tasks pay out, then you are asked to "invest" to unlock bigger tasks.',
         'Being asked to pay for training, uniforms, a deposit or opening an account before you start. Real employers do not charge applicants.',
-        'Overseas jobs with free tickets and very high pay but no clear contract. Some lead to forced work in call-centre scam gangs.',
+        'Overseas jobs with free tickets and very high pay but no clear contract. Some lead to forced work in call-center scam gangs.',
         'Contact only through LINE or Telegram, with no company name or address you can verify.',
       ],
     ),
@@ -514,7 +514,7 @@ const scamGuide = GuideArticle(
       pointsEn: [
         'Call the AOC hotline 1441 (24 hours) to freeze the receiving account.',
         'File a police report online only at thaipoliceonline.go.th.',
-        'Beware of fake pages or LINE accounts offering to recover your money. The AOC centre only uses the 1441 hotline.',
+        'Beware of fake pages or LINE accounts offering to recover your money. The AOC center only uses the 1441 hotline.',
         'Also call your own bank, and keep evidence: transfer slips, chats, phone numbers, links.',
       ],
     ),
@@ -713,8 +713,8 @@ const governmentJobsGuide = GuideArticle(
   tip: 'ไม่แน่ใจว่าตำแหน่งที่ได้เป็นแบบไหน ดูในประกาศรับสมัครหรือสัญญาจ้าง จะเขียนว่า "ข้าราชการ" "พนักงานราชการ" หรือ "ลูกจ้างชั่วคราว" ชัดเจน',
   tipEn: 'Not sure which type a post is? The job notice or contract will say "civil servant", "government employee" or "temporary employee".',
   actions: [
-    GuideAction('/labor', 'ดูเรื่องไม่มีประกันสังคมในหน้ากฎหมายแรงงาน', 'No social security? See Labour law'),
-    GuideAction('/interview', 'ซ้อมคำถามสัมภาษณ์', 'Practise interview questions'),
+    GuideAction('/labor', 'ดูเรื่องไม่มีประกันสังคมในหน้ากฎหมายแรงงาน', 'No social security? See Labor law'),
+    GuideAction('/interview', 'ซ้อมคำถามสัมภาษณ์', 'Practice interview questions'),
   ],
 );
 
@@ -802,7 +802,7 @@ const emailEtiquetteGuide = GuideArticle(
       pointsEn: [
         'Include: full name, job title, team, company and phone number.',
         'Set it once in your mail app and it is added automatically (Gmail: Settings > General > Signature).',
-        'Skip quotes, big images and lots of colour. Use the company logo only if the company asks.',
+        'Skip quotes, big images and lots of color. Use the company logo only if the company asks.',
       ],
     ),
     GuideSection(

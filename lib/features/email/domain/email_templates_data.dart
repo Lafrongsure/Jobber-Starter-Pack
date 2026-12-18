@@ -510,7 +510,7 @@ Unfortunately, due to [Reason], I am unable to attend at that time. Would it be 
 • [Time option 1]
 • [Time option 2]
 
-If these do not suit you, I am happy to work around your schedule. I apologise for any inconvenience.
+If these do not suit you, I am happy to work around your schedule. I apologize for any inconvenience.
 
 Best regards,
 [Your name]
@@ -654,7 +654,7 @@ Thank you,
       subject: 'Correction: [Task name]',
       body: '''Dear [Recipient's name],
 
-I wanted to let you know that the [Task name] I sent on [Date sent] contained an error in [What was wrong]. I apologise for this.
+I wanted to let you know that the [Task name] I sent on [Date sent] contained an error in [What was wrong]. I apologize for this.
 
 I have corrected it and attached the updated version. The change is: [What was changed].
 

@@ -517,7 +517,7 @@ const resumeSamples = [
       links: 'linkedin.com/in/chayanon-p\ngithub.com/chayanon-econ',
       summary:
           'Economics graduate who likes turning data into clear answers for decision makers. '
-          'Built forecasting models during a research internship and analysed household survey data for a senior project. '
+          'Built forecasting models during a research internship and analyzed household survey data for a senior project. '
           'Looking for an analyst role in research, banking or consulting.',
       experience: [
         ResumeEntry(

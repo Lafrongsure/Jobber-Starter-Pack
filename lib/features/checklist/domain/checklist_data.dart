@@ -97,9 +97,9 @@ const List<ChecklistItem> checklistItems = [
     id: 'job_interview',
     phase: ChecklistPhase.jobSearch,
     title: 'ฝึกตอบคำถามสัมภาษณ์',
-    titleEn: 'Practise answering interview questions',
+    titleEn: 'Practice answering interview questions',
     detailEn:
-        'Prepare to talk about yourself, your strengths and a project you are proud of. Practise in English too.',
+        'Prepare to talk about yourself, your strengths and a project you are proud of. Practice in English too.',
     detail:
         'เตรียมเล่าเรื่องตัวเอง จุดแข็ง และโปรเจกต์ที่ภูมิใจ '
         'ฝึกตอบเป็นภาษาอังกฤษด้วย',

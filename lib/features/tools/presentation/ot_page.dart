@@ -94,7 +94,7 @@ class _OtPageState extends State<OtPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          SourceNote(label: context.tr('พ.ร.บ.คุ้มครองแรงงาน มาตรา 61–63', 'Labor Protection Act, sections 61–63'), sources: [DataSources.laborProtection]),
+          SourceNote(label: context.tr('พ.ร.บ.คุ้มครองแรงงาน มาตรา 61–63', 'Labour Protection Act, sections 61–63'), sources: [DataSources.laborProtection]),
           NumberField(
             controller: salary,
             label: context.tr('เงินเดือน', 'Salary'),

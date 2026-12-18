@@ -662,7 +662,7 @@ class _ResumePageState extends State<ResumePage> {
             switch (template) {
               ResumeTemplate.classic => context.tr(
                   'เรียบที่สุด ชื่ออยู่กลาง ตัวหนังสือบนพื้นขาว ระบบคัดเรซูเม่อ่านง่าย เหมาะกับบัญชี การเงิน ราชการ',
-                  'Simplest: centred name, text on white. Easy for screening software. Good for finance or government.'),
+                  'Simplest: centered name, text on white. Easy for screening software. Good for finance or government.'),
               ResumeTemplate.modern => context.tr(
                   'แถบสีด้านซ้ายใส่ช่องทางติดต่อและทักษะ เนื้อหาหลักด้านขวา ดูทันสมัย เหมาะกับไอที ดีไซน์',
                   'Colored left sidebar for contact and skills, main content on the right. Good for tech or design.'),

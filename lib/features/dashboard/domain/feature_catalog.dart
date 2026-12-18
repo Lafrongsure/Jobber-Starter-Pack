@@ -233,7 +233,7 @@ Iterable<(FeatureLink, String, String)> get _searchable sync* {
     }
   }
   for (final item in laborSituationLinks) {
-    yield (item, 'กฎหมายแรงงาน', 'Labour law');
+    yield (item, 'กฎหมายแรงงาน', 'Labor law');
   }
 }
 
