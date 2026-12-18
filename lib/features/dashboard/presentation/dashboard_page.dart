@@ -37,6 +37,12 @@ class _DashboardPageState extends State<DashboardPage> {
     super.dispose();
   }
 
+  void _clearSearch() {
+    searchController.clear();
+    FocusScope.of(context).unfocus();
+    setState(() => query = '');
+  }
+
   void _openCategory(FeatureCategory category) {
     Navigator.push(
       context,
@@ -53,8 +59,18 @@ class _DashboardPageState extends State<DashboardPage> {
         .clamp(1.0, 3.0)
         .toDouble();
 
+    final searching = query.trim().isNotEmpty;
+
     return Scaffold(
       appBar: AppBar(
+        // ตอนดูผลค้นหา มีปุ่มกลับไปหน้าหลัก (ล้างคำค้น)
+        leading: searching
+            ? IconButton(
+                tooltip: context.tr('กลับหน้าหลัก', 'Back to Home'),
+                icon: const Icon(Icons.arrow_back),
+                onPressed: _clearSearch,
+              )
+            : null,
         title: const Text(
           'Jobber Starter Pack',
           style: TextStyle(
@@ -89,10 +105,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   ? null
                   : IconButton(
                       icon: const Icon(Icons.close),
-                      onPressed: () {
-                        searchController.clear();
-                        setState(() => query = '');
-                      },
+                      onPressed: _clearSearch,
                     ),
               border: const OutlineInputBorder(),
             ),

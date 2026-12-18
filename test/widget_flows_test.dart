@@ -97,6 +97,20 @@ void main() {
     expect(prefs.getStringList('checklist_done'), contains('grad_documents'));
   });
 
+  testWidgets('ค้นหาแล้วมีปุ่มกลับ กดแล้วกลับหน้าหลัก', (tester) async {
+    await pumpPage(tester, const DashboardPage());
+    expect(find.byIcon(Icons.arrow_back), findsNothing);
+
+    await tester.enterText(find.byType(TextField).first, 'ไม่มีประกัน');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('ไม่มีประกันสังคม'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.arrow_back), findsNothing);
+    expect(find.textContaining('ไม่มีประกันสังคม'), findsNothing);
+  });
+
   for (final scale in [1.0, 1.5, 2.0]) {
     testWidgets('ตัวอักษรขนาด ${scale}x หน้าหลักและเช็กลิสต์ไม่ล้น',
         (tester) async {
