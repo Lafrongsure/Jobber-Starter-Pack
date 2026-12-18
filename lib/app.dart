@@ -17,7 +17,9 @@ import 'features/salary/presentation/salary_negotiation_page.dart';
 import 'features/salary/presentation/payslip_page.dart';
 import 'features/english/presentation/english_page.dart';
 import 'features/email/presentation/email_templates_page.dart';
+import 'features/labor/domain/labor_law_data.dart';
 import 'features/labor/presentation/labor_law_page.dart';
+import 'features/labor/presentation/labor_situation_page.dart';
 import 'features/tax/presentation/tax_deduction_page.dart';
 import 'features/profile/presentation/profile_page.dart';
 import 'features/checklist/presentation/checklist_page.dart';
@@ -102,6 +104,19 @@ class JobberStarterPackApp extends StatelessWidget {
           builder: (context) => const MainNavigation(),
         ),
       ],
+
+      // ลิงก์ตรงไปเรื่องเดียวในหน้ากฎหมายแรงงาน (จากผลค้นหา) เช่น /labor/situation/3
+      onGenerateRoute: (settings) {
+        final name = settings.name ?? '';
+        const prefix = '/labor/situation/';
+        if (!name.startsWith(prefix)) return null;
+        final index = int.tryParse(name.substring(prefix.length));
+        if (index == null || index < 0 || index >= laborSituations.length) return null;
+        return MaterialPageRoute<void>(
+          settings: settings,
+          builder: (context) => LaborSituationPage(situation: laborSituations[index]),
+        );
+      },
 
       routes: {
         '/': (context) =>

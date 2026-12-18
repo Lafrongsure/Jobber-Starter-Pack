@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:firstpay/features/dashboard/domain/feature_catalog.dart';
+import 'package:firstpay/features/labor/domain/labor_law_data.dart';
 import 'package:firstpay/features/profile/domain/user_profile.dart';
 
 void main() {
@@ -41,8 +42,11 @@ void main() {
     expect(find('ไล่ออกจากงาน').take(2), containsAll(['/labor', '/tools/unemployment']));
     expect(find('ไล่อออกจากงาน'), contains('/labor'));
     // ถามเป็นประโยค: เจอทั้งหน้าที่ตอบคำถามตรง ๆ และหน้าที่เกี่ยวกับเรื่องเดียวกัน
+    final ssoSituation = laborSituationRoute(
+      laborSituations.indexWhere((s) => s.title.startsWith('ไม่มีประกันสังคม')),
+    );
     final sso = find('ทำไมไม่มีประกันสังคม');
-    expect(sso.first, '/labor');
+    expect(sso.first, ssoSituation);
     expect(sso, containsAll(['/social-security', '/sso-benefits', '/tools/unemployment']));
     expect(sso.length, lessThanOrEqualTo(6));
     // งานราชการ
@@ -50,7 +54,7 @@ void main() {
     expect(find('ข้าราชการได้สวัสดิการอะไร'), contains('/government-jobs'));
     // พิมพ์สั้นแบบภาษาพูด ("ประกัน" แทน "ประกันสังคม")
     final shortSso = find('ทำไมไม่มีประกันให้');
-    expect(shortSso.first, '/labor');
+    expect(shortSso.first, ssoSituation);
     expect(shortSso, contains('/social-security'));
     // คำอังกฤษสั้น ๆ ต้องเจอเป็นคำเต็ม
     expect(find('OT').first, '/tools/ot');
@@ -81,5 +85,14 @@ void main() {
     expect(workingInFeb.length, lessThanOrEqualTo(4));
 
     expect(recommendedFor(null, DateTime(2026, 8, 1)), isNotEmpty);
+  });
+
+  test('ค้นเรื่องในหน้ากฎหมายแรงงาน แล้วเปิดตรงเรื่องนั้นได้เลย', () {
+    final results = searchFeatures('ไม่มีประกัน');
+    expect(results.first.title, startsWith('ไม่มีประกันสังคม'));
+    expect(results.first.route, startsWith('/labor/situation/'));
+    // ทุกเรื่องมีลิงก์ไม่ซ้ำกัน
+    final routes = laborSituationLinks.map((l) => l.route).toSet();
+    expect(routes.length, laborSituations.length);
   });
 }

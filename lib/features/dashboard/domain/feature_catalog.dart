@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../labor/domain/labor_law_data.dart';
 import '../../profile/domain/user_profile.dart';
 
 /// 1 เครื่องมือในแอป
@@ -193,12 +194,48 @@ const Map<String, List<String>> _keywords = {
   '/social-security': ['ประกันสังคม', 'ประกัน', 'สปส', 'sso', 'เงินสมทบ', 'มาตรา 33', 'มาตรา 39', 'มาตรา 40', 'ม.39', 'ม.40'],
   '/sso-benefits': ['ทำฟัน', 'ขูดหินปูน', 'หาหมอ', 'โรงพยาบาล', 'ตรวจสุขภาพ', 'สิทธิประกันสังคม'],
   '/tools/unemployment': ['ว่างงาน', 'ตกงาน', 'โดนไล่ออก', 'ไล่ออก', 'ไล่ออกจากงาน', 'เลิกจ้าง', 'ถูกเลิกจ้าง', 'เงินชดเชยว่างงาน'],
-  '/labor': ['กฎหมาย', 'สิทธิลูกจ้าง', 'นายจ้าง', 'ค่าชดเชย', 'เลิกจ้าง', 'ถูกเลิกจ้าง', 'ไล่ออก', 'ไล่ออกจากงาน', 'โดนไล่ออก', 'บังคับลาออก', 'ไม่จ่ายเงินเดือน', 'ร้องเรียน', 'ไม่มีประกันสังคม', 'ไม่ส่งประกันสังคม', 'ไม่มีประกัน', 'ไม่ส่งประกัน', 'ไม่ทำประกัน', 'ไม่ทำประกันสังคม', 'ไม่ขึ้นทะเบียนประกันสังคม'],
+  '/labor': ['กฎหมาย', 'สิทธิลูกจ้าง', 'นายจ้าง', 'ค่าชดเชย', 'เลิกจ้าง', 'ถูกเลิกจ้าง', 'ไล่ออก', 'ไล่ออกจากงาน', 'โดนไล่ออก', 'บังคับลาออก', 'ไม่จ่ายเงินเดือน', 'ร้องเรียน'],
   '/tools/ot': ['ot', 'โอที', 'ล่วงเวลา', 'ทำงานวันหยุด', 'overtime'],
   '/resigning': ['ลาออก', 'ย้ายงาน', 'เปลี่ยนงาน', 'ออกจากงาน', 'resign', 'ใบลาออก'],
   '/government-jobs': ['ราชการ', 'ข้าราชการ', 'รับราชการ', 'สอบ ก.พ.', 'สอบกพ', 'ภาค ก', 'พนักงานราชการ', 'ลูกจ้างชั่วคราว', 'กบข', 'บำนาญ', 'สวัสดิการข้าราชการ', 'เบิกกรมบัญชีกลาง', 'รัฐวิสาหกิจ', 'government', 'civil service'],
   '/links': ['ลิงก์', 'เว็บ', 'แอป', 'หางาน', 'เว็บหางาน'],
 };
+
+/// ลิงก์ตรงไปเรื่องเดียวในหน้ากฎหมายแรงงาน เช่น /labor/situation/3
+String laborSituationRoute(int index) => '/labor/situation/$index';
+
+/// ปัญหาแต่ละเรื่องในหน้ากฎหมายแรงงาน ค้นเจอแล้วเปิดตรงเรื่องนั้นได้เลย ไม่ต้องไล่หาในหน้ารวม
+final List<FeatureLink> laborSituationLinks = [
+  for (var i = 0; i < laborSituations.length; i++)
+    FeatureLink(
+      laborSituations[i].emoji,
+      laborSituations[i].title,
+      laborSituations[i].subtitle,
+      laborSituationRoute(i),
+      titleEn: laborSituations[i].title,
+      subtitleEn: laborSituations[i].subtitle,
+    ),
+];
+
+/// คำค้นเพิ่มของแต่ละเรื่องในหน้ากฎหมายแรงงาน (อ้างด้วยชื่อเรื่อง เพราะลำดับอาจเปลี่ยน)
+const Map<String, List<String>> _situationKeywords = {
+  'ไม่มีประกันสังคม / บริษัทไม่ส่งให้': ['ไม่มีประกันสังคม', 'ไม่ส่งประกันสังคม', 'ไม่มีประกัน', 'ไม่ส่งประกัน', 'ไม่ทำประกัน', 'ไม่ทำประกันสังคม', 'ไม่ขึ้นทะเบียนประกันสังคม'],
+};
+
+List<String>? _kw(FeatureLink item) =>
+    _keywords[item.route] ?? _situationKeywords[item.title];
+
+/// ทุกอย่างที่ค้นได้: เครื่องมือในหมวดต่าง ๆ + เรื่องในหน้ากฎหมายแรงงาน
+Iterable<(FeatureLink, String, String)> get _searchable sync* {
+  for (final category in featureCategories) {
+    for (final item in category.items) {
+      yield (item, category.title, category.titleEn);
+    }
+  }
+  for (final item in laborSituationLinks) {
+    yield (item, 'กฎหมายแรงงาน', 'Labour law');
+  }
+}
 
 /// ทำให้คำค้นเทียบกันได้หลวม ๆ: ตัวเล็ก ตัดช่องว่าง เครื่องหมาย
 /// และตัดวรรณยุกต์/การันต์ (คนมักพิมพ์ เรซูเม / เรซูเม่ / เรซูเม้ ปน ๆ กัน)
@@ -266,8 +303,8 @@ bool _has(String raw, String normalized, String word) {
 
 List<FeatureLink> _search(List<String> words, {required bool fuzzy}) {
   final scored = <(FeatureLink, int)>[];
-  for (final category in featureCategories) {
-    for (final item in category.items) {
+  for (final (item, categoryTitle, categoryTitleEn) in _searchable) {
+    {
       final titleRaw = '${item.title} ${item.titleEn}'.toLowerCase();
       final title = normalizeSearch(titleRaw);
       final allRaw = [
@@ -275,9 +312,9 @@ List<FeatureLink> _search(List<String> words, {required bool fuzzy}) {
         item.subtitle,
         item.titleEn,
         item.subtitleEn,
-        category.title,
-        category.titleEn,
-        ...?_keywords[item.route],
+        categoryTitle,
+        categoryTitleEn,
+        ...?_kw(item),
       ].join(' ').toLowerCase();
       final all = normalizeSearch(allRaw);
 
@@ -309,9 +346,9 @@ List<FeatureLink> _search(List<String> words, {required bool fuzzy}) {
 /// เรียง: เจอตรงคำค้น > คำนั้นอยู่ในชื่อเครื่องมือ > อยู่ในคำอธิบาย
 List<FeatureLink> _searchContained(String query) {
   final found = <String>{};
-  for (final category in featureCategories) {
-    for (final item in category.items) {
-      for (final term in [item.title, item.titleEn, ...?_keywords[item.route]]) {
+  for (final (item, _, _) in _searchable) {
+    {
+      for (final term in [item.title, item.titleEn, ...?_kw(item)]) {
         final t = normalizeSearch(term);
         if (t.length >= 3 && query.contains(t)) found.add(t);
       }
@@ -320,12 +357,12 @@ List<FeatureLink> _searchContained(String query) {
   if (found.isEmpty) return const [];
 
   final scored = <(FeatureLink, int)>[];
-  for (final category in featureCategories) {
-    for (final item in category.items) {
-      final terms = [item.title, item.titleEn, ...?_keywords[item.route]].map(normalizeSearch).toSet();
+  for (final (item, _, _) in _searchable) {
+    {
+      final terms = [item.title, item.titleEn, ...?_kw(item)].map(normalizeSearch).toSet();
       final title = normalizeSearch('${item.title} ${item.titleEn}');
       final all = normalizeSearch(
-        [item.title, item.subtitle, item.titleEn, item.subtitleEn, ...?_keywords[item.route]].join(' '),
+        [item.title, item.subtitle, item.titleEn, item.subtitleEn, ...?_kw(item)].join(' '),
       );
       var best = 0;
       for (final t in found) {
