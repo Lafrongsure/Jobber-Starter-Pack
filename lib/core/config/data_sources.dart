@@ -42,8 +42,26 @@ class DataSources {
   /// จากหน้า "พระราชบัญญัติ" ของเว็บสำนักงานประกันสังคม (sso.go.th > กฎหมาย ระเบียบ)
   static const socialSecurityAct = DataSource(
     'พ.ร.บ.ประกันสังคม และที่แก้ไขเพิ่มเติม',
-    'https://www.sso.go.th/wpr/download/download_by_pool_file/50828',
+    'https://www.sso.go.th/wpr/assets/upload/files_storage/sso_th/44f803b3b47fc4ff34da59410ae8680c.pdf',
     nameEn: 'Social Security Act (Social Security Office)',
+  );
+
+  static const ocscJobs = DataSource(
+    'สำนักงาน ก.พ. (สมัครสอบ)',
+    'https://job3.ocsc.go.th',
+    nameEn: 'OCSC (civil service exams)',
+  );
+
+  static const comptrollerGeneral = DataSource(
+    'กรมบัญชีกลาง',
+    'https://www.cgd.go.th',
+    nameEn: "Comptroller General's Department",
+  );
+
+  static const gpf = DataSource(
+    'กบข.',
+    'https://www.gpf.or.th',
+    nameEn: 'Government Pension Fund (GPF)',
   );
 
   static const consumerProtection = DataSource(

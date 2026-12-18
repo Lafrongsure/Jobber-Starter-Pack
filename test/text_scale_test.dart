@@ -42,6 +42,7 @@ const _pages = [
   '/resigning',
   '/scams',
   '/email-etiquette',
+  '/government-jobs',
   '/install',
   '/share',
   '/backup',

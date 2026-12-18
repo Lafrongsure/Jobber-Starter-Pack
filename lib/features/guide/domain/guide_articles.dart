@@ -625,6 +625,99 @@ const rentingGuide = GuideArticle(
   ],
 );
 
+/// ทำงานราชการ: ประเภทการจ้าง สวัสดิการ และวิธีเข้ารับราชการ
+const governmentJobsGuide = GuideArticle(
+  id: 'government_jobs',
+  title: 'ทำงานราชการ',
+  titleEn: 'Working for the government',
+  heading: 'ทำงานรัฐ ได้อะไรบ้าง ต่างจากเอกชนยังไง',
+  headingEn: 'Government jobs: what you get and how they differ',
+  sourceLabel: 'พ.ร.บ.ประกันสังคม มาตรา 4, ระเบียบสำนักนายกฯ ว่าด้วยพนักงานราชการ พ.ศ. 2547, พ.ร.ฎ.เงินสวัสดิการเกี่ยวกับการรักษาพยาบาล พ.ศ. 2553, ประกาศสำนักงาน ก.พ.',
+  sourceLabelEn: 'Social Security Act s.4, PM Office Regulation on Government Employees 2004, Royal Decree on Medical Benefits 2010, OCSC announcements',
+  sources: [
+    DataSources.ocscJobs,
+    DataSources.comptrollerGeneral,
+    DataSources.gpf,
+    DataSources.socialSecurityAct,
+  ],
+  sections: [
+    GuideSection(
+      title: 'ทำงานรัฐมีหลายแบบ สวัสดิการไม่เหมือนกัน',
+      titleEn: 'There are several kinds of government job',
+      intro: 'ก่อนรับงาน ดูให้ชัดว่าตำแหน่งเป็นแบบไหน เพราะกำหนดว่าได้สวัสดิการข้าราชการหรือประกันสังคม',
+      introEn: 'Before you accept, check which type the position is. It decides whether you get civil-servant benefits or social security.',
+      points: [
+        'ข้าราชการ: บรรจุเป็นข้าราชการ ใช้สวัสดิการข้าราชการ ไม่อยู่ในประกันสังคม (พ.ร.บ.ประกันสังคม มาตรา 4 (1))',
+        'พนักงานราชการ: ทำสัญญาจ้างกับส่วนราชการเป็นช่วง ๆ แล้วต่อสัญญา ตามระเบียบสำนักนายกฯ ว่าด้วยพนักงานราชการ พ.ศ. 2547 ไม่อยู่ในข้อยกเว้นของมาตรา 4 จึงต้องอยู่ในประกันสังคม',
+        'ลูกจ้างชั่วคราวของราชการ: ถ้าจ้างรายเดือนต้องอยู่ในประกันสังคม ถ้าจ้างรายวันหรือรายชั่วโมงไม่อยู่ (มาตรา 4 (1))',
+        'รัฐวิสาหกิจและพนักงานมหาวิทยาลัย: แต่ละแห่งมีระเบียบสวัสดิการของตัวเอง ถามฝ่ายบุคคลก่อนเซ็นสัญญา',
+      ],
+      pointsEn: [
+        'Civil servant (kharatchakan): a permanent appointment with civil-servant benefits, outside social security (Social Security Act s.4(1)).',
+        'Government employee (phanakngan ratchakan): hired on fixed-term contracts that are renewed, under the 2004 PM Office regulation. Not exempted by s.4, so covered by social security.',
+        'Temporary staff: monthly-paid staff must be in social security; daily or hourly staff are not (s.4(1)).',
+        'State enterprises and university staff: each has its own benefit rules. Ask HR before signing.',
+      ],
+    ),
+    GuideSection(
+      title: 'สวัสดิการรักษาพยาบาลข้าราชการ',
+      titleEn: 'Civil-servant medical benefits',
+      points: [
+        'ข้าราชการเบิกค่ารักษาพยาบาลได้ตาม พ.ร.ฎ.เงินสวัสดิการเกี่ยวกับการรักษาพยาบาล ดูแลโดยกรมบัญชีกลาง',
+        'ใช้สิทธิได้ทั้งตัวเองและครอบครัว: บิดามารดา คู่สมรสที่จดทะเบียนสมรส และบุตรชอบด้วยกฎหมายไม่เกิน 3 คนที่ยังไม่บรรลุนิติภาวะ (ไม่รวมบุตรบุญธรรม)',
+        'ต่างจากประกันสังคมที่คุ้มครองเฉพาะตัวผู้ประกันตน นี่คือเหตุผลที่หลายคนอยากรับราชการเพื่อดูแลพ่อแม่',
+        'พนักงานราชการและลูกจ้างที่อยู่ในประกันสังคม ใช้สิทธิประกันสังคมแทน ไม่ได้สิทธิเบิกแบบข้าราชการ',
+      ],
+      pointsEn: [
+        "Civil servants claim medical costs under the Royal Decree on Medical Benefits, administered by the Comptroller General's Department.",
+        'It covers you and your family: parents, your legally married spouse, and up to 3 legitimate children who are still minors (adopted children excluded).',
+        'Social security only covers the insured person, which is a big reason many people want a civil-service post to look after their parents.',
+        'Government employees and staff in social security use social security instead, not civil-servant medical claims.',
+      ],
+    ),
+    GuideSection(
+      title: 'เงินหลังเกษียณ: บำนาญและ กบข.',
+      titleEn: 'Retirement: pension and GPF',
+      points: [
+        'ข้าราชการที่บรรจุใหม่เป็นสมาชิก กบข. (กองทุนบำเหน็จบำนาญข้าราชการ) ถูกหักเงินสะสม 3% ของเงินเดือนทุกเดือน',
+        'รัฐส่งเงินสมทบและเงินชดเชยเข้าบัญชี กบข. ให้ด้วย และออมเพิ่มเองได้ รวมแล้วไม่เกิน 30% ของเงินเดือน',
+        'เกษียณแล้วเลือกรับบำนาญรายเดือนได้ บำนาญต้องไม่เกิน 70% ของเงินเดือนเฉลี่ย 60 เดือนสุดท้าย',
+        'เช็กยอดเงินและเลือกแผนลงทุนได้ในแอป My GPF หรือเว็บ gpf.or.th',
+      ],
+      pointsEn: [
+        'Newly appointed civil servants join the GPF and contribute 3% of salary every month.',
+        'The government also pays contributions and compensation into your GPF account, and you can save extra, up to 30% of salary in total.',
+        'At retirement you can take a monthly pension, capped at 70% of your average salary over the last 60 months.',
+        'Check your balance and pick an investment plan in the My GPF app or at gpf.or.th.',
+      ],
+    ),
+    GuideSection(
+      title: 'อยากรับราชการ เริ่มยังไง',
+      titleEn: 'How to get in',
+      points: [
+        'สอบภาค ก. (ความรู้ความสามารถทั่วไป) ของสำนักงาน ก.พ. ก่อน สมัครที่ job3.ocsc.go.th มีทั้งแบบกระดาษและแบบ e-Exam',
+        'คนที่จะเรียนจบในปีการศึกษานั้นสมัครได้ เปิดรับสมัครปีละรอบ มักช่วงต้นปี เช็กวันจริงในประกาศสำนักงาน ก.พ. ทุกปี',
+        'ผ่านภาค ก. แล้ว ไปสมัครสอบภาค ข. (ความรู้เฉพาะตำแหน่ง) และภาค ค. (สัมภาษณ์) ตามประกาศของหน่วยงานที่อยากเข้า',
+        'พนักงานราชการสมัครตามประกาศของแต่ละหน่วยงาน ส่วนใหญ่ไม่ต้องใช้ผลภาค ก. ดูคุณสมบัติในประกาศให้ละเอียด',
+        'ประกาศรับสมัครจริงอยู่บนเว็บ .go.th ของหน่วยงาน ระวังเพจที่เรียกเก็บเงิน "ฝากเข้าทำงาน"',
+      ],
+      pointsEn: [
+        'First pass the OCSC general exam (Part A). Apply at job3.ocsc.go.th, either on paper or as an e-Exam.',
+        'Final-year students can apply. Registration opens once a year, usually early in the year; check the OCSC announcement each year for exact dates.',
+        'With Part A passed, apply for Part B (job knowledge) and Part C (interview) in each agency\'s own announcement.',
+        'Government employee posts are advertised by each agency and usually do not require Part A. Read the requirements carefully.',
+        'Real job notices are on the agency\'s .go.th website. Beware of pages charging money to "get you in".',
+      ],
+    ),
+  ],
+  tip: 'ไม่แน่ใจว่าตำแหน่งที่ได้เป็นแบบไหน ดูในประกาศรับสมัครหรือสัญญาจ้าง จะเขียนว่า "ข้าราชการ" "พนักงานราชการ" หรือ "ลูกจ้างชั่วคราว" ชัดเจน',
+  tipEn: 'Not sure which type a post is? The job notice or contract will say "civil servant", "government employee" or "temporary employee".',
+  actions: [
+    GuideAction('/labor', 'ดูเรื่องไม่มีประกันสังคมในหน้ากฎหมายแรงงาน', 'No social security? See Labour law'),
+    GuideAction('/interview', 'ซ้อมคำถามสัมภาษณ์', 'Practise interview questions'),
+  ],
+);
+
 /// มารยาทอีเมลในที่ทำงาน (ความรู้ทั่วไป ไม่มีแหล่งข้อมูลทางการ จึงไม่อยู่ใน guideArticles)
 const emailEtiquetteGuide = GuideArticle(
   id: 'email_etiquette',
@@ -739,4 +832,5 @@ const guideArticles = [
   probationGuide,
   resigningGuide,
   scamGuide,
+  governmentJobsGuide,
 ];

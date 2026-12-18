@@ -26,7 +26,7 @@ void main() {
       for (final category in featureCategories)
         for (final item in category.items) item.route,
     ];
-    expect(routes, containsAll(['/tax-filing', '/sso-benefits', '/probation', '/resigning', '/scams']));
+    expect(routes, containsAll(['/tax-filing', '/sso-benefits', '/probation', '/resigning', '/scams', '/government-jobs']));
 
     final checklistRoutes = checklistItems.map((item) => item.route);
     expect(checklistRoutes, containsAll(['/tax-filing', '/sso-benefits', '/probation', '/scams']));

@@ -45,6 +45,9 @@ void main() {
     expect(sso.first, '/labor');
     expect(sso, containsAll(['/social-security', '/sso-benefits', '/tools/unemployment']));
     expect(sso.length, lessThanOrEqualTo(6));
+    // งานราชการ
+    expect(find('สอบ ก.พ.').first, '/government-jobs');
+    expect(find('ข้าราชการได้สวัสดิการอะไร'), contains('/government-jobs'));
     // พิมพ์สั้นแบบภาษาพูด ("ประกัน" แทน "ประกันสังคม")
     final shortSso = find('ทำไมไม่มีประกันให้');
     expect(shortSso.first, '/labor');
