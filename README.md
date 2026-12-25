@@ -8,7 +8,7 @@
 
 **Jobber Starter Pack** is a bilingual (Thai / English) Flutter web app for Thai new graduates. It works out take-home pay and income tax, explains social security and labor rights, builds a resume, and keeps a checklist of what to do after graduating.
 
-Most new graduates in Thailand start their first job without knowing how income tax is calculated, why social security is deducted, or what they are owed if they are laid off. This app puts those answers in one place. Everything is stored on the user's device; there is no backend.
+Most new graduates in Thailand start their first job without knowing how income tax is calculated, why social security is deducted, or what they are owed if they are laid off. This app puts those answers in one place. Everything is stored on the user's device; there is no backend. The web version counts page views with [GoatCounter](https://www.goatcounter.com), which uses no cookies and sends only the page name, never anything the user types.
 
 ## Screenshots
 

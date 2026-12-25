@@ -24,5 +24,5 @@ class AppInfo {
 
   /// GoatCounter สำหรับนับจำนวนคนเข้าแต่ละหน้า (ว่าง = ไม่นับ)
   /// ใส่แค่ Code ที่ตั้งตอนสมัคร เช่น 'jobber' (ดูสถิติที่ jobber.goatcounter.com)
-  static const String goatCounterCode = '';
+  static const String goatCounterCode = 'jobber-starter-pack';
 }
