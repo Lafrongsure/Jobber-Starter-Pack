@@ -34,6 +34,10 @@ void main() {
     // คำพ้องและตัวย่อ
     expect(find('cv'), contains('/resume'));
     expect(find('ตกงาน'), contains('/tools/unemployment'));
+    // ตกงาน: เงินทดแทนขึ้นก่อน แล้วพ่วงเรื่องหางานใหม่ไว้ท้าย
+    final jobless = find('ตกงาน');
+    expect(jobless.first, '/tools/unemployment');
+    expect(jobless, containsAll(['/resume', '/interview', '/links', '/government-jobs']));
     expect(find('สปส'), contains('/social-security'));
     expect(find('หาหมอ'), contains('/sso-benefits'));
     // พิมพ์เป็นประโยคติดกัน

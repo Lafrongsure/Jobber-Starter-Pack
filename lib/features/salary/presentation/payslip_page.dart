@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
@@ -52,9 +51,9 @@ class _PayslipPageState extends State<PayslipPage> {
 
     if (baseSalary <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณากรอกเงินเดือนก่อน',
+            context.tr('กรุณากรอกเงินเดือนก่อน', 'Enter your salary first.'),
           ),
         ),
       );
@@ -67,9 +66,9 @@ class _PayslipPageState extends State<PayslipPage> {
         taxAmount < 0 ||
         other < 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณาตรวจสอบจำนวนเงินอีกครั้ง',
+            context.tr('กรุณาตรวจสอบจำนวนเงินอีกครั้ง', 'Please check the amounts again.'),
           ),
         ),
       );
@@ -119,15 +118,14 @@ class _PayslipPageState extends State<PayslipPage> {
         title: Text(context.tr('อ่านสลิปเงินเดือน', 'Read your payslip')),
         centerTitle: true,
       ),
-      body: ThaiContentNotice(
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'อ่านสลิปเงินเดือน',
+            Text(
+              context.tr('อ่านสลิปเงินเดือน', 'Read your payslip'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -137,7 +135,7 @@ class _PayslipPageState extends State<PayslipPage> {
             const SizedBox(height: 8),
 
             Text(
-              'กรอกข้อมูลจากสลิปเพื่อดูรายรับ รายการหัก และเงินเดือนสุทธิ',
+              context.tr('กรอกข้อมูลจากสลิปเพื่อดูรายรับ รายการหัก และเงินเดือนสุทธิ', 'Enter the figures from your payslip to see earnings, deductions and net pay'),
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -145,8 +143,8 @@ class _PayslipPageState extends State<PayslipPage> {
 
             const SizedBox(height: 24),
 
-            const Text(
-              'รายรับ',
+            Text(
+              context.tr('รายรับ', 'Earnings'),
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -157,8 +155,8 @@ class _PayslipPageState extends State<PayslipPage> {
 
             _buildInput(
               controller: salaryController,
-              label: 'เงินเดือนพื้นฐาน',
-              hint: 'เช่น 25000',
+              label: context.tr('เงินเดือนพื้นฐาน', 'Base salary'),
+              hint: context.tr('เช่น 25000', 'e.g. 25000'),
               icon: Icons.payments,
             ),
 
@@ -166,8 +164,8 @@ class _PayslipPageState extends State<PayslipPage> {
 
             _buildInput(
               controller: overtimeController,
-              label: 'ค่าล่วงเวลา (OT)',
-              hint: 'เช่น 1500',
+              label: context.tr('ค่าล่วงเวลา (OT)', 'Overtime (OT)'),
+              hint: context.tr('เช่น 1500', 'e.g. 1500'),
               icon: Icons.access_time,
             ),
 
@@ -175,15 +173,15 @@ class _PayslipPageState extends State<PayslipPage> {
 
             _buildInput(
               controller: bonusController,
-              label: 'โบนัส / รายได้อื่น',
-              hint: 'เช่น 3000',
+              label: context.tr('โบนัส / รายได้อื่น', 'Bonus / other income'),
+              hint: context.tr('เช่น 3000', 'e.g. 3000'),
               icon: Icons.card_giftcard,
             ),
 
             const SizedBox(height: 28),
 
-            const Text(
-              'รายการหัก',
+            Text(
+              context.tr('รายการหัก', 'Deductions'),
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -194,8 +192,8 @@ class _PayslipPageState extends State<PayslipPage> {
 
             _buildInput(
               controller: socialSecurityController,
-              label: 'ประกันสังคม',
-              hint: 'เช่น 875',
+              label: context.tr('ประกันสังคม', 'Social security'),
+              hint: context.tr('เช่น 875', 'e.g. 875'),
               icon: Icons.health_and_safety,
             ),
 
@@ -203,8 +201,8 @@ class _PayslipPageState extends State<PayslipPage> {
 
             _buildInput(
               controller: taxController,
-              label: 'ภาษีหัก ณ ที่จ่าย',
-              hint: 'เช่น 500',
+              label: context.tr('ภาษีหัก ณ ที่จ่าย', 'Withholding tax'),
+              hint: context.tr('เช่น 500', 'e.g. 500'),
               icon: Icons.receipt_long,
             ),
 
@@ -212,8 +210,8 @@ class _PayslipPageState extends State<PayslipPage> {
 
             _buildInput(
               controller: otherDeductionController,
-              label: 'รายการหักอื่น ๆ',
-              hint: 'เช่น 200',
+              label: context.tr('รายการหักอื่น ๆ', 'Other deductions'),
+              hint: context.tr('เช่น 200', 'e.g. 200'),
               icon: Icons.remove_circle_outline,
             ),
 
@@ -241,7 +239,6 @@ class _PayslipPageState extends State<PayslipPage> {
           ],
         ),
       ),
-      ),
     );
   }
 
@@ -261,7 +258,7 @@ class _PayslipPageState extends State<PayslipPage> {
         labelText: label,
         hintText: hint,
         prefixIcon: Icon(icon),
-        suffixText: 'บาท',
+        suffixText: context.tr('บาท', 'baht'),
         border: const OutlineInputBorder(),
       ),
     );
@@ -272,8 +269,8 @@ class _PayslipPageState extends State<PayslipPage> {
       crossAxisAlignment:
           CrossAxisAlignment.start,
       children: [
-        const Text(
-          'สรุปจากสลิปเงินเดือน',
+        Text(
+          context.tr('สรุปจากสลิปเงินเดือน', 'Payslip summary'),
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -288,17 +285,17 @@ class _PayslipPageState extends State<PayslipPage> {
             child: Column(
               children: [
                 _buildRow(
-                  'เงินเดือนพื้นฐาน',
+                  context.tr('เงินเดือนพื้นฐาน', 'Base salary'),
                   salary,
                 ),
 
                 _buildRow(
-                  'ค่าล่วงเวลา (OT)',
+                  context.tr('ค่าล่วงเวลา (OT)', 'Overtime (OT)'),
                   overtime,
                 ),
 
                 _buildRow(
-                  'โบนัส / รายได้อื่น',
+                  context.tr('โบนัส / รายได้อื่น', 'Bonus / other income'),
                   bonus,
                 ),
 
@@ -307,7 +304,7 @@ class _PayslipPageState extends State<PayslipPage> {
                 ),
 
                 _buildRow(
-                  'รายรับรวม',
+                  context.tr('รายรับรวม', 'Total earnings'),
                   totalIncome,
                   isImportant: true,
                 ),
@@ -324,17 +321,17 @@ class _PayslipPageState extends State<PayslipPage> {
             child: Column(
               children: [
                 _buildRow(
-                  'ประกันสังคม',
+                  context.tr('ประกันสังคม', 'Social security'),
                   socialSecurity,
                 ),
 
                 _buildRow(
-                  'ภาษีหัก ณ ที่จ่าย',
+                  context.tr('ภาษีหัก ณ ที่จ่าย', 'Withholding tax'),
                   tax,
                 ),
 
                 _buildRow(
-                  'รายการหักอื่น ๆ',
+                  context.tr('รายการหักอื่น ๆ', 'Other deductions'),
                   otherDeduction,
                 ),
 
@@ -343,7 +340,7 @@ class _PayslipPageState extends State<PayslipPage> {
                 ),
 
                 _buildRow(
-                  'หักรวม',
+                  context.tr('หักรวม', 'Total deductions'),
                   totalDeduction,
                   isImportant: true,
                 ),
@@ -359,8 +356,8 @@ class _PayslipPageState extends State<PayslipPage> {
             padding: const EdgeInsets.all(20),
             child: Column(
               children: [
-                const Text(
-                  'เงินเดือนสุทธิ',
+                Text(
+                  context.tr('เงินเดือนสุทธิ', 'Net pay'),
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -380,7 +377,7 @@ class _PayslipPageState extends State<PayslipPage> {
                 const SizedBox(height: 8),
 
                 Text(
-                  'รายรับรวม ${formatNumber(totalIncome)} - รายการหัก ${formatNumber(totalDeduction)}',
+                  context.tr('รายรับรวม ${formatNumber(totalIncome)} - รายการหัก ${formatNumber(totalDeduction)}', 'Earnings ${formatNumber(totalIncome)} - deductions ${formatNumber(totalDeduction)}'),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -438,8 +435,8 @@ class _PayslipPageState extends State<PayslipPage> {
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'สลิปเงินเดือนควรดูอะไรบ้าง?',
+            Text(
+              context.tr('สลิปเงินเดือนควรดูอะไรบ้าง?', 'What to check on your payslip'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -451,25 +448,25 @@ class _PayslipPageState extends State<PayslipPage> {
             _TipItem(
               icon: Icons.add_circle_outline,
               text:
-                  'ตรวจสอบรายรับ เช่น เงินเดือน OT โบนัส และรายได้อื่น',
+                  context.tr('ตรวจสอบรายรับ เช่น เงินเดือน OT โบนัส และรายได้อื่น', 'Check earnings: salary, OT, bonus and other income'),
             ),
 
             _TipItem(
               icon: Icons.remove_circle_outline,
               text:
-                  'ตรวจสอบรายการหัก เช่น ประกันสังคม ภาษี และรายการหักอื่น',
+                  context.tr('ตรวจสอบรายการหัก เช่น ประกันสังคม ภาษี และรายการหักอื่น', 'Check deductions: social security, tax and anything else'),
             ),
 
             _TipItem(
               icon: Icons.account_balance_wallet,
               text:
-                  'ตรวจสอบว่าเงินเดือนสุทธิตรงกับจำนวนเงินที่ได้รับจริงหรือไม่',
+                  context.tr('ตรวจสอบว่าเงินเดือนสุทธิตรงกับจำนวนเงินที่ได้รับจริงหรือไม่', 'Check that net pay matches what actually reached your account'),
             ),
 
             _TipItem(
               icon: Icons.warning_amber,
               text:
-                  'หากพบรายการที่ไม่เข้าใจ ควรสอบถามฝ่าย HR หรือฝ่ายเงินเดือน',
+                  context.tr('หากพบรายการที่ไม่เข้าใจ ควรสอบถามฝ่าย HR หรือฝ่ายเงินเดือน', 'If you don\'t understand a line, ask HR or payroll'),
             ),
           ],
         ),

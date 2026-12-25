@@ -649,13 +649,13 @@ const governmentJobsGuide = GuideArticle(
       points: [
         'ข้าราชการ: บรรจุเป็นข้าราชการ ใช้สวัสดิการข้าราชการ ไม่อยู่ในประกันสังคม (พ.ร.บ.ประกันสังคม มาตรา 4 (1))',
         'พนักงานราชการ: ทำสัญญาจ้างกับส่วนราชการเป็นช่วง ๆ แล้วต่อสัญญา ตามระเบียบสำนักนายกฯ ว่าด้วยพนักงานราชการ พ.ศ. 2547 ไม่อยู่ในข้อยกเว้นของมาตรา 4 จึงต้องอยู่ในประกันสังคม',
-        'ลูกจ้างชั่วคราวของราชการ: ถ้าจ้างรายเดือนต้องอยู่ในประกันสังคม ถ้าจ้างรายวันหรือรายชั่วโมงไม่อยู่ (มาตรา 4 (1))',
+        'ลูกจ้างชั่วคราวของราชการ: ต้องอยู่ในประกันสังคม เพราะมาตรา 4 (1) ที่แก้ไขเมื่อปี 2558 ยกเว้นไว้แค่ข้าราชการกับลูกจ้างประจำ',
         'รัฐวิสาหกิจและพนักงานมหาวิทยาลัย: แต่ละแห่งมีระเบียบสวัสดิการของตัวเอง ถามฝ่ายบุคคลก่อนเซ็นสัญญา',
       ],
       pointsEn: [
         'Civil servant (kharatchakan): a permanent appointment with civil-servant benefits, outside social security (Social Security Act s.4(1)).',
         'Government employee (phanakngan ratchakan): hired on fixed-term contracts that are renewed, under the 2004 PM Office regulation. Not exempted by s.4, so covered by social security.',
-        'Temporary staff: monthly-paid staff must be in social security; daily or hourly staff are not (s.4(1)).',
+        'Temporary staff: covered by social security, because s.4(1) as amended in 2015 exempts only civil servants and permanent employees.',
         'State enterprises and university staff: each has its own benefit rules. Ask HR before signing.',
       ],
     ),

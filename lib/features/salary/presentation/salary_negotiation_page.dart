@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
@@ -39,9 +38,9 @@ class _SalaryNegotiationPageState
 
     if (current <= 0 || expected <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณากรอกเงินเดือนให้ครบก่อน',
+            context.tr('กรุณากรอกเงินเดือนให้ครบก่อน', 'Fill in both salaries first.'),
           ),
         ),
       );
@@ -50,9 +49,9 @@ class _SalaryNegotiationPageState
 
     if (expected < current) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'เงินเดือนที่ต้องการควรมากกว่าเงินเดือนปัจจุบัน',
+            context.tr('เงินเดือนที่ต้องการควรมากกว่าเงินเดือนปัจจุบัน', 'Your target salary should be higher than your current one.'),
           ),
         ),
       );
@@ -71,19 +70,18 @@ class _SalaryNegotiationPageState
 
   String getRecommendation() {
     if (increasePercent < 5) {
-      return 'การเพิ่มเงินเดือนอยู่ในระดับค่อนข้างน้อย';
+      return context.tr('การเพิ่มเงินเดือนอยู่ในระดับค่อนข้างน้อย', 'That is a fairly small increase');
     }
 
     if (increasePercent <= 15) {
-      return '🟢 เป็นช่วงที่สามารถใช้เป็นเป้าหมายในการต่อรองได้';
+      return context.tr('🟢 เป็นช่วงที่สามารถใช้เป็นเป้าหมายในการต่อรองได้', '🟢 A reasonable target for a negotiation');
     }
 
     if (increasePercent <= 25) {
-      return '🟡 เป็นเป้าหมายที่ค่อนข้างท้าทาย ควรมีเหตุผลสนับสนุน';
+      return context.tr('🟡 เป็นเป้าหมายที่ค่อนข้างท้าทาย ควรมีเหตุผลสนับสนุน', '🟡 An ambitious target. Have reasons to back it up');
     }
 
-    return '🔴 เงินเดือนที่ต้องการเพิ่มขึ้นค่อนข้างมาก '
-        'ควรเตรียมผลงานและเหตุผลให้ชัดเจน';
+    return context.tr('🔴 เงินเดือนที่ต้องการเพิ่มขึ้นค่อนข้างมาก ควรเตรียมผลงานและเหตุผลให้ชัดเจน', '🔴 That is a big jump. Prepare clear evidence of your work and your reasons');
   }
 
   @override
@@ -101,15 +99,14 @@ class _SalaryNegotiationPageState
         title: Text(context.tr('ต่อรองเงินเดือน', 'Salary negotiation')),
         centerTitle: true,
       ),
-      body: ThaiContentNotice(
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'ต่อรองเงินเดือน',
+            Text(
+              context.tr('ต่อรองเงินเดือน', 'Salary negotiation'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -119,7 +116,7 @@ class _SalaryNegotiationPageState
             const SizedBox(height: 8),
 
             Text(
-              'ประเมินเป้าหมายเงินเดือนและเตรียมตัวก่อนต่อรอง',
+              context.tr('ประเมินเป้าหมายเงินเดือนและเตรียมตัวก่อนต่อรอง', 'Check your salary target and prepare before you negotiate'),
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -131,9 +128,9 @@ class _SalaryNegotiationPageState
               controller:
                   currentSalaryController,
               label:
-                  'เงินเดือนปัจจุบัน / เงินเดือนที่ได้รับข้อเสนอ',
+                  context.tr('เงินเดือนปัจจุบัน / เงินเดือนที่ได้รับข้อเสนอ', 'Current salary / offered salary'),
               hint:
-                  'เช่น 25000',
+                  context.tr('เช่น 25000', 'e.g. 25000'),
               icon:
                   Icons.payments,
             ),
@@ -144,9 +141,9 @@ class _SalaryNegotiationPageState
               controller:
                   expectedSalaryController,
               label:
-                  'เงินเดือนที่ต้องการ',
+                  context.tr('เงินเดือนที่ต้องการ', 'Target salary'),
               hint:
-                  'เช่น 28000',
+                  context.tr('เช่น 28000', 'e.g. 28000'),
               icon:
                   Icons.trending_up,
             ),
@@ -175,7 +172,6 @@ class _SalaryNegotiationPageState
           ],
         ),
       ),
-      ),
     );
   }
 
@@ -195,7 +191,7 @@ class _SalaryNegotiationPageState
         labelText: label,
         hintText: hint,
         prefixIcon: Icon(icon),
-        suffixText: 'บาท',
+        suffixText: context.tr('บาท', 'baht'),
         border: const OutlineInputBorder(),
       ),
     );
@@ -206,8 +202,8 @@ class _SalaryNegotiationPageState
       crossAxisAlignment:
           CrossAxisAlignment.start,
       children: [
-        const Text(
-          'ผลการประเมิน',
+        Text(
+          context.tr('ผลการประเมิน', 'Result'),
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -222,12 +218,12 @@ class _SalaryNegotiationPageState
             child: Column(
               children: [
                 _buildRow(
-                  'เงินเดือนปัจจุบัน',
+                  context.tr('เงินเดือนปัจจุบัน', 'Current salary'),
                   currentSalary,
                 ),
 
                 _buildRow(
-                  'เงินเดือนที่ต้องการ',
+                  context.tr('เงินเดือนที่ต้องการ', 'Target salary'),
                   expectedSalary,
                 ),
 
@@ -239,12 +235,14 @@ class _SalaryNegotiationPageState
                   mainAxisAlignment:
                       MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'เพิ่มขึ้น',
+                    Expanded(
+                      child: Text(
+                      context.tr('เพิ่มขึ้น', 'Increase'),
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                       ),
+                    ),
                     ),
                     Text(
                       '${increasePercent.toStringAsFixed(1)}%',
@@ -287,8 +285,8 @@ class _SalaryNegotiationPageState
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'เทคนิคต่อรองเงินเดือน',
+            Text(
+              context.tr('เทคนิคต่อรองเงินเดือน', 'Negotiation tips'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -300,31 +298,31 @@ class _SalaryNegotiationPageState
             _TipItem(
               icon: Icons.analytics,
               text:
-                  'ศึกษาช่วงเงินเดือนของตำแหน่งงานและประสบการณ์ที่เกี่ยวข้อง',
+                  context.tr('ศึกษาช่วงเงินเดือนของตำแหน่งงานและประสบการณ์ที่เกี่ยวข้อง', 'Research the salary range for the role at your level of experience'),
             ),
 
             _TipItem(
               icon: Icons.star,
               text:
-                  'อธิบายทักษะ ผลงาน หรือความสามารถที่ช่วยสร้างคุณค่าให้บริษัท',
+                  context.tr('อธิบายทักษะ ผลงาน หรือความสามารถที่ช่วยสร้างคุณค่าให้บริษัท', 'Explain the skills, results or strengths you bring to the company'),
             ),
 
             _TipItem(
               icon: Icons.chat,
               text:
-                  'พูดเป็นช่วงเงินเดือนแทนการยึดติดกับตัวเลขเดียว',
+                  context.tr('พูดเป็นช่วงเงินเดือนแทนการยึดติดกับตัวเลขเดียว', 'Talk in a salary range rather than fixing on one number'),
             ),
 
             _TipItem(
               icon: Icons.handshake,
               text:
-                  'ต่อรองอย่างสุภาพและเปิดโอกาสให้พูดคุยเรื่องสวัสดิการเพิ่มเติม',
+                  context.tr('ต่อรองอย่างสุภาพและเปิดโอกาสให้พูดคุยเรื่องสวัสดิการเพิ่มเติม', 'Negotiate politely and leave room to discuss benefits too'),
             ),
 
             _TipItem(
               icon: Icons.warning_amber,
               text:
-                  'อย่าเปรียบเทียบตัวเองกับเพื่อนร่วมงานโดยไม่มีข้อมูลสนับสนุน',
+                  context.tr('อย่าเปรียบเทียบตัวเองกับเพื่อนร่วมงานโดยไม่มีข้อมูลสนับสนุน', 'Don\'t compare yourself with coworkers without data to back it up'),
             ),
           ],
         ),

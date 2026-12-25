@@ -161,7 +161,7 @@ const List<FeatureCategory> featureCategories = [
           titleEn: 'OT calculator', subtitleEn: 'Overtime and holiday pay'),
       FeatureLink('🚪', 'ลาออกและเปลี่ยนงาน', 'แจ้งล่วงหน้า PVD ประกันสังคม', '/resigning',
           titleEn: 'Resigning', subtitleEn: 'Notice, provident fund, social security'),
-      FeatureLink('🔗', 'ลิงก์และแอปทางการ', 'ยื่นภาษี ประกันสังคม ว่างงาน หางาน', '/links',
+      FeatureLink('🔗', 'ลิงก์และแอปทางการ', 'ยื่นภาษี ประกันสังคม ว่างงาน เว็บหางาน', '/links',
           titleEn: 'Official links', subtitleEn: 'e-Filing, social security, job boards'),
     ],
   ),
@@ -279,16 +279,33 @@ List<FeatureLink> searchFeatures(String query) {
   if (words.isEmpty) return const [];
 
   final exact = _search(words, fuzzy: false);
-  if (exact.isNotEmpty) return exact;
+  if (exact.isNotEmpty) return _withRelated(exact);
 
   // ไม่เจอตรงตัว: เอาที่ใกล้เคียง (พิมพ์ผิดนิดหน่อย) ขึ้นก่อน ตามด้วยที่มีคำอยู่ในประโยค
   final fuzzy = _search(words, fuzzy: true);
   final contained = _searchContained(normalizeSearch(query));
-  return [
+  return _withRelated([
     ...fuzzy,
     for (final item in contained)
       if (!fuzzy.contains(item)) item,
-  ];
+  ]);
+}
+
+/// เรื่องที่คนค้นมักต้องทำต่อ พ่วงไว้ท้ายผลค้นหา
+/// เช่น ตกงาน: นอกจากเงินทดแทนว่างงาน ก็ต้องหางานใหม่ด้วย
+const Map<String, List<String>> _related = {
+  '/tools/unemployment': ['/resume', '/interview', '/links', '/government-jobs'],
+};
+
+/// ดูจากผลอันดับแรก (เรื่องที่ตรงที่สุด) แล้วพ่วงเรื่องที่ต้องทำต่อไว้ท้าย ไม่ซ้ำของเดิม
+List<FeatureLink> _withRelated(List<FeatureLink> results) {
+  if (results.isEmpty) return results;
+  final out = [...results];
+  for (final route in _related[results.first.route] ?? const <String>[]) {
+    final item = featureByRoute(route);
+    if (item != null && !out.contains(item)) out.add(item);
+  }
+  return out;
 }
 
 final _shortLatin = RegExp(r'^[a-z0-9]{1,3}$');

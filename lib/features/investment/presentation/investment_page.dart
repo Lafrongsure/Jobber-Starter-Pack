@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
@@ -19,14 +18,21 @@ class _InvestmentPageState extends State<InvestmentPage> {
 
   String riskLevel = 'ปานกลาง';
 
+  /// ค่า riskLevel เก็บเป็นภาษาไทย (ใช้เป็นค่าใน dropdown) แปลงไว้แสดงในโหมดอังกฤษ
+  String get _riskLevelEn => switch (riskLevel) {
+        'ต่ำ' => 'Low',
+        'สูง' => 'High',
+        _ => 'Medium',
+      };
+
   void calculate() {
     final value =
         double.tryParse(investmentController.text) ?? 0;
 
     if (value <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('กรุณากรอกเงินที่ต้องการลงทุนก่อน'),
+        SnackBar(
+          content: Text(context.tr('กรุณากรอกเงินที่ต้องการลงทุนก่อน', 'Enter how much you want to invest first.')),
         ),
       );
       return;
@@ -74,14 +80,13 @@ class _InvestmentPageState extends State<InvestmentPage> {
         title: Text(context.tr('เริ่มต้นลงทุน', 'Start investing')),
         centerTitle: true,
       ),
-      body: ThaiContentNotice(
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'เริ่มต้นลงทุน',
+            Text(
+              context.tr('เริ่มต้นลงทุน', 'Start investing'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -91,7 +96,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
             const SizedBox(height: 8),
 
             Text(
-              'วางแผนเงินลงทุนสำหรับอนาคต',
+              context.tr('วางแผนเงินลงทุนสำหรับอนาคต', 'Plan your monthly investing for the future'),
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -105,21 +110,21 @@ class _InvestmentPageState extends State<InvestmentPage> {
                   const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              decoration: const InputDecoration(
-                labelText: 'เงินที่ต้องการลงทุนต่อเดือน',
-                hintText: 'เช่น 3000',
+              decoration: InputDecoration(
+                labelText: context.tr('เงินที่ต้องการลงทุนต่อเดือน', 'Amount to invest per month'),
+                hintText: context.tr('เช่น 3000', 'e.g. 3000'),
                 prefixIcon: Icon(
                   Icons.payments,
                 ),
-                suffixText: 'บาท',
+                suffixText: context.tr('บาท', 'baht'),
                 border: OutlineInputBorder(),
               ),
             ),
 
             const SizedBox(height: 20),
 
-            const Text(
-              'ระดับความเสี่ยงที่รับได้',
+            Text(
+              context.tr('ระดับความเสี่ยงที่รับได้', 'Risk you can accept'),
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
@@ -136,18 +141,18 @@ class _InvestmentPageState extends State<InvestmentPage> {
                 ),
                 border: OutlineInputBorder(),
               ),
-              items: const [
+              items: [
                 DropdownMenuItem(
                   value: 'ต่ำ',
-                  child: Text('ต่ำ'),
+                  child: Text(context.tr('ต่ำ', 'Low')),
                 ),
                 DropdownMenuItem(
                   value: 'ปานกลาง',
-                  child: Text('ปานกลาง'),
+                  child: Text(context.tr('ปานกลาง', 'Medium')),
                 ),
                 DropdownMenuItem(
                   value: 'สูง',
-                  child: Text('สูง'),
+                  child: Text(context.tr('สูง', 'High')),
                 ),
               ],
               onChanged: (value) {
@@ -183,7 +188,6 @@ class _InvestmentPageState extends State<InvestmentPage> {
           ],
         ),
       ),
-      ),
     );
   }
 
@@ -191,8 +195,8 @@ class _InvestmentPageState extends State<InvestmentPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'ตัวอย่างผลลัพธ์',
+        Text(
+          context.tr('ตัวอย่างผลลัพธ์', 'Example result'),
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -207,11 +211,11 @@ class _InvestmentPageState extends State<InvestmentPage> {
             child: Column(
               children: [
                 _buildRow(
-                  'ลงทุนต่อเดือน',
+                  context.tr('ลงทุนต่อเดือน', 'Invested per month'),
                   monthlyInvestment,
                 ),
                 _buildRow(
-                  'ลงทุนทั้งหมด 10 ปี',
+                  context.tr('ลงทุนทั้งหมด 10 ปี', 'Total invested over 10 years'),
                   monthlyInvestment * 120,
                 ),
 
@@ -220,7 +224,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
                 ),
 
                 _buildRow(
-                  'มูลค่าประมาณใน 10 ปี',
+                  context.tr('มูลค่าประมาณใน 10 ปี', 'Estimated value after 10 years'),
                   futureValue,
                   highlight: true,
                 ),
@@ -232,7 +236,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
         const SizedBox(height: 12),
 
         Text(
-          'ระดับความเสี่ยง: $riskLevel',
+          context.tr('ระดับความเสี่ยง: $riskLevel', 'Risk level: $_riskLevelEn'),
           style: const TextStyle(
             fontWeight: FontWeight.bold,
           ),
@@ -241,8 +245,7 @@ class _InvestmentPageState extends State<InvestmentPage> {
         const SizedBox(height: 8),
 
         Text(
-          'ตัวเลขนี้เป็นเพียงการประมาณโดยสมมติผลตอบแทนเฉลี่ย '
-          '5% ต่อปี ผลตอบแทนจริงอาจสูงหรือต่ำกว่านี้',
+          context.tr('ตัวเลขนี้เป็นเพียงการประมาณโดยสมมติผลตอบแทนเฉลี่ย 5% ต่อปี ผลตอบแทนจริงอาจสูงหรือต่ำกว่านี้', 'This is only an estimate, assuming an average return of 5% a year. Real returns can be higher or lower.'),
           style: TextStyle(
             fontSize: 13,
             color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -260,8 +263,8 @@ class _InvestmentPageState extends State<InvestmentPage> {
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'สิ่งที่มือใหม่ควรรู้',
+            Text(
+              context.tr('สิ่งที่มือใหม่ควรรู้', 'What beginners should know'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -272,27 +275,27 @@ class _InvestmentPageState extends State<InvestmentPage> {
 
             _TipItem(
               icon: Icons.emergency,
-              text: 'ควรมีเงินสำรองฉุกเฉินก่อนลงทุน',
+              text: context.tr('ควรมีเงินสำรองฉุกเฉินก่อนลงทุน', 'Build an emergency fund before you invest'),
             ),
 
             _TipItem(
               icon: Icons.calendar_month,
-              text: 'ลงทุนอย่างสม่ำเสมอและมีวินัย',
+              text: context.tr('ลงทุนอย่างสม่ำเสมอและมีวินัย', 'Invest regularly and stay disciplined'),
             ),
 
             _TipItem(
               icon: Icons.pie_chart,
-              text: 'กระจายการลงทุน ไม่ควรใส่เงินทั้งหมดไว้ที่เดียว',
+              text: context.tr('กระจายการลงทุน ไม่ควรใส่เงินทั้งหมดไว้ที่เดียว', 'Spread your money out. Don\'t put it all in one place'),
             ),
 
             _TipItem(
               icon: Icons.warning_amber,
-              text: 'การลงทุนมีความเสี่ยงและไม่มีผลตอบแทนที่การันตี',
+              text: context.tr('การลงทุนมีความเสี่ยงและไม่มีผลตอบแทนที่การันตี', 'Investing carries risk, and returns are never guaranteed'),
             ),
 
             _TipItem(
               icon: Icons.menu_book,
-              text: 'ศึกษาสินทรัพย์และความเสี่ยงก่อนลงทุนจริง',
+              text: context.tr('ศึกษาสินทรัพย์และความเสี่ยงก่อนลงทุนจริง', 'Learn about an asset and its risks before investing real money'),
             ),
           ],
         ),

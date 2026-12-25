@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../shared/widgets/thai_content_notice.dart';
 import '../../../core/i18n/app_language.dart';
 
 import '../../../shared/utils/format.dart';
@@ -33,9 +32,9 @@ class _DebtPageState extends State<DebtPage> {
 
     if (monthlyIncome <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณากรอกรายได้ต่อเดือนก่อน',
+            context.tr('กรุณากรอกรายได้ต่อเดือนก่อน', 'Enter your monthly income first.'),
           ),
         ),
       );
@@ -44,9 +43,9 @@ class _DebtPageState extends State<DebtPage> {
 
     if (debt < 0 || payment < 0) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'กรุณาตรวจสอบข้อมูลหนี้อีกครั้ง',
+            context.tr('กรุณาตรวจสอบข้อมูลหนี้อีกครั้ง', 'Please check your debt figures again.'),
           ),
         ),
       );
@@ -66,30 +65,26 @@ class _DebtPageState extends State<DebtPage> {
 
   String getStatus() {
     if (debtRatio <= 30) {
-      return '🟢 ภาระหนี้อยู่ในระดับที่ดี';
+      return context.tr('🟢 ภาระหนี้อยู่ในระดับที่ดี', '🟢 Your debt load is healthy');
     }
 
     if (debtRatio <= 50) {
-      return '🟡 ควรระวังภาระหนี้';
+      return context.tr('🟡 ควรระวังภาระหนี้', '🟡 Keep an eye on your debt load');
     }
 
-    return '🔴 ภาระหนี้ค่อนข้างสูง';
+    return context.tr('🔴 ภาระหนี้ค่อนข้างสูง', '🔴 Your debt load is quite high');
   }
 
   String getAdvice() {
     if (debtRatio <= 30) {
-      return 'คุณยังมีพื้นที่สำหรับการออมและการลงทุน '
-          'ควรรักษาระดับหนี้ให้อยู่ในระดับนี้ต่อไป';
+      return context.tr('คุณยังมีพื้นที่สำหรับการออมและการลงทุน ควรรักษาระดับหนี้ให้อยู่ในระดับนี้ต่อไป', 'You still have room to save and invest. Try to keep your debt at this level.');
     }
 
     if (debtRatio <= 50) {
-      return 'ควรระวังการสร้างหนี้เพิ่ม '
-          'และพยายามลดหนี้ที่มีดอกเบี้ยสูงก่อน';
+      return context.tr('ควรระวังการสร้างหนี้เพิ่ม และพยายามลดหนี้ที่มีดอกเบี้ยสูงก่อน', 'Be careful about taking on more debt, and pay down high-interest debt first.');
     }
 
-    return 'ควรหลีกเลี่ยงการสร้างหนี้เพิ่ม '
-        'และจัดลำดับความสำคัญในการชำระหนี้ '
-        'โดยเฉพาะหนี้ดอกเบี้ยสูง';
+    return context.tr('ควรหลีกเลี่ยงการสร้างหนี้เพิ่ม และจัดลำดับความสำคัญในการชำระหนี้ โดยเฉพาะหนี้ดอกเบี้ยสูง', 'Avoid taking on more debt, and prioritize your repayments, starting with high-interest debt.');
   }
 
   @override
@@ -108,15 +103,14 @@ class _DebtPageState extends State<DebtPage> {
         title: Text(context.tr('เครดิตและหนี้', 'Credit & debt')),
         centerTitle: true,
       ),
-      body: ThaiContentNotice(
-        child: SingleChildScrollView(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'จัดการเครดิตและหนี้',
+            Text(
+              context.tr('จัดการเครดิตและหนี้', 'Manage credit and debt'),
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
@@ -126,7 +120,7 @@ class _DebtPageState extends State<DebtPage> {
             const SizedBox(height: 8),
 
             Text(
-              'ดูว่าภาระหนี้ของคุณเหมาะสมกับรายได้หรือไม่',
+              context.tr('ดูว่าภาระหนี้ของคุณเหมาะสมกับรายได้หรือไม่', 'Check whether your debt payments fit your income'),
               style: TextStyle(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -136,8 +130,8 @@ class _DebtPageState extends State<DebtPage> {
 
             _buildInput(
               controller: incomeController,
-              label: 'รายได้ต่อเดือน',
-              hint: 'เช่น 30000',
+              label: context.tr('รายได้ต่อเดือน', 'Monthly income'),
+              hint: context.tr('เช่น 30000', 'e.g. 30000'),
               icon: Icons.payments,
             ),
 
@@ -145,8 +139,8 @@ class _DebtPageState extends State<DebtPage> {
 
             _buildInput(
               controller: debtController,
-              label: 'ยอดหนี้ทั้งหมด',
-              hint: 'เช่น 150000',
+              label: context.tr('ยอดหนี้ทั้งหมด', 'Total debt'),
+              hint: context.tr('เช่น 150000', 'e.g. 150000'),
               icon: Icons.account_balance,
             ),
 
@@ -154,8 +148,8 @@ class _DebtPageState extends State<DebtPage> {
 
             _buildInput(
               controller: paymentController,
-              label: 'ค่างวดหนี้ต่อเดือน',
-              hint: 'เช่น 5000',
+              label: context.tr('ค่างวดหนี้ต่อเดือน', 'Monthly debt payments'),
+              hint: context.tr('เช่น 5000', 'e.g. 5000'),
               icon: Icons.credit_card,
             ),
 
@@ -183,7 +177,6 @@ class _DebtPageState extends State<DebtPage> {
           ],
         ),
       ),
-      ),
     );
   }
 
@@ -203,7 +196,7 @@ class _DebtPageState extends State<DebtPage> {
         labelText: label,
         hintText: hint,
         prefixIcon: Icon(icon),
-        suffixText: 'บาท',
+        suffixText: context.tr('บาท', 'baht'),
         border: const OutlineInputBorder(),
       ),
     );
@@ -214,8 +207,8 @@ class _DebtPageState extends State<DebtPage> {
       crossAxisAlignment:
           CrossAxisAlignment.start,
       children: [
-        const Text(
-          'ผลการประเมิน',
+        Text(
+          context.tr('ผลการประเมิน', 'Result'),
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -230,15 +223,15 @@ class _DebtPageState extends State<DebtPage> {
             child: Column(
               children: [
                 _buildRow(
-                  'รายได้ต่อเดือน',
+                  context.tr('รายได้ต่อเดือน', 'Monthly income'),
                   income,
                 ),
                 _buildRow(
-                  'ยอดหนี้ทั้งหมด',
+                  context.tr('ยอดหนี้ทั้งหมด', 'Total debt'),
                   totalDebt,
                 ),
                 _buildRow(
-                  'ค่างวดต่อเดือน',
+                  context.tr('ค่างวดต่อเดือน', 'Monthly payments'),
                   monthlyPayment,
                 ),
 
@@ -250,12 +243,14 @@ class _DebtPageState extends State<DebtPage> {
                   mainAxisAlignment:
                       MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'ภาระหนี้ต่อรายได้',
+                    Expanded(
+                      child: Text(
+                      context.tr('ภาระหนี้ต่อรายได้', 'Debt-to-income ratio'),
                       style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                       ),
+                    ),
                     ),
                     Text(
                       '${debtRatio.toStringAsFixed(1)}%',
@@ -312,8 +307,8 @@ class _DebtPageState extends State<DebtPage> {
           crossAxisAlignment:
               CrossAxisAlignment.start,
           children: [
-            const Text(
-              'สิ่งที่ควรรู้เรื่องหนี้',
+            Text(
+              context.tr('สิ่งที่ควรรู้เรื่องหนี้', 'Things to know about debt'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -325,25 +320,25 @@ class _DebtPageState extends State<DebtPage> {
             _TipItem(
               icon: Icons.percent,
               text:
-                  'ควรดูอัตราดอกเบี้ยก่อนตัดสินใจสร้างหนี้',
+                  context.tr('ควรดูอัตราดอกเบี้ยก่อนตัดสินใจสร้างหนี้', 'Check the interest rate before you take on debt'),
             ),
 
             _TipItem(
               icon: Icons.priority_high,
               text:
-                  'หนี้ดอกเบี้ยสูงควรได้รับการจัดการก่อน',
+                  context.tr('หนี้ดอกเบี้ยสูงควรได้รับการจัดการก่อน', 'Deal with high-interest debt first'),
             ),
 
             _TipItem(
               icon: Icons.credit_score,
               text:
-                  'ชำระหนี้ตรงเวลาเพื่อรักษาประวัติเครดิต',
+                  context.tr('ชำระหนี้ตรงเวลาเพื่อรักษาประวัติเครดิต', 'Pay on time to protect your credit history'),
             ),
 
             _TipItem(
               icon: Icons.warning_amber,
               text:
-                  'ไม่ควรก่อหนี้ใหม่โดยไม่วางแผนการชำระ',
+                  context.tr('ไม่ควรก่อหนี้ใหม่โดยไม่วางแผนการชำระ', 'Don\'t take on new debt without a plan to repay it'),
             ),
           ],
         ),
