@@ -24,7 +24,7 @@ const List<EmailTemplate> emailTemplates = [
       subject: 'Sick Leave Request – [Date]',
       body: '''Dear [Manager's name],
 
-I'm not feeling well today and would like to request sick leave on [Date].
+I'm not feeling well and would like to request sick leave on [Date].
 
 I have asked [Colleague's name] to cover any urgent tasks while I'm away. If anything urgent comes up, I can be reached at [Phone number].
 
@@ -121,7 +121,7 @@ Best regards,
 
 ขออนุญาตติดตามเรื่อง [เรื่อง] ที่ได้ส่งอีเมลไปเมื่อวันที่ [วันที่ส่งครั้งก่อน]
 
-เนื่องจากต้องใช้ข้อมูลส่วนนี้ภายในวันที่ [วันที่ต้องการ] หากมีข้อสงสัยหรือต้องการข้อมูลเพิ่มเติม แจ้งได้เลยครับ/ค่ะ
+เนื่องจากต้องใช้ข้อมูลส่วนนี้ภายในวันที่ [วันที่ต้องการ] จึงขอรบกวนช่วยตอบกลับภายในวันดังกล่าวครับ/ค่ะ หากมีข้อสงสัยหรือต้องการข้อมูลเพิ่มเติม แจ้งได้เลยครับ/ค่ะ
 
 ขอบคุณครับ/ค่ะ
 [ชื่อของคุณ]''',
@@ -153,7 +153,7 @@ Thank you,
 
 ขออนุญาตแจ้งว่า [ชื่องาน] ที่กำหนดส่งวันที่ [กำหนดส่งเดิม] อาจไม่ทันตามกำหนด เนื่องจาก[สาเหตุ]
 
-ตอนนี้งานเสร็จไปแล้วประมาณ [ความคืบหน้า] จึงขอเลื่อนกำหนดส่งเป็นวันที่ [กำหนดส่งใหม่] ครับ/ค่ะ
+ขณะนี้งานคืบหน้าไปแล้วประมาณ [ความคืบหน้า] จึงขอเลื่อนกำหนดส่งเป็นวันที่ [กำหนดส่งใหม่] ครับ/ค่ะ
 
 ขออภัยในความล่าช้า หากต้องการให้ส่งบางส่วนก่อน แจ้งได้เลยครับ/ค่ะ
 
@@ -266,11 +266,11 @@ Best regards,
       subject: 'สมัครงานตำแหน่ง [ชื่อตำแหน่ง] – [ชื่อของคุณ]',
       body: '''เรียน ฝ่ายบุคคล [ชื่อบริษัท]
 
-ดิฉัน/ผม [ชื่อของคุณ] จบการศึกษาจาก[มหาวิทยาลัยและสาขา] มีความสนใจสมัครงานในตำแหน่ง [ชื่อตำแหน่ง] ที่ประกาศผ่าน [ช่องทางที่เห็นประกาศ]
+ดิฉัน/ผม [ชื่อของคุณ] จบการศึกษาจาก[ชื่อมหาวิทยาลัย] สาขา[ชื่อสาขา] มีความประสงค์จะสมัครงานในตำแหน่ง [ชื่อตำแหน่ง] ที่ประกาศผ่าน [ช่องทางที่เห็นประกาศ]
 
-ดิฉัน/ผมมีประสบการณ์ด้าน [ทักษะหรือประสบการณ์เด่น] ซึ่งเชื่อว่าจะเป็นประโยชน์กับตำแหน่งนี้ ได้แนบเรซูเม่และพอร์ตโฟลิโอมาพร้อมอีเมลนี้แล้ว
+ดิฉัน/ผมมีประสบการณ์ด้าน [ทักษะหรือประสบการณ์เด่น] ซึ่งเชื่อว่าจะเป็นประโยชน์ต่อตำแหน่งนี้ ได้แนบเรซูเม่และพอร์ตโฟลิโอมาพร้อมอีเมลนี้แล้ว
 
-หวังเป็นอย่างยิ่งว่าจะได้รับโอกาสเข้าสัมภาษณ์
+หวังเป็นอย่างยิ่งว่าจะได้รับโอกาสเข้ารับการสัมภาษณ์ จึงเรียนมาเพื่อโปรดพิจารณา
 
 ขอแสดงความนับถือ
 [ชื่อของคุณ]
@@ -280,7 +280,7 @@ Best regards,
       subject: 'Application for [Position] – [Your name]',
       body: '''Dear Hiring Manager,
 
-I am writing to apply for the [Position] role at [Company name], which I found on [Job board]. I recently graduated from [University and major].
+I am writing to apply for the [Position] role at [Company name], which I found on [Job board]. I recently graduated from [University] with a degree in [Major].
 
 I have experience in [Key skills or experience], which I believe would help me contribute to your team. Please find my resume and portfolio attached.
 
@@ -304,7 +304,7 @@ Best regards,
       subject: 'ขอบคุณสำหรับการสัมภาษณ์ตำแหน่ง [ชื่อตำแหน่ง]',
       body: '''เรียน คุณ[ชื่อผู้สัมภาษณ์]
 
-ขอบคุณที่สละเวลาสัมภาษณ์ดิฉัน/ผมในตำแหน่ง [ชื่อตำแหน่ง] เมื่อวันที่ [วันที่สัมภาษณ์]
+ขอขอบคุณที่สละเวลาให้ดิฉัน/ผมเข้าสัมภาษณ์ในตำแหน่ง [ชื่อตำแหน่ง] เมื่อวันที่ [วันที่สัมภาษณ์]
 
 ดิฉัน/ผมประทับใจเรื่อง [สิ่งที่ประทับใจจากการคุย] และยิ่งมั่นใจว่าอยากร่วมงานกับ [ชื่อบริษัท]
 
@@ -534,7 +534,7 @@ Best regards,
 
 หลังจากพิจารณาอย่างรอบคอบ ดิฉัน/ผมตัดสินใจรับข้อเสนอจากที่อื่นซึ่งตรงกับเป้าหมายในตอนนี้มากกว่า จึงขออนุญาตปฏิเสธข้อเสนอนี้ครับ/ค่ะ
 
-ประทับใจ [ชื่อบริษัท] และทีมงานมาก หวังว่าจะมีโอกาสได้ร่วมงานกันในอนาคตครับ/ค่ะ
+ดิฉัน/ผมประทับใจ [ชื่อบริษัท] และทีมงานเป็นอย่างมาก หวังว่าจะมีโอกาสได้ร่วมงานกันในอนาคตครับ/ค่ะ
 
 ขอแสดงความนับถือ
 [ชื่อของคุณ]''',
@@ -620,7 +620,7 @@ Best regards,
       subject: 'Work from home request – [Date]',
       body: '''Hi [Manager's name],
 
-Could I work from home on [Date]? [Reason].
+I'd like to work from home on [Date] because [Reason].
 
 I will be online during normal working hours and reachable on [Contact channel]. I will join all scheduled meetings online, and nothing due that day will be affected.
 
@@ -643,7 +643,7 @@ Thank you,
 
 ดิฉัน/ผมขอแจ้งว่า [ชื่องาน] ที่ส่งไปเมื่อ [วันที่ส่ง] มีข้อผิดพลาดในส่วน [สิ่งที่ผิด] ต้องขออภัยมา ณ ที่นี้ครับ/ค่ะ
 
-ตอนนี้ได้แก้ไขเรียบร้อยแล้ว แนบไฟล์ฉบับแก้ไขมาในอีเมลนี้ สิ่งที่เปลี่ยนคือ [สิ่งที่แก้]
+ขณะนี้ได้แก้ไขเรียบร้อยแล้ว และได้แนบไฟล์ฉบับแก้ไขมาพร้อมอีเมลนี้ สิ่งที่เปลี่ยนคือ [สิ่งที่แก้]
 
 ครั้งต่อไปดิฉัน/ผมจะ[วิธีป้องกัน] เพื่อไม่ให้เกิดซ้ำครับ/ค่ะ
 
@@ -658,7 +658,7 @@ I wanted to let you know that the [Task name] I sent on [Date sent] contained an
 
 I have corrected it and attached the updated version. The change is: [What was changed].
 
-To avoid this in future, I will [How you will prevent it].
+To avoid this in the future, I will [How you will prevent it].
 
 Best regards,
 [Your name]''',
