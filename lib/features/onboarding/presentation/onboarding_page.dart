@@ -266,10 +266,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
       emoji: '🚀',
       title: context.tr('ทำทีละขั้น ไม่ต้องรีบ', 'One step at a time'),
       subtitle: context.tr(
-        'บนสุดของหน้าหลักจะมีการ์ด "ขั้นต่อไปของคุณ" บอกว่าตอนนี้ควรทำอะไร '
-        'กดปุ่มในการ์ดแล้วไปทำได้เลย ทำเสร็จกด "ทำแล้ว" ขั้นต่อไปจะขึ้นมาเอง',
-        'The top of Home shows "Your next step". Tap its button to do it, '
-        'then tap "Done" and the next step appears.',
+        'บนสุดของหน้าหลักจะมีการ์ด "เช็กลิสต์หลังเรียนจบ" บอกว่าตอนนี้ควรทำอะไร '
+        'กดปุ่มในการ์ดแล้วไปทำได้เลย ทำเสร็จแตะวงกลมหน้าข้อนั้น ข้อต่อไปจะขึ้นมาเอง',
+        'The top of Home shows your "After-graduation checklist". Tap its button to do a step, '
+        'then tap the circle next to it and the next step appears.',
       ),
       children: [
         Text(

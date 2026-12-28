@@ -31,7 +31,7 @@ class _MainNavigationState
   }
 
   Future<void> _showOnboarding() async {
-    // จบหน้าแนะนำแล้วอยู่ที่หน้าหลัก ซึ่งมีการ์ด "ขั้นต่อไปของคุณ" อยู่บนสุด
+    // จบหน้าแนะนำแล้วอยู่ที่หน้าหลัก ซึ่งมีการ์ด "เช็กลิสต์หลังเรียนจบ" อยู่บนสุด
     await Navigator.of(context).push<bool>(
       MaterialPageRoute(
         fullscreenDialog: true,

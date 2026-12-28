@@ -161,7 +161,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Your next step'), findsOneWidget);
+    expect(find.text('After-graduation checklist'), findsOneWidget);
 
     // หมวดอยู่ใต้แถบแนะนำ เลื่อนลงไปหาก่อน
     await tester.scrollUntilVisible(

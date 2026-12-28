@@ -25,14 +25,15 @@ void main() {
       const MaterialApp(home: Scaffold(body: SingleChildScrollView(child: NextStepCard()))),
     );
 
-    expect(find.text('ขั้นต่อไปของคุณ'), findsOneWidget);
+    expect(find.text('เช็กลิสต์หลังเรียนจบ'), findsOneWidget);
     expect(find.text(items[0].title), findsOneWidget);
-    expect(find.text('0/${items.length}'), findsOneWidget);
+    expect(find.text('ทำไปแล้ว 0 จาก ${items.length} ข้อ'), findsOneWidget);
 
-    await tester.tap(find.text('ทำแล้ว'));
+    // แตะวงกลมหน้าข้อแรกเพื่อติ๊กว่าทำแล้ว
+    await tester.tap(find.byKey(ValueKey('tick-${items[0].id}')));
     await tester.pumpAndSettle();
     expect(AppStorage.completedTasks.value, contains(items[0].id));
-    expect(find.text('1/${items.length}'), findsOneWidget);
+    expect(find.text('ทำไปแล้ว 1 จาก ${items.length} ข้อ'), findsOneWidget);
     expect(find.text(items[1].title), findsOneWidget);
 
     // กด "ดูวิธีทำ" เปิดหน้ารายละเอียด แล้วกด "ทำเสร็จแล้ว" กลับมา
@@ -42,7 +43,7 @@ void main() {
     await tester.tap(find.text('ทำเสร็จแล้ว'));
     await tester.pumpAndSettle();
     expect(AppStorage.completedTasks.value, contains(items[1].id));
-    expect(find.text('2/${items.length}'), findsOneWidget);
+    expect(find.text('ทำไปแล้ว 2 จาก ${items.length} ข้อ'), findsOneWidget);
   });
 
   test('ทุกข้อในเช็กลิสต์มีวิธีทำทีละขั้น ทั้งไทยและอังกฤษ', () {
