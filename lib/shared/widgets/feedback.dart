@@ -258,7 +258,7 @@ class _FeedbackSheetState extends State<FeedbackSheet> {
   }
 }
 
-/// แถบ "แนะนำ" ติดขอบขวาของจอ เห็นได้ทุกหน้า (ซ่อนเองถ้ายังไม่มีฟอร์ม)
+/// แถบ "ติชม" ติดขอบขวาของจอ เห็นได้ทุกหน้า (ซ่อนเองถ้ายังไม่มีฟอร์ม)
 class FeedbackEdgeTab extends StatelessWidget {
   final GlobalKey<NavigatorState> navigatorKey;
 
@@ -290,9 +290,31 @@ class FeedbackEdgeTab extends StatelessWidget {
                   final navContext = navigatorKey.currentContext;
                   if (navContext != null) openFeedback(navContext);
                 },
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(6, 9, 4, 9),
-                  child: Icon(Icons.rate_review_outlined, size: 18, color: scheme.onPrimary),
+                // ไอคอนอย่างเดียวเพื่อนบางคนไม่รู้ว่าคืออะไร จึงใส่คำสั้น ๆ แนวตั้งไว้ใต้ไอคอน
+                // ไม่ใช้ Tooltip: แถบนี้อยู่นอก Navigator จึงไม่มี Overlay ให้ Tooltip แสดง (error ทุกหน้า)
+                child: ExcludeSemantics(
+                  child: Padding(
+                      padding: const EdgeInsets.fromLTRB(6, 9, 5, 10),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.rate_review_outlined, size: 18, color: scheme.onPrimary),
+                          const SizedBox(height: 6),
+                          RotatedBox(
+                            quarterTurns: 3,
+                            child: Text(
+                              context.tr('ติชม', 'Feedback'),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: scheme.onPrimary,
+                                letterSpacing: 0.3,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                 ),
               ),
             ),
