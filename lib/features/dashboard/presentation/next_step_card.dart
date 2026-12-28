@@ -54,6 +54,19 @@ class NextStepCard extends StatelessWidget {
                 Text('$doneCount/${items.length}'),
               ],
             ),
+            // เพื่อนหลายคนงงว่าการ์ดนี้คืออะไร มีไว้ทำไม จึงอธิบายสั้น ๆ ใต้หัวข้อ
+            const SizedBox(height: 4),
+            Text(
+              context.tr(
+                'เรื่องที่คนจบใหม่ควรทำ คัดตามสถานะในโปรไฟล์ เรียงจากเรื่องที่ควรทำก่อน ทำเสร็จแล้วกด “ทำแล้ว” แอปจะขึ้นข้อต่อไปให้',
+                'Things new grads should do, picked for your profile and in the order to do them. Tap “Done” when you finish one and the next step appears.',
+              ),
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.4,
+                color: scheme.onPrimaryContainer.withValues(alpha: 0.75),
+              ),
+            ),
             const SizedBox(height: 10),
             ClipRRect(
               borderRadius: BorderRadius.circular(6),

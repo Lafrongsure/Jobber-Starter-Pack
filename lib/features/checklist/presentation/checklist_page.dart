@@ -134,8 +134,8 @@ class _ChecklistPageState extends State<ChecklistPage> {
           const SizedBox(height: 16),
           Text(
             context.tr(
-              'แตะแต่ละข้อเพื่อดูวิธีทำและไปที่เครื่องมือ ติ๊กช่องหน้าข้อเมื่อทำเสร็จ',
-              'Tap an item to see how and open its tool. Tick the box when done.',
+              'รวมเรื่องที่คนจบใหม่มักไม่รู้ว่าต้องทำ ตั้งแต่เรียนจบ หางาน จนเริ่มทำงาน แตะแต่ละข้อเพื่อดูวิธีทำและไปที่เครื่องมือ ติ๊กช่องหน้าข้อเมื่อทำเสร็จ',
+              'Things new grads often don’t know they need to do, from graduating and job hunting to starting work. Tap an item to see how and open its tool. Tick the box when done.',
             ),
             style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
